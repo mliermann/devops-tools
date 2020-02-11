@@ -1,0 +1,92 @@
+sshd
+svc-accounting-provider-internal        awsdb.playsafesa.com    develop_lithium_accounting_internal
+svc-user        awsdb.playsafesa.com        develop_lithium_user
+svc-translate   awsdb.playsafesa.com        develop_lithium_translate
+svc-mail        awsdb.playsafesa.com        develop_lithium_mail
+svc-games       awsdb.playsafesa.com        develop_lithium_games
+svc-geo awsdb.playsafesa.com        develop_lithium_geo
+svc-domain      awsdb.playsafesa.com        develop_lithium_domain
+svc-changelog   awsdb.playsafesa.com        develop_lithium_changelog
+svc-cashier     awsdb.playsafesa.com        develop_lithium_cashier
+svc-cashier-pr-pp-interac	awsdb.playsafesa.com	develop_lithium_cashier_processor_pp_interac
+svc-cashier-pr-pp-etransfer        awsdb.playsafesa.com        develop_lithium_cashier_processor_pp_etransfer
+svc-casino      awsdb.playsafesa.com        develop_lithium_casino
+svc-casino-pr-gogame    awsdb.playsafesa.com        develop_lithium_casino_gogame
+svc-casino-mock-all     awsdb.playsafesa.com        develop_lithium_mock_all
+svc-report-players      awsdb.playsafesa.com        develop_lithium_report_players
+svc-report-player-trans awsdb.playsafesa.com        develop_lithium_report_player_trans
+svc-document    awsdb.playsafesa.com        develop_lithium_document
+svc-access      awsdb.playsafesa.com        develop_lithium_access
+svc-access-pr-iovation	awsdb.playsafesa.com	develop_lithium_access_provider_iovation
+svc-aff-pvd-pap awsdb.playsafesa.com        develop_lithium_affiliate_provider_pap
+svc-event       awsdb.playsafesa.com        develop_lithium_event
+svc-report-games        awsdb.playsafesa.com        develop_lithium_report_games
+svc-sms awsdb.playsafesa.com        develop_lithium_sms
+svc-limit       awsdb.playsafesa.com        develop_lithium_limit
+svc-settlement  awsdb.playsafesa.com        develop_lithium_settlement
+svc-raf awsdb.playsafesa.com        develop_lithium_raf
+svc-xp  awsdb.playsafesa.com   develop_lithium_xp
+svc-avatar      awsdb.playsafesa.com        develop_lithium_avatar
+svc-notifications       awsdb.playsafesa.com        develop_lithium_notifications
+svc-pushmsg     awsdb.playsafesa.com        develop_lithium_pushmsg
+svc-product     awsdb.playsafesa.com        develop_lithium_product
+svc-missions    awsdb.playsafesa.com        develop_lithium_missions
+svc-affiliate   awsdb.playsafesa.com        develop_lithium_affiliate
+svc-affiliate-pr-ia     awsdb.playsafesa.com        develop_lithium_affiliate_ia
+svc-leaderboard awsdb.playsafesa.com        develop_lithium_leaderboard
+svc-stats       awsdb.playsafesa.com        develop_lithium_stats
+svc-machine	awsdb.playsafesa.com        develop_lithium_machine
+svc-entity	awsdb.playsafesa.com        develop_lithium_entity
+svc-user-pr-vipps       awsdb.playsafesa.com    develop_lithium_user_vipps
+svc-accounting		
+svc-casino-pr-nucleus		
+svc-casino-pr-betsoft		
+svc-casino-pr-supera		
+svc-casino-pr-rival		
+svc-casino-pr-livedealer		
+svc-cashier-pr-mnet		
+svc-cpp-btc-clearcollect		
+svc-cpp-btc-upay		
+svc-cpp-cc-qwipi		
+svc-cpp-cc-trustspay		
+svc-cpp-cc-ecardon		
+svc-cpp-upay-upay		
+svc-cpp-wumg-paymentclicks		
+svc-cpm-wumg-paymentclicks
+svc-cpm-btc-clearcollect		
+svc-cpm-cc-qwipi		
+svc-cpm-cc-trustspay		
+svc-cpp-none-none		
+svc-cpm-upay		
+svc-cpm-wumg		
+svc-cpp-wumg-directeller		
+svc-cpm-wumg-directeller		
+svc-cpp-cc-upaywise		
+svc-cpm-cc-upaywise		
+svc-cpp-btc-gbl		
+svc-cpm-btc-gbl		
+svc-cpp-wumg-paycr		
+svc-aff		
+svc-smsp-clickatell		
+svc-smsm-clickatell		
+svc-cpm-2winpower		
+svc-cpp-2winpower		
+svc-casino-pr-connective		
+svc-cashier-pr-netaxept		
+svc-cashier-pr-bank		
+svc-user-mock-vipps		
+svc-cashier-pr-vespay		
+svc-cashier-mock-vespay		
+svc-mail-pr-smtp		
+svc-cashier-mock-quickbit		
+svc-cashier-pr-quickbit		
+svc-access-pr-kycgbg		
+svc-cashier-pr-giap		
+svc-cashier-pr-ids-idebit		
+svc-mail-provider-smtp		
+svc-pushmsg-provider-onesignal		
+svc-exchange		
+svc-cashier-pr-cheque-overnight
+svc-cashier-pr-cheque-standard
+svc-cashier-pr-emerchant		
+svc-cashier-pr-flexepin

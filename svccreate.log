@@ -1,0 +1,879 @@
+2020-02-10 11:52:56,175 Program started
+2020-02-10 11:53:12,812 Program started
+2020-02-10 11:53:21,682 Program started
+2020-02-10 11:53:21,683 Using environment file .env for this run
+2020-02-10 11:53:21,683 Using service definition file svcfile for this run
+2020-02-10 12:48:52,999 Program started
+2020-02-10 12:48:53,000 Using environment file .env for this run
+2020-02-10 12:48:53,000 Using service definition file svcfile for this run
+2020-02-10 12:48:53,007 cound not parse service template file svctemplate.yml
+2020-02-10 12:50:15,850 Program started
+2020-02-10 12:50:15,851 Using environment file .env for this run
+2020-02-10 12:50:15,851 Using service definition file svcfile for this run
+2020-02-10 12:50:15,858 cound not parse service template file svctemplate.yml: error expected a single document in the stream
+  in "svctemplate.yml", line 1, column 1
+but found another document
+  in "svctemplate.yml", line 99, column 1
+2020-02-10 12:56:39,180 Program started
+2020-02-10 12:56:39,181 Using environment file .env for this run
+2020-02-10 12:56:39,181 Using service definition file svcfile for this run
+2020-02-10 12:57:38,620 Program started
+2020-02-10 12:57:42,945 Program started
+2020-02-10 12:57:42,946 Using environment file .env for this run
+2020-02-10 12:57:42,946 Using service definition file svcfile for this run
+2020-02-10 13:00:21,245 Program started
+2020-02-10 13:00:21,246 Using environment file .env for this run
+2020-02-10 13:00:21,246 Using service definition file svcfile for this run
+2020-02-10 13:01:13,299 Program started
+2020-02-10 13:01:13,299 Using environment file .env for this run
+2020-02-10 13:01:13,299 Using service definition file svcfile for this run
+2020-02-10 13:02:07,672 Program started
+2020-02-10 13:02:07,673 Using environment file .env for this run
+2020-02-10 13:02:07,673 Using service definition file svcfile for this run
+2020-02-10 13:11:51,289 Program started
+2020-02-10 13:11:51,289 Using environment file .env for this run
+2020-02-10 13:11:51,289 Using service definition file svcfile for this run
+2020-02-10 13:12:28,599 Program started
+2020-02-10 13:12:28,600 Using environment file .env for this run
+2020-02-10 13:12:28,600 Using service definition file svcfile for this run
+2020-02-10 13:13:46,423 Program started
+2020-02-10 13:13:46,424 Using environment file .env for this run
+2020-02-10 13:13:46,424 Using service definition file svcfile for this run
+2020-02-10 13:15:05,834 Program started
+2020-02-10 13:15:05,835 Using environment file .env for this run
+2020-02-10 13:15:05,835 Using service definition file svcfile for this run
+2020-02-10 13:25:06,962 Program started
+2020-02-10 13:25:06,962 Using environment file .env for this run
+2020-02-10 13:25:06,962 Using service definition file svcfile for this run
+2020-02-10 13:25:45,465 Program started
+2020-02-10 13:25:45,465 Using environment file .env for this run
+2020-02-10 13:25:45,465 Using service definition file svcfile for this run
+2020-02-10 13:28:55,076 Program started
+2020-02-10 13:28:55,077 Using environment file .env for this run
+2020-02-10 13:28:55,077 Using service definition file svcfile for this run
+2020-02-10 13:32:02,451 Program started
+2020-02-10 13:32:02,452 Using environment file .env for this run
+2020-02-10 13:32:02,452 Using service definition file svcfile for this run
+2020-02-10 13:33:24,917 Program started
+2020-02-10 13:33:24,918 Using environment file .env for this run
+2020-02-10 13:33:24,918 Using service definition file svcfile for this run
+2020-02-10 13:36:10,576 Program started
+2020-02-10 13:36:10,577 Using environment file .env for this run
+2020-02-10 13:36:10,577 Using service definition file svcfile for this run
+2020-02-10 13:38:14,291 Program started
+2020-02-10 13:38:14,292 Using environment file .env for this run
+2020-02-10 13:38:14,292 Using service definition file svcfile for this run
+2020-02-10 13:44:37,158 Program started
+2020-02-10 13:44:37,158 Using environment file .env for this run
+2020-02-10 13:44:37,159 Using service definition file svcfile for this run
+2020-02-10 13:46:43,111 Program started
+2020-02-10 13:46:43,112 Using environment file .env for this run
+2020-02-10 13:46:43,112 Using service definition file svcfile for this run
+2020-02-10 13:49:53,895 Program started
+2020-02-10 13:49:53,896 Using environment file .env for this run
+2020-02-10 13:49:53,896 Using service definition file svcfile for this run
+2020-02-10 13:51:34,768 Program started
+2020-02-10 13:51:34,768 Using environment file .env for this run
+2020-02-10 13:51:34,768 Using service definition file svcfile for this run
+2020-02-10 13:53:11,795 Program started
+2020-02-10 13:53:11,796 Using environment file .env for this run
+2020-02-10 13:53:11,796 Using service definition file svcfile for this run
+2020-02-10 13:54:33,222 Program started
+2020-02-10 13:54:33,223 Using environment file .env for this run
+2020-02-10 13:54:33,223 Using service definition file svcfile for this run
+2020-02-10 13:55:07,386 Program started
+2020-02-10 13:55:07,386 Using environment file .env for this run
+2020-02-10 13:55:07,387 Using service definition file svcfile for this run
+2020-02-10 13:55:51,264 Program started
+2020-02-10 13:55:51,265 Using environment file .env for this run
+2020-02-10 13:55:51,265 Using service definition file svcfile for this run
+2020-02-10 13:56:41,195 Program started
+2020-02-10 13:56:41,196 Using environment file .env for this run
+2020-02-10 13:56:41,196 Using service definition file svcfile for this run
+2020-02-10 13:59:08,846 Program started
+2020-02-10 13:59:08,846 Using environment file .env for this run
+2020-02-10 13:59:08,847 Using service definition file svcfile for this run
+2020-02-10 14:08:01,363 Program started
+2020-02-10 14:08:01,364 Using environment file .env for this run
+2020-02-10 14:08:01,364 Using service definition file svcfile for this run
+2020-02-10 14:48:44,248 Program started
+2020-02-10 14:48:44,249 Using environment file .env for this run
+2020-02-10 14:48:44,249 Using service definition file svcfile for this run
+2020-02-10 14:50:01,428 Program started
+2020-02-10 14:50:01,429 Using environment file .env for this run
+2020-02-10 14:50:01,429 Using service definition file svcfile for this run
+2020-02-10 14:50:31,512 Program started
+2020-02-10 14:50:31,513 Using environment file .env for this run
+2020-02-10 14:50:31,513 Using service definition file svcfile for this run
+2020-02-10 14:50:56,336 Program started
+2020-02-10 14:50:56,336 Using environment file .env for this run
+2020-02-10 14:50:56,336 Using service definition file svcfile for this run
+2020-02-10 14:52:21,679 Program started
+2020-02-10 14:52:21,679 Using environment file .env for this run
+2020-02-10 14:52:21,679 Using service definition file svcfile for this run
+2020-02-10 14:52:59,611 Program started
+2020-02-10 14:52:59,612 Using environment file .env for this run
+2020-02-10 14:52:59,612 Using service definition file svcfile for this run
+2020-02-10 15:13:58,354 Program started
+2020-02-10 15:13:58,355 Using environment file .env for this run
+2020-02-10 15:13:58,355 Using service definition file svcfile for this run
+2020-02-10 15:16:20,211 Program started
+2020-02-10 15:16:20,212 Using environment file .env for this run
+2020-02-10 15:16:20,212 Using service definition file svcfile for this run
+2020-02-10 15:52:05,440 Program started
+2020-02-10 15:52:05,441 Using environment file .env for this run
+2020-02-10 15:52:05,441 Using service definition file svcfile for this run
+2020-02-10 15:52:35,070 Program started
+2020-02-10 15:52:35,070 Using environment file .env for this run
+2020-02-10 15:52:35,070 Using service definition file svcfile for this run
+2020-02-11 14:01:23,338 Program started
+2020-02-11 14:01:35,768 Program started
+2020-02-11 14:01:35,769 Using environment file .env for this run
+2020-02-11 14:01:35,769 Using service definition file services.csv for this run
+2020-02-11 14:01:35,769 Could not read file services.csv: error 'ServiceName'
+2020-02-11 14:01:35,770 Cannot parse services file services.csv - aborting
+2020-02-11 14:07:29,379 Program started
+2020-02-11 14:07:29,380 Using environment file .env for this run
+2020-02-11 14:07:29,380 Using service definition file services.csv for this run
+2020-02-11 14:09:16,429 Program started
+2020-02-11 14:09:16,430 Using environment file .env for this run
+2020-02-11 14:09:16,430 Using service definition file services.csv for this run
+2020-02-11 14:10:32,536 Program started
+2020-02-11 14:10:32,536 Using environment file .env for this run
+2020-02-11 14:10:32,536 Using service definition file services.csv for this run
+2020-02-11 14:11:53,081 Program started
+2020-02-11 14:11:53,082 Using environment file .env for this run
+2020-02-11 14:11:53,082 Using service definition file services.csv for this run
+2020-02-11 14:15:40,030 Program started
+2020-02-11 14:15:40,031 Using environment file .env for this run
+2020-02-11 14:15:40,031 Using service definition file services.csv for this run
+2020-02-11 14:25:10,781 Program started
+2020-02-11 14:25:10,782 Using environment file .env for this run
+2020-02-11 14:25:10,782 Using service definition file services.csv for this run
+2020-02-11 14:25:19,612 Program started
+2020-02-11 14:25:19,613 Using environment file .env for this run
+2020-02-11 14:25:19,613 Using service definition file services.csv for this run
+2020-02-11 14:38:54,912 Program started
+2020-02-11 14:38:54,913 Using environment file .env for this run
+2020-02-11 14:38:54,913 Using service definition file services.csv for this run
+2020-02-11 14:53:05,052 Program started
+2020-02-11 14:53:05,053 Using environment file .env for this run
+2020-02-11 14:53:05,053 Using service definition file services.csv for this run
+2020-02-11 15:02:38,082 Program started
+2020-02-11 15:02:38,082 Using environment file .env for this run
+2020-02-11 15:02:38,083 Using service definition file services.csv for this run
+2020-02-11 15:30:48,352 Program started
+2020-02-11 15:30:48,353 Using environment file .env for this run
+2020-02-11 15:30:48,353 Using service definition file services.csv for this run
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/carbon-relay-ng to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/game-assets to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gateway-node to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gitbox to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/grafana to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/graphite to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/luckybetz_wordpress to disk
+2020-02-11 15:30:48,363 writing template file /home/msl/Scripts/k8s-creation-scripts/services/mariadb to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01a to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/rabbitmq to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-config to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-eureka to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-oauth2 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-americana-ge01 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-asianpearls-ge04 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bellasbachelorette-ge02 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bigsexycity-ge02 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-celestial_dragon-ge01 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-geisha-ge03 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-gypsygems-ge04 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-kristalkittens-ge02 to disk
+2020-02-11 15:30:48,364 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-legendaryargonauts-ge03 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-leprechaun-ge01 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-neverendingpostcards-ge03 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-nile_mistress-ge01 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-royal_atlantis-ge01 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-spaceunicorns-ge02 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-stargaze-ge01 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-travelingmariachi-ge04 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-weddingninjas-ge03 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-westernlegends-ge01 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildprairie-ge03 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildsevens-ge02 to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/sshd to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-iovation to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-kycgbg to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting-pr-internal to disk
+2020-02-11 15:30:48,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-ia to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-pr-pap to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-avatar to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-clearcollect to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-globalbitlocker to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-qwipi to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-trustspay to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-quickbit to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-upay to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-directeller to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-paymentclicks to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-bank to disk
+2020-02-11 15:30:48,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-globalbitlocker to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-upay to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-cc-upaywise to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-ecardon to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-qwipi to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-trustspay to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-upaywise to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-overnight to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-standard to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-emerchant to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-giap to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-ids-idebit to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-mercadonet to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-netaxept to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-none-none to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-etransfer to disk
+2020-02-11 15:30:48,367 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-interac to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-quickbit to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-upay-upay to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-directeller to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paycr to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paymentclicks to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-2winpower to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-all to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-2winpower to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-betsoft to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-donira to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-gogame to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-livedealer to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-nucleus to disk
+2020-02-11 15:30:48,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-rival to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-sgs to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-supera to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-changelog to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-document to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-domain to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-lottery to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-scratch to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-entity to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-event to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-exchange to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-games to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-geo to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-leaderboard to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-limit to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-machine to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail-pr-smtp to disk
+2020-02-11 15:30:48,369 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-missions to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-notifications to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-product to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-raf to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-games to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-machines-donira to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-player-trans to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players-donira to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-settlement to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-mock-clickatell to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-pr-clickatell to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-stats to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-translate to disk
+2020-02-11 15:30:48,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-mock-vipps to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-vipps to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-youwager to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-xp to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-donira-admin to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-network-admin to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/youwager-mock to disk
+2020-02-11 15:30:48,371 writing template file /home/msl/Scripts/k8s-creation-scripts/services/zabbix-server to disk
+2020-02-11 15:30:48,371 completed program run, service definitions created and written.
+2020-02-11 15:31:41,561 Program started
+2020-02-11 15:31:41,562 Using environment file .env for this run
+2020-02-11 15:31:41,562 Using service definition file services.csv for this run
+2020-02-11 15:31:41,572 writing template file /home/msl/Scripts/k8s-creation-scripts/services/carbon-relay-ng to disk
+2020-02-11 15:31:41,577 writing template file /home/msl/Scripts/k8s-creation-scripts/services/game-assets to disk
+2020-02-11 15:31:41,582 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gateway-node to disk
+2020-02-11 15:31:41,587 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gitbox to disk
+2020-02-11 15:31:41,591 writing template file /home/msl/Scripts/k8s-creation-scripts/services/grafana to disk
+2020-02-11 15:31:41,596 writing template file /home/msl/Scripts/k8s-creation-scripts/services/graphite to disk
+2020-02-11 15:31:41,601 writing template file /home/msl/Scripts/k8s-creation-scripts/services/luckybetz_wordpress to disk
+2020-02-11 15:31:41,606 writing template file /home/msl/Scripts/k8s-creation-scripts/services/mariadb to disk
+2020-02-11 15:31:41,611 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01 to disk
+2020-02-11 15:31:41,616 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01a to disk
+2020-02-11 15:31:41,621 writing template file /home/msl/Scripts/k8s-creation-scripts/services/rabbitmq to disk
+2020-02-11 15:31:41,626 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-config to disk
+2020-02-11 15:31:41,631 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-eureka to disk
+2020-02-11 15:31:41,636 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-oauth2 to disk
+2020-02-11 15:31:41,641 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-americana-ge01 to disk
+2020-02-11 15:31:41,645 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-asianpearls-ge04 to disk
+2020-02-11 15:31:41,651 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bellasbachelorette-ge02 to disk
+2020-02-11 15:31:41,656 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bigsexycity-ge02 to disk
+2020-02-11 15:31:41,661 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-celestial_dragon-ge01 to disk
+2020-02-11 15:31:41,666 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-geisha-ge03 to disk
+2020-02-11 15:31:41,670 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-gypsygems-ge04 to disk
+2020-02-11 15:31:41,675 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-kristalkittens-ge02 to disk
+2020-02-11 15:31:41,681 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-legendaryargonauts-ge03 to disk
+2020-02-11 15:31:41,686 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-leprechaun-ge01 to disk
+2020-02-11 15:31:41,693 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-neverendingpostcards-ge03 to disk
+2020-02-11 15:31:41,699 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-nile_mistress-ge01 to disk
+2020-02-11 15:31:41,705 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-royal_atlantis-ge01 to disk
+2020-02-11 15:31:41,710 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-spaceunicorns-ge02 to disk
+2020-02-11 15:31:41,715 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-stargaze-ge01 to disk
+2020-02-11 15:31:41,720 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-travelingmariachi-ge04 to disk
+2020-02-11 15:31:41,725 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-weddingninjas-ge03 to disk
+2020-02-11 15:31:41,730 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-westernlegends-ge01 to disk
+2020-02-11 15:31:41,735 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildprairie-ge03 to disk
+2020-02-11 15:31:41,740 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildsevens-ge02 to disk
+2020-02-11 15:31:41,745 writing template file /home/msl/Scripts/k8s-creation-scripts/services/sshd to disk
+2020-02-11 15:31:41,750 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access to disk
+2020-02-11 15:31:41,755 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-iovation to disk
+2020-02-11 15:31:41,760 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-kycgbg to disk
+2020-02-11 15:31:41,765 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting to disk
+2020-02-11 15:31:41,770 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting-pr-internal to disk
+2020-02-11 15:31:41,774 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate to disk
+2020-02-11 15:31:41,779 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-ia to disk
+2020-02-11 15:31:41,784 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-pr-pap to disk
+2020-02-11 15:31:41,789 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-avatar to disk
+2020-02-11 15:31:41,794 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier to disk
+2020-02-11 15:31:41,799 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-clearcollect to disk
+2020-02-11 15:31:41,804 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-globalbitlocker to disk
+2020-02-11 15:31:41,809 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-qwipi to disk
+2020-02-11 15:31:41,814 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-trustspay to disk
+2020-02-11 15:31:41,819 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:31:41,824 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:31:41,829 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-quickbit to disk
+2020-02-11 15:31:41,834 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-upay to disk
+2020-02-11 15:31:41,839 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:31:41,844 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:31:41,849 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-directeller to disk
+2020-02-11 15:31:41,854 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-paymentclicks to disk
+2020-02-11 15:31:41,859 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-bank to disk
+2020-02-11 15:31:41,863 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:31:41,869 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:31:41,874 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-globalbitlocker to disk
+2020-02-11 15:31:41,879 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-upay to disk
+2020-02-11 15:31:41,884 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-cc-upaywise to disk
+2020-02-11 15:31:41,889 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-ecardon to disk
+2020-02-11 15:31:41,894 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-qwipi to disk
+2020-02-11 15:31:41,899 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-trustspay to disk
+2020-02-11 15:31:41,903 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-upaywise to disk
+2020-02-11 15:31:41,908 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-overnight to disk
+2020-02-11 15:31:41,913 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-standard to disk
+2020-02-11 15:31:41,919 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-emerchant to disk
+2020-02-11 15:31:41,924 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-giap to disk
+2020-02-11 15:31:41,928 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-ids-idebit to disk
+2020-02-11 15:31:41,933 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-mercadonet to disk
+2020-02-11 15:31:41,938 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-netaxept to disk
+2020-02-11 15:31:41,943 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-none-none to disk
+2020-02-11 15:31:41,948 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-etransfer to disk
+2020-02-11 15:31:41,953 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-interac to disk
+2020-02-11 15:31:41,959 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-quickbit to disk
+2020-02-11 15:31:41,964 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-upay-upay to disk
+2020-02-11 15:31:41,969 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:31:41,973 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:31:41,978 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-directeller to disk
+2020-02-11 15:31:41,983 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paycr to disk
+2020-02-11 15:31:41,988 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paymentclicks to disk
+2020-02-11 15:31:41,993 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino to disk
+2020-02-11 15:31:41,998 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-2winpower to disk
+2020-02-11 15:31:42,003 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-all to disk
+2020-02-11 15:31:42,009 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-2winpower to disk
+2020-02-11 15:31:42,014 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-betsoft to disk
+2020-02-11 15:31:42,019 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-donira to disk
+2020-02-11 15:31:42,024 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-gogame to disk
+2020-02-11 15:31:42,029 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-livedealer to disk
+2020-02-11 15:31:42,034 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-nucleus to disk
+2020-02-11 15:31:42,039 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-rival to disk
+2020-02-11 15:31:42,044 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-sgs to disk
+2020-02-11 15:31:42,049 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-supera to disk
+2020-02-11 15:31:42,054 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-changelog to disk
+2020-02-11 15:31:42,060 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-document to disk
+2020-02-11 15:31:42,065 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-domain to disk
+2020-02-11 15:31:42,070 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-lottery to disk
+2020-02-11 15:31:42,075 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-scratch to disk
+2020-02-11 15:31:42,080 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-entity to disk
+2020-02-11 15:31:42,085 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-event to disk
+2020-02-11 15:31:42,089 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-exchange to disk
+2020-02-11 15:31:42,094 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-games to disk
+2020-02-11 15:31:42,099 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-geo to disk
+2020-02-11 15:31:42,104 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-leaderboard to disk
+2020-02-11 15:31:42,109 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-limit to disk
+2020-02-11 15:31:42,114 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-machine to disk
+2020-02-11 15:31:42,119 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail to disk
+2020-02-11 15:31:42,124 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail-pr-smtp to disk
+2020-02-11 15:31:42,130 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-missions to disk
+2020-02-11 15:31:42,135 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-notifications to disk
+2020-02-11 15:31:42,140 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-product to disk
+2020-02-11 15:31:42,145 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg to disk
+2020-02-11 15:31:42,150 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:31:42,155 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:31:42,160 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-raf to disk
+2020-02-11 15:31:42,165 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-games to disk
+2020-02-11 15:31:42,170 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-machines-donira to disk
+2020-02-11 15:31:42,177 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-player-trans to disk
+2020-02-11 15:31:42,182 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players to disk
+2020-02-11 15:31:42,187 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players-donira to disk
+2020-02-11 15:31:42,192 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-settlement to disk
+2020-02-11 15:31:42,197 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms to disk
+2020-02-11 15:31:42,202 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-mock-clickatell to disk
+2020-02-11 15:31:42,207 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-pr-clickatell to disk
+2020-02-11 15:31:42,212 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-stats to disk
+2020-02-11 15:31:42,217 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-translate to disk
+2020-02-11 15:31:42,222 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user to disk
+2020-02-11 15:31:42,226 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-mock-vipps to disk
+2020-02-11 15:31:42,231 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-vipps to disk
+2020-02-11 15:31:42,236 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-youwager to disk
+2020-02-11 15:31:42,241 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-xp to disk
+2020-02-11 15:31:42,246 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-donira-admin to disk
+2020-02-11 15:31:42,251 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-network-admin to disk
+2020-02-11 15:31:42,256 writing template file /home/msl/Scripts/k8s-creation-scripts/services/youwager-mock to disk
+2020-02-11 15:31:42,261 writing template file /home/msl/Scripts/k8s-creation-scripts/services/zabbix-server to disk
+2020-02-11 15:31:42,266 completed program run, service definitions created and written.
+2020-02-11 15:41:40,210 Program started
+2020-02-11 15:41:40,211 Using environment file .env for this run
+2020-02-11 15:41:40,211 Using service definition file services.csv for this run
+2020-02-11 15:41:40,221 writing template file /home/msl/Scripts/k8s-creation-scripts/services/carbon-relay-ng to disk
+2020-02-11 15:41:40,226 writing template file /home/msl/Scripts/k8s-creation-scripts/services/game-assets to disk
+2020-02-11 15:41:40,230 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gateway-node to disk
+2020-02-11 15:41:40,235 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gitbox to disk
+2020-02-11 15:41:40,240 writing template file /home/msl/Scripts/k8s-creation-scripts/services/grafana to disk
+2020-02-11 15:41:40,244 writing template file /home/msl/Scripts/k8s-creation-scripts/services/graphite to disk
+2020-02-11 15:41:40,249 writing template file /home/msl/Scripts/k8s-creation-scripts/services/luckybetz_wordpress to disk
+2020-02-11 15:41:40,254 writing template file /home/msl/Scripts/k8s-creation-scripts/services/mariadb to disk
+2020-02-11 15:41:40,259 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01 to disk
+2020-02-11 15:41:40,264 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01a to disk
+2020-02-11 15:41:40,269 writing template file /home/msl/Scripts/k8s-creation-scripts/services/rabbitmq to disk
+2020-02-11 15:41:40,274 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-config to disk
+2020-02-11 15:41:40,279 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-eureka to disk
+2020-02-11 15:41:40,284 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-oauth2 to disk
+2020-02-11 15:41:40,288 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-americana-ge01 to disk
+2020-02-11 15:41:40,293 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-asianpearls-ge04 to disk
+2020-02-11 15:41:40,298 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bellasbachelorette-ge02 to disk
+2020-02-11 15:41:40,303 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bigsexycity-ge02 to disk
+2020-02-11 15:41:40,309 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-celestial_dragon-ge01 to disk
+2020-02-11 15:41:40,314 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-geisha-ge03 to disk
+2020-02-11 15:41:40,319 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-gypsygems-ge04 to disk
+2020-02-11 15:41:40,325 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-kristalkittens-ge02 to disk
+2020-02-11 15:41:40,329 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-legendaryargonauts-ge03 to disk
+2020-02-11 15:41:40,334 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-leprechaun-ge01 to disk
+2020-02-11 15:41:40,340 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-neverendingpostcards-ge03 to disk
+2020-02-11 15:41:40,345 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-nile_mistress-ge01 to disk
+2020-02-11 15:41:40,349 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-royal_atlantis-ge01 to disk
+2020-02-11 15:41:40,355 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-spaceunicorns-ge02 to disk
+2020-02-11 15:41:40,360 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-stargaze-ge01 to disk
+2020-02-11 15:41:40,365 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-travelingmariachi-ge04 to disk
+2020-02-11 15:41:40,370 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-weddingninjas-ge03 to disk
+2020-02-11 15:41:40,374 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-westernlegends-ge01 to disk
+2020-02-11 15:41:40,379 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildprairie-ge03 to disk
+2020-02-11 15:41:40,384 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildsevens-ge02 to disk
+2020-02-11 15:41:40,389 writing template file /home/msl/Scripts/k8s-creation-scripts/services/sshd to disk
+2020-02-11 15:41:40,393 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access to disk
+2020-02-11 15:41:40,398 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-iovation to disk
+2020-02-11 15:41:40,403 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-kycgbg to disk
+2020-02-11 15:41:40,407 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting to disk
+2020-02-11 15:41:40,412 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting-pr-internal to disk
+2020-02-11 15:41:40,417 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate to disk
+2020-02-11 15:41:40,423 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-ia to disk
+2020-02-11 15:41:40,428 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-pr-pap to disk
+2020-02-11 15:41:40,432 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-avatar to disk
+2020-02-11 15:41:40,438 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier to disk
+2020-02-11 15:41:40,443 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-clearcollect to disk
+2020-02-11 15:41:40,448 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-globalbitlocker to disk
+2020-02-11 15:41:40,452 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-qwipi to disk
+2020-02-11 15:41:40,457 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-trustspay to disk
+2020-02-11 15:41:40,462 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:41:40,467 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:41:40,472 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-quickbit to disk
+2020-02-11 15:41:40,476 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-upay to disk
+2020-02-11 15:41:40,482 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:41:40,487 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:41:40,492 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-directeller to disk
+2020-02-11 15:41:40,497 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-paymentclicks to disk
+2020-02-11 15:41:40,501 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-bank to disk
+2020-02-11 15:41:40,506 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:41:40,511 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:41:40,516 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-globalbitlocker to disk
+2020-02-11 15:41:40,521 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-upay to disk
+2020-02-11 15:41:40,525 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-cc-upaywise to disk
+2020-02-11 15:41:40,530 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-ecardon to disk
+2020-02-11 15:41:40,535 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-qwipi to disk
+2020-02-11 15:41:40,540 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-trustspay to disk
+2020-02-11 15:41:40,545 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-upaywise to disk
+2020-02-11 15:41:40,550 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-overnight to disk
+2020-02-11 15:41:40,554 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-standard to disk
+2020-02-11 15:41:40,559 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-emerchant to disk
+2020-02-11 15:41:40,564 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-giap to disk
+2020-02-11 15:41:40,569 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-ids-idebit to disk
+2020-02-11 15:41:40,574 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-mercadonet to disk
+2020-02-11 15:41:40,578 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-netaxept to disk
+2020-02-11 15:41:40,583 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-none-none to disk
+2020-02-11 15:41:40,588 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-etransfer to disk
+2020-02-11 15:41:40,593 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-interac to disk
+2020-02-11 15:41:40,598 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-quickbit to disk
+2020-02-11 15:41:40,602 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-upay-upay to disk
+2020-02-11 15:41:40,607 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:41:40,612 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:41:40,617 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-directeller to disk
+2020-02-11 15:41:40,622 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paycr to disk
+2020-02-11 15:41:40,626 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paymentclicks to disk
+2020-02-11 15:41:40,632 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino to disk
+2020-02-11 15:41:40,637 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-2winpower to disk
+2020-02-11 15:41:40,642 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-all to disk
+2020-02-11 15:41:40,646 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-2winpower to disk
+2020-02-11 15:41:40,651 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-betsoft to disk
+2020-02-11 15:41:40,656 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-donira to disk
+2020-02-11 15:41:40,661 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-gogame to disk
+2020-02-11 15:41:40,665 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-livedealer to disk
+2020-02-11 15:41:40,670 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-nucleus to disk
+2020-02-11 15:41:40,675 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-rival to disk
+2020-02-11 15:41:40,680 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-sgs to disk
+2020-02-11 15:41:40,685 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-supera to disk
+2020-02-11 15:41:40,689 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-changelog to disk
+2020-02-11 15:41:40,694 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-document to disk
+2020-02-11 15:41:40,699 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-domain to disk
+2020-02-11 15:41:40,704 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-lottery to disk
+2020-02-11 15:41:40,708 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-scratch to disk
+2020-02-11 15:41:40,713 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-entity to disk
+2020-02-11 15:41:40,718 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-event to disk
+2020-02-11 15:41:40,723 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-exchange to disk
+2020-02-11 15:41:40,727 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-games to disk
+2020-02-11 15:41:40,732 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-geo to disk
+2020-02-11 15:41:40,737 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-leaderboard to disk
+2020-02-11 15:41:40,741 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-limit to disk
+2020-02-11 15:41:40,746 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-machine to disk
+2020-02-11 15:41:40,751 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail to disk
+2020-02-11 15:41:40,756 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail-pr-smtp to disk
+2020-02-11 15:41:40,760 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-missions to disk
+2020-02-11 15:41:40,765 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-notifications to disk
+2020-02-11 15:41:40,770 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-product to disk
+2020-02-11 15:41:40,775 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg to disk
+2020-02-11 15:41:40,779 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:41:40,784 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:41:40,789 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-raf to disk
+2020-02-11 15:41:40,794 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-games to disk
+2020-02-11 15:41:40,799 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-machines-donira to disk
+2020-02-11 15:41:40,803 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-player-trans to disk
+2020-02-11 15:41:40,808 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players to disk
+2020-02-11 15:41:40,813 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players-donira to disk
+2020-02-11 15:41:40,818 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-settlement to disk
+2020-02-11 15:41:40,822 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms to disk
+2020-02-11 15:41:40,827 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-mock-clickatell to disk
+2020-02-11 15:41:40,832 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-pr-clickatell to disk
+2020-02-11 15:41:40,837 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-stats to disk
+2020-02-11 15:41:40,841 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-translate to disk
+2020-02-11 15:41:40,846 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user to disk
+2020-02-11 15:41:40,851 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-mock-vipps to disk
+2020-02-11 15:41:40,856 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-vipps to disk
+2020-02-11 15:41:40,860 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-youwager to disk
+2020-02-11 15:41:40,865 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-xp to disk
+2020-02-11 15:41:40,870 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-donira-admin to disk
+2020-02-11 15:41:40,875 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-network-admin to disk
+2020-02-11 15:41:40,879 writing template file /home/msl/Scripts/k8s-creation-scripts/services/youwager-mock to disk
+2020-02-11 15:41:40,884 writing template file /home/msl/Scripts/k8s-creation-scripts/services/zabbix-server to disk
+2020-02-11 15:41:40,889 completed program run, service definitions created and written.
+2020-02-11 15:48:03,980 Program started
+2020-02-11 15:48:03,981 Using environment file .env for this run
+2020-02-11 15:48:03,981 Using service definition file services.csv for this run
+2020-02-11 15:48:03,991 writing template file /home/msl/Scripts/k8s-creation-scripts/services/carbon-relay-ng to disk
+2020-02-11 15:48:03,995 writing template file /home/msl/Scripts/k8s-creation-scripts/services/game-assets to disk
+2020-02-11 15:48:04,000 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gateway-node to disk
+2020-02-11 15:48:04,005 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gitbox to disk
+2020-02-11 15:48:04,010 writing template file /home/msl/Scripts/k8s-creation-scripts/services/grafana to disk
+2020-02-11 15:48:04,014 writing template file /home/msl/Scripts/k8s-creation-scripts/services/graphite to disk
+2020-02-11 15:48:04,019 writing template file /home/msl/Scripts/k8s-creation-scripts/services/luckybetz_wordpress to disk
+2020-02-11 15:48:04,024 writing template file /home/msl/Scripts/k8s-creation-scripts/services/mariadb to disk
+2020-02-11 15:48:04,028 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01 to disk
+2020-02-11 15:48:04,033 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01a to disk
+2020-02-11 15:48:04,038 writing template file /home/msl/Scripts/k8s-creation-scripts/services/rabbitmq to disk
+2020-02-11 15:48:04,043 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-config to disk
+2020-02-11 15:48:04,048 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-eureka to disk
+2020-02-11 15:48:04,052 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-oauth2 to disk
+2020-02-11 15:48:04,057 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-americana-ge01 to disk
+2020-02-11 15:48:04,062 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-asianpearls-ge04 to disk
+2020-02-11 15:48:04,067 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bellasbachelorette-ge02 to disk
+2020-02-11 15:48:04,072 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bigsexycity-ge02 to disk
+2020-02-11 15:48:04,077 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-celestial_dragon-ge01 to disk
+2020-02-11 15:48:04,081 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-geisha-ge03 to disk
+2020-02-11 15:48:04,087 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-gypsygems-ge04 to disk
+2020-02-11 15:48:04,092 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-kristalkittens-ge02 to disk
+2020-02-11 15:48:04,097 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-legendaryargonauts-ge03 to disk
+2020-02-11 15:48:04,102 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-leprechaun-ge01 to disk
+2020-02-11 15:48:04,107 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-neverendingpostcards-ge03 to disk
+2020-02-11 15:48:04,112 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-nile_mistress-ge01 to disk
+2020-02-11 15:48:04,120 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-royal_atlantis-ge01 to disk
+2020-02-11 15:48:04,125 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-spaceunicorns-ge02 to disk
+2020-02-11 15:48:04,130 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-stargaze-ge01 to disk
+2020-02-11 15:48:04,135 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-travelingmariachi-ge04 to disk
+2020-02-11 15:48:04,140 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-weddingninjas-ge03 to disk
+2020-02-11 15:48:04,145 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-westernlegends-ge01 to disk
+2020-02-11 15:48:04,150 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildprairie-ge03 to disk
+2020-02-11 15:48:04,155 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildsevens-ge02 to disk
+2020-02-11 15:48:04,159 writing template file /home/msl/Scripts/k8s-creation-scripts/services/sshd to disk
+2020-02-11 15:48:04,164 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access to disk
+2020-02-11 15:48:04,169 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-iovation to disk
+2020-02-11 15:48:04,174 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-kycgbg to disk
+2020-02-11 15:48:04,179 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting to disk
+2020-02-11 15:48:04,184 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting-pr-internal to disk
+2020-02-11 15:48:04,189 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate to disk
+2020-02-11 15:48:04,194 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-ia to disk
+2020-02-11 15:48:04,199 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-pr-pap to disk
+2020-02-11 15:48:04,204 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-avatar to disk
+2020-02-11 15:48:04,210 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier to disk
+2020-02-11 15:48:04,214 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-clearcollect to disk
+2020-02-11 15:48:04,219 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-globalbitlocker to disk
+2020-02-11 15:48:04,224 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-qwipi to disk
+2020-02-11 15:48:04,229 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-trustspay to disk
+2020-02-11 15:48:04,234 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:48:04,239 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:48:04,243 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-quickbit to disk
+2020-02-11 15:48:04,251 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-upay to disk
+2020-02-11 15:48:04,256 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:48:04,261 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:48:04,265 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-directeller to disk
+2020-02-11 15:48:04,270 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-paymentclicks to disk
+2020-02-11 15:48:04,275 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-bank to disk
+2020-02-11 15:48:04,280 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:48:04,285 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:48:04,290 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-globalbitlocker to disk
+2020-02-11 15:48:04,295 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-upay to disk
+2020-02-11 15:48:04,299 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-cc-upaywise to disk
+2020-02-11 15:48:04,304 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-ecardon to disk
+2020-02-11 15:48:04,309 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-qwipi to disk
+2020-02-11 15:48:04,314 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-trustspay to disk
+2020-02-11 15:48:04,319 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-upaywise to disk
+2020-02-11 15:48:04,324 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-overnight to disk
+2020-02-11 15:48:04,329 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-standard to disk
+2020-02-11 15:48:04,334 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-emerchant to disk
+2020-02-11 15:48:04,338 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-giap to disk
+2020-02-11 15:48:04,343 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-ids-idebit to disk
+2020-02-11 15:48:04,348 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-mercadonet to disk
+2020-02-11 15:48:04,353 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-netaxept to disk
+2020-02-11 15:48:04,358 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-none-none to disk
+2020-02-11 15:48:04,362 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-etransfer to disk
+2020-02-11 15:48:04,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-interac to disk
+2020-02-11 15:48:04,373 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-quickbit to disk
+2020-02-11 15:48:04,378 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-upay-upay to disk
+2020-02-11 15:48:04,383 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:48:04,388 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:48:04,392 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-directeller to disk
+2020-02-11 15:48:04,397 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paycr to disk
+2020-02-11 15:48:04,402 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paymentclicks to disk
+2020-02-11 15:48:04,407 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino to disk
+2020-02-11 15:48:04,412 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-2winpower to disk
+2020-02-11 15:48:04,417 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-all to disk
+2020-02-11 15:48:04,421 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-2winpower to disk
+2020-02-11 15:48:04,426 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-betsoft to disk
+2020-02-11 15:48:04,431 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-donira to disk
+2020-02-11 15:48:04,436 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-gogame to disk
+2020-02-11 15:48:04,441 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-livedealer to disk
+2020-02-11 15:48:04,446 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-nucleus to disk
+2020-02-11 15:48:04,450 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-rival to disk
+2020-02-11 15:48:04,458 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-sgs to disk
+2020-02-11 15:48:04,465 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-supera to disk
+2020-02-11 15:48:04,471 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-changelog to disk
+2020-02-11 15:48:04,476 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-document to disk
+2020-02-11 15:48:04,481 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-domain to disk
+2020-02-11 15:48:04,485 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-lottery to disk
+2020-02-11 15:48:04,490 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-scratch to disk
+2020-02-11 15:48:04,498 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-entity to disk
+2020-02-11 15:48:04,503 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-event to disk
+2020-02-11 15:48:04,508 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-exchange to disk
+2020-02-11 15:48:04,512 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-games to disk
+2020-02-11 15:48:04,517 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-geo to disk
+2020-02-11 15:48:04,522 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-leaderboard to disk
+2020-02-11 15:48:04,527 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-limit to disk
+2020-02-11 15:48:04,532 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-machine to disk
+2020-02-11 15:48:04,536 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail to disk
+2020-02-11 15:48:04,541 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail-pr-smtp to disk
+2020-02-11 15:48:04,546 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-missions to disk
+2020-02-11 15:48:04,551 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-notifications to disk
+2020-02-11 15:48:04,556 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-product to disk
+2020-02-11 15:48:04,561 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg to disk
+2020-02-11 15:48:04,565 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:48:04,570 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:48:04,575 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-raf to disk
+2020-02-11 15:48:04,580 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-games to disk
+2020-02-11 15:48:04,585 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-machines-donira to disk
+2020-02-11 15:48:04,589 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-player-trans to disk
+2020-02-11 15:48:04,594 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players to disk
+2020-02-11 15:48:04,599 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players-donira to disk
+2020-02-11 15:48:04,604 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-settlement to disk
+2020-02-11 15:48:04,609 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms to disk
+2020-02-11 15:48:04,613 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-mock-clickatell to disk
+2020-02-11 15:48:04,618 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-pr-clickatell to disk
+2020-02-11 15:48:04,623 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-stats to disk
+2020-02-11 15:48:04,628 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-translate to disk
+2020-02-11 15:48:04,633 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user to disk
+2020-02-11 15:48:04,638 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-mock-vipps to disk
+2020-02-11 15:48:04,643 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-vipps to disk
+2020-02-11 15:48:04,648 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-youwager to disk
+2020-02-11 15:48:04,652 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-xp to disk
+2020-02-11 15:48:04,657 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-donira-admin to disk
+2020-02-11 15:48:04,662 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-network-admin to disk
+2020-02-11 15:48:04,667 writing template file /home/msl/Scripts/k8s-creation-scripts/services/youwager-mock to disk
+2020-02-11 15:48:04,673 writing template file /home/msl/Scripts/k8s-creation-scripts/services/zabbix-server to disk
+2020-02-11 15:48:04,678 completed program run, service definitions created and written.
+2020-02-11 15:54:09,202 Program started
+2020-02-11 15:54:09,203 Using environment file .env for this run
+2020-02-11 15:54:09,203 Using service definition file services.csv for this run
+2020-02-11 15:54:09,250 writing template file /home/msl/Scripts/k8s-creation-scripts/services/carbon-relay-ng to disk
+2020-02-11 15:54:09,259 writing template file /home/msl/Scripts/k8s-creation-scripts/services/game-assets to disk
+2020-02-11 15:54:09,267 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gateway-node to disk
+2020-02-11 15:54:09,276 writing template file /home/msl/Scripts/k8s-creation-scripts/services/gitbox to disk
+2020-02-11 15:54:09,286 writing template file /home/msl/Scripts/k8s-creation-scripts/services/grafana to disk
+2020-02-11 15:54:09,294 writing template file /home/msl/Scripts/k8s-creation-scripts/services/graphite to disk
+2020-02-11 15:54:09,303 writing template file /home/msl/Scripts/k8s-creation-scripts/services/luckybetz_wordpress to disk
+2020-02-11 15:54:09,312 writing template file /home/msl/Scripts/k8s-creation-scripts/services/mariadb to disk
+2020-02-11 15:54:09,322 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01 to disk
+2020-02-11 15:54:09,330 writing template file /home/msl/Scripts/k8s-creation-scripts/services/phaser-gogame-01a to disk
+2020-02-11 15:54:09,339 writing template file /home/msl/Scripts/k8s-creation-scripts/services/rabbitmq to disk
+2020-02-11 15:54:09,349 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-config to disk
+2020-02-11 15:54:09,357 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-eureka to disk
+2020-02-11 15:54:09,366 writing template file /home/msl/Scripts/k8s-creation-scripts/services/server-oauth2 to disk
+2020-02-11 15:54:09,375 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-americana-ge01 to disk
+2020-02-11 15:54:09,385 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-asianpearls-ge04 to disk
+2020-02-11 15:54:09,393 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bellasbachelorette-ge02 to disk
+2020-02-11 15:54:09,402 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-bigsexycity-ge02 to disk
+2020-02-11 15:54:09,412 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-celestial_dragon-ge01 to disk
+2020-02-11 15:54:09,422 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-geisha-ge03 to disk
+2020-02-11 15:54:09,431 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-gypsygems-ge04 to disk
+2020-02-11 15:54:09,440 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-kristalkittens-ge02 to disk
+2020-02-11 15:54:09,451 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-legendaryargonauts-ge03 to disk
+2020-02-11 15:54:09,460 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-leprechaun-ge01 to disk
+2020-02-11 15:54:09,470 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-neverendingpostcards-ge03 to disk
+2020-02-11 15:54:09,480 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-nile_mistress-ge01 to disk
+2020-02-11 15:54:09,489 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-royal_atlantis-ge01 to disk
+2020-02-11 15:54:09,498 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-spaceunicorns-ge02 to disk
+2020-02-11 15:54:09,508 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-stargaze-ge01 to disk
+2020-02-11 15:54:09,517 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-travelingmariachi-ge04 to disk
+2020-02-11 15:54:09,526 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-weddingninjas-ge03 to disk
+2020-02-11 15:54:09,535 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-westernlegends-ge01 to disk
+2020-02-11 15:54:09,544 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildprairie-ge03 to disk
+2020-02-11 15:54:09,556 writing template file /home/msl/Scripts/k8s-creation-scripts/services/slot-wildsevens-ge02 to disk
+2020-02-11 15:54:09,565 writing template file /home/msl/Scripts/k8s-creation-scripts/services/sshd to disk
+2020-02-11 15:54:09,575 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access to disk
+2020-02-11 15:54:09,583 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-iovation to disk
+2020-02-11 15:54:09,592 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-access-pr-kycgbg to disk
+2020-02-11 15:54:09,602 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting to disk
+2020-02-11 15:54:09,611 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-accounting-pr-internal to disk
+2020-02-11 15:54:09,619 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate to disk
+2020-02-11 15:54:09,628 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-ia to disk
+2020-02-11 15:54:09,638 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-affiliate-pr-pap to disk
+2020-02-11 15:54:09,647 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-avatar to disk
+2020-02-11 15:54:09,656 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier to disk
+2020-02-11 15:54:09,665 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-clearcollect to disk
+2020-02-11 15:54:09,674 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-btc-globalbitlocker to disk
+2020-02-11 15:54:09,683 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-qwipi to disk
+2020-02-11 15:54:09,692 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-trustspay to disk
+2020-02-11 15:54:09,702 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:54:09,712 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-cc-upaywise to disk
+2020-02-11 15:54:09,722 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-quickbit to disk
+2020-02-11 15:54:09,731 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-upay to disk
+2020-02-11 15:54:09,740 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:54:09,748 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-vespay to disk
+2020-02-11 15:54:09,758 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-directeller to disk
+2020-02-11 15:54:09,769 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-mock-wumg-paymentclicks to disk
+2020-02-11 15:54:09,780 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-bank to disk
+2020-02-11 15:54:09,790 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:54:09,800 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-clearcollect to disk
+2020-02-11 15:54:09,809 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-globalbitlocker to disk
+2020-02-11 15:54:09,819 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-btc-upay to disk
+2020-02-11 15:54:09,829 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-cc-upaywise to disk
+2020-02-11 15:54:09,838 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-ecardon to disk
+2020-02-11 15:54:09,849 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-qwipi to disk
+2020-02-11 15:54:09,858 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-trustspay to disk
+2020-02-11 15:54:09,868 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cc-upaywise to disk
+2020-02-11 15:54:09,878 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-overnight to disk
+2020-02-11 15:54:09,888 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-cheque-standard to disk
+2020-02-11 15:54:09,898 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-emerchant to disk
+2020-02-11 15:54:09,906 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-giap to disk
+2020-02-11 15:54:09,917 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-ids-idebit to disk
+2020-02-11 15:54:09,927 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-mercadonet to disk
+2020-02-11 15:54:09,936 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-netaxept to disk
+2020-02-11 15:54:09,944 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-none-none to disk
+2020-02-11 15:54:09,954 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-etransfer to disk
+2020-02-11 15:54:09,963 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-pp-interac to disk
+2020-02-11 15:54:09,971 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-quickbit to disk
+2020-02-11 15:54:09,981 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-upay-upay to disk
+2020-02-11 15:54:09,991 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:54:09,999 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-vespay to disk
+2020-02-11 15:54:10,008 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-directeller to disk
+2020-02-11 15:54:10,018 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paycr to disk
+2020-02-11 15:54:10,027 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-cashier-pr-wumg-paymentclicks to disk
+2020-02-11 15:54:10,036 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino to disk
+2020-02-11 15:54:10,045 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-2winpower to disk
+2020-02-11 15:54:10,055 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-mock-all to disk
+2020-02-11 15:54:10,063 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-2winpower to disk
+2020-02-11 15:54:10,072 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-betsoft to disk
+2020-02-11 15:54:10,082 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-donira to disk
+2020-02-11 15:54:10,091 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-gogame to disk
+2020-02-11 15:54:10,100 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-livedealer to disk
+2020-02-11 15:54:10,109 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-nucleus to disk
+2020-02-11 15:54:10,119 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-rival to disk
+2020-02-11 15:54:10,127 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-sgs to disk
+2020-02-11 15:54:10,136 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-casino-pr-supera to disk
+2020-02-11 15:54:10,145 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-changelog to disk
+2020-02-11 15:54:10,154 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-document to disk
+2020-02-11 15:54:10,163 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-domain to disk
+2020-02-11 15:54:10,171 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-lottery to disk
+2020-02-11 15:54:10,181 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-donira-scratch to disk
+2020-02-11 15:54:10,190 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-entity to disk
+2020-02-11 15:54:10,201 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-event to disk
+2020-02-11 15:54:10,213 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-exchange to disk
+2020-02-11 15:54:10,222 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-games to disk
+2020-02-11 15:54:10,230 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-geo to disk
+2020-02-11 15:54:10,241 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-leaderboard to disk
+2020-02-11 15:54:10,250 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-limit to disk
+2020-02-11 15:54:10,258 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-machine to disk
+2020-02-11 15:54:10,267 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail to disk
+2020-02-11 15:54:10,277 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-mail-pr-smtp to disk
+2020-02-11 15:54:10,286 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-missions to disk
+2020-02-11 15:54:10,294 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-notifications to disk
+2020-02-11 15:54:10,303 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-product to disk
+2020-02-11 15:54:10,313 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg to disk
+2020-02-11 15:54:10,322 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:54:10,331 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-pushmsg-pr-onesignal to disk
+2020-02-11 15:54:10,341 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-raf to disk
+2020-02-11 15:54:10,350 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-games to disk
+2020-02-11 15:54:10,358 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-machines-donira to disk
+2020-02-11 15:54:10,368 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-player-trans to disk
+2020-02-11 15:54:10,377 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players to disk
+2020-02-11 15:54:10,386 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-report-players-donira to disk
+2020-02-11 15:54:10,395 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-settlement to disk
+2020-02-11 15:54:10,405 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms to disk
+2020-02-11 15:54:10,414 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-mock-clickatell to disk
+2020-02-11 15:54:10,422 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-sms-pr-clickatell to disk
+2020-02-11 15:54:10,431 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-stats to disk
+2020-02-11 15:54:10,441 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-translate to disk
+2020-02-11 15:54:10,450 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user to disk
+2020-02-11 15:54:10,459 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-mock-vipps to disk
+2020-02-11 15:54:10,470 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-vipps to disk
+2020-02-11 15:54:10,479 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-user-pr-youwager to disk
+2020-02-11 15:54:10,488 writing template file /home/msl/Scripts/k8s-creation-scripts/services/svc-xp to disk
+2020-02-11 15:54:10,498 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-donira-admin to disk
+2020-02-11 15:54:10,507 writing template file /home/msl/Scripts/k8s-creation-scripts/services/ui-network-admin to disk
+2020-02-11 15:54:10,515 writing template file /home/msl/Scripts/k8s-creation-scripts/services/youwager-mock to disk
+2020-02-11 15:54:10,524 writing template file /home/msl/Scripts/k8s-creation-scripts/services/zabbix-server to disk
+2020-02-11 15:54:10,530 completed program run, service definitions created and written.
+2020-02-11 16:18:50,314 Program started
+2020-02-11 16:18:59,373 Program started
+2020-02-11 16:21:02,003 Program started
+2020-02-11 16:22:06,037 Program started
+2020-02-11 16:23:43,236 Program started
