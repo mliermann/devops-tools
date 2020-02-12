@@ -9,7 +9,6 @@ import logging
 from pprint import pprint
 import os
 import sys
-from shutil import copyfile
 import yaml
 import re
 import csv
@@ -142,21 +141,6 @@ def envParser(inFile):
     return envVars
 
 
-def copyTemplateFile(serviceName):
-    """
-    copy template from templates/svctemplaye.yml to services/<servicename>.yml
-    :param serviceName: service name
-    :return: OK, ort ERR on failure
-    """
-    destPath = "services/%s.yml" % serviceName
-    try:
-        copyfile('templates/svctemplate.yml', destPath)
-    except Exception, e:
-        logWriter("could not create service definition file %s" % destPath, ERROR)
-        return ERR
-    return OK
-
-
 def parseTemplate(templateFile, verbose=False):
     """
     read YAML file into Python dict & return
@@ -224,11 +208,13 @@ if __name__ == "__main__":
     myEnvironment = envParser(myOpts.envFile)
     if myEnvironment == ERR:
         logWriter("Cannot parse environment file %s - aborting" % myOpts.envFile, CRITICAL)
+        print "Cannot parse environment file %s - aborting" % myOpts.envFile
         sys.exit(1)
     # parse services file next, abort on failure
     myServices = svcCsvFileParser(myOpts.svcFile)
     if myServices == ERR:
         logWriter("Cannot parse services file %s - aborting" % myOpts.svcFile, CRITICAL)
+        print "Cannot parse services file %s - aborting" % myOpts.svcFile
         sys.exit(1)
     if myOpts.test:
         pprint(myServices)
@@ -237,6 +223,7 @@ if __name__ == "__main__":
     templateData = parseTemplate('svctemplate.yml')
     if templateData == "ERR":
         logWriter("cannot parse service template - aborting program run.", CRITICAL)
+        print "Cannot parse base service template %s - aborting program run." % 'svctemplate.yml'
         sys.exit(1)
     # we have a valid service template loaded now & can begin to create services based on it
     # but first, split templateData into deployBaseTemplate and serviceBaseTemplate
@@ -316,6 +303,7 @@ if __name__ == "__main__":
                               % myOpts.svcDestPath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
+                    print "Error writing templates - check log files!"
                     sys.exit(1)
             if not os.path.exists(myOpts.svcDestPath):
                 try:
@@ -325,6 +313,7 @@ if __name__ == "__main__":
                               % myOpts.svcDestPath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
+                    print "Error writing templates - check log files!"
                     sys.exit(1)
             templateOutName = os.path.join(myOpts.svcDestPath, myService['serviceName'])
         else:
@@ -338,6 +327,7 @@ if __name__ == "__main__":
                               % basePath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
+                    print "Error writing templates - check log files!"
                     sys.exit(1)
             if not os.path.isdir(basePath):
                 try:
@@ -347,6 +337,7 @@ if __name__ == "__main__":
                               % basePath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
+                    print "Error writing templates - check log files!"
                     sys.exit(1)
             templateOutName = os.path.join(basePath, myService['serviceName'])
         # we have the target path now & can write the YAML to disk
@@ -354,6 +345,7 @@ if __name__ == "__main__":
             logWriter("writing template file %s to disk" % templateOutName, INFO)
         writeTemplate(templateOutName, thisDeployment, thisService)
     logWriter("completed program run, service definitions created and written.")
+    print "Completed program run, service definitions created and written."
     sys.exit(0)
 
 
