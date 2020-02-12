@@ -56,7 +56,6 @@ def makeCliParser():
     progDescription = progDescription + "\n * ServiceName"
     progDescription = progDescription + "\n * ImageNameName"
     progDescription = progDescription + "\n * ImageTag"
-    progDescription = progDescription + "\n * EnvVarName (possibly unused?)"
     progDescription = progDescription + "\n * DbServer (optional)"
     progDescription = progDescription + "\n * DbName (optional)"
     progDescription = progDescription + "\n * JAVA_HEAP_MAX"
@@ -75,6 +74,8 @@ def makeCliParser():
     myParser.add_argument('-t', '--test', action='store_true', default=False, help='testing mode ON (default: off)')
     myParser.add_argument('-d', '--destination', action='store', dest="svcDestPath", default="services",
                           help="destination path for created templates (default: services)")
+    myParser.add_argument('-T', '--template', action='store', default='svctemplate.yml', dest='baseTemplate',
+                          help='base template to use (default: svctemplate.yml)')
     return myParser
 
 
@@ -218,11 +219,18 @@ if __name__ == "__main__":
     if myOpts.test:
         pprint(myServices)
     # have services and environment variables parsed, can now do actual work
+    # check if service template file exists, exit with error if it does not
+    if myOpts.verbose:
+        logWriter("using file %s as base template" % myOpts.baseTemplate, INFO)
+    if not os.path.isfile(myOpts.baseTemplate):
+        logWriter("base template %s not found or not readable - aborting!" % myOpts.baseTemplate, CRITICAL)
+        print "Base template %s not found or not readable - aborting!" % myOpts.baseTemplate
+        sys.exit(1)
     # try to parse the service template file
-    templateData = parseTemplate('svctemplate.yml')
+    templateData = parseTemplate(myOpts.baseTemplate)
     if templateData == "ERR":
         logWriter("cannot parse service template - aborting program run.", CRITICAL)
-        print "Cannot parse base service template %s - aborting program run." % 'svctemplate.yml'
+        print "Cannot parse base service template %s - aborting program run." % myOpts.baseTemplate
         sys.exit(1)
     # we have a valid service template loaded now & can begin to create services based on it
     # but first, split templateData into deployBaseTemplate and serviceBaseTemplate

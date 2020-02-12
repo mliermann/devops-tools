@@ -63,6 +63,8 @@ optional arguments:
   -t, --test            testing mode ON (default: off)
   -d SVCDESTPATH, --destination SVCDESTPATH
                    destination path for created templates (default: services)
+  -T BASETEMPLATE, --template BASETEMPLATE
+                        base template to use (default: svctemplate.yml)
 ```
 For example, to process service manifest file `devservices.csv` and environment file `dev.env` and create output templates
 at filesystem location `/home/kubernetes/develop`, use the following command:
