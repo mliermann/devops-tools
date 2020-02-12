@@ -8,9 +8,9 @@ manifest file in CSV format and an environment file.
 You will need the following:
 * a CSV formatted file listing services you wish to deploy. The file needs to be formatted as follows:
 ```
- ServiceName;ImageName;ImageTag;EnvVarName;DbServer;DbName;JAVA_HEAP_MAX;JAVA_META_MAX;JAVA_STACK_MAX
+ ServiceName;ImageName;ImageTag;DbServer;DbName;JAVA_HEAP_MAX;JAVA_META_MAX;JAVA_STACK_MAX
 ```
- e.g. `carbon-relay-ng;raintank/carbon-relay-ng;develop;server_carbon_relay_ng;;;768;192;10`
+ e.g. `carbon-relay-ng;raintank/carbon-relay-ng;develop;;;768;192;10`
 * a file listing environment variables, formatted like a Bash dotfile, like so:
 ~~~
 export CREATE_DATE=`date +%Y-%m-%d`
@@ -81,5 +81,6 @@ multiple namespaces in the same file
 
 ## Version history
 * version 1.0 - February 2020 - first production version
+* version 1.1 - February 2020 - removed EnvVarName field from input CSV file and from code
  
 

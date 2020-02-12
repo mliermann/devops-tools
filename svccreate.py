@@ -84,7 +84,7 @@ def svcCsvFileParser(inFile):
     :param inFile: input CSV file containing service details
     :return: list of dicts, or ERR
     """
-    fieldNames=['ServiceName','ImageName','ImageTag','EnvVarName','DbServer','DbName','JAVA_HEAP_MAX','JAVA_META_MAX','JAVA_STACK_MAX']
+    fieldNames=['ServiceName','ImageName','ImageTag','DbServer','DbName','JAVA_HEAP_MAX','JAVA_META_MAX','JAVA_STACK_MAX']
     serviceData = []
     try:
         with open(inFile) as f:
@@ -96,7 +96,6 @@ def svcCsvFileParser(inFile):
                 serviceDetail['serviceName'] = row['ServiceName']
                 serviceDetail['imageName'] = row['ImageName']
                 serviceDetail['imageTag'] = row['ImageTag']
-                serviceDetail['envVarName'] = row['EnvVarName']
                 serviceDetail['dbServer'] = row['DbServer']
                 serviceDetail['dbName'] = row['DbName']
                 serviceDetail['javaHeapMax'] = row['JAVA_HEAP_MAX']
