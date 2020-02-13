@@ -11,23 +11,39 @@ You will need the following:
  ServiceName;ImageName;ImageTag;DbServer;DbName;JAVA_HEAP_MAX;JAVA_META_MAX;JAVA_STACK_MAX
 ```
  e.g. `carbon-relay-ng;raintank/carbon-relay-ng;develop;;;768;192;10`
-* a file listing environment variables, formatted like a Bash dotfile, like so:
+* a file listing environment variables, formatted like a Windows INI file, like so:
 ~~~
-export CREATE_DATE=`date +%Y-%m-%d`
-export AWS_ACCOUNT_ID=651937603365
-export AWS_ACCESS_KEY_ID=AKIAJ3LKDEAJZOCJJTYA
-export AWS_SECRET_ACCESS_KEY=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
-export AWS_ACTION=create
-export AWS_VERSION=1.14
-export AWS_DNS=dev.playsafesa.com
-export AWS_JSON=key-playsafe-dev.json
-export AWS_PROJECT_ID=develop
-export ASW_CLUSTER_TYPE=r5.2xlarge
-export AWS_ZONES=eu-west-3a,eu-west-3b,eu-west-3c
-export AWS_REGION=eu-west-3
-export AWS_REG=registry.gitlab.com/playsafe/lithium
-export AWS_TAG=develop
+[develop]
+AWS_ACCOUNT_ID:99999999999
+AWS_ACCESS_KEY_ID:thishasbeenredacted
+AWS_SECRET_ACCESS_KEY:thishasalsobeenredacted
+AWS_ACTION:create
+AWS_VERSION:1.14
+AWS_DNS:dev.playsafesa.com
+AWS_JSON:key-playsafe-dev.json
+AWS_PROJECT_ID:develop
+ASW_CLUSTER_TYPE:r5.2xlarge
+AWS_ZONES:eu-west-3a,eu-west-3b,eu-west-3c
+AWS_REGION:eu-west-3
+AWS_REG:registry.gitlab.com/playsafe/lithium
+AWS_TAG:develop
+[staging]
+AWS_ACCOUNT_ID:99999999999
+AWS_ACCESS_KEY_ID:thishasbeenredacted
+AWS_SECRET_ACCESS_KEY:thishasalsobeenredacted
+AWS_ACTION:create
+AWS_VERSION:1.14
+AWS_DNS:playsafesa.com
+AWS_JSON:key-playsafe-dev.json
+AWS_PROJECT_ID:staging
+ASW_CLUSTER_TYPE:r5.2xlarge
+AWS_ZONES:eu-west-3a,eu-west-3b,eu-west-3c
+AWS_REGION:eu-west-3
+AWS_REG:registry.gitlab.com/playsafe/lithium
+AWS_TAG:staging
 ~~~
+Each namespace forms its own named section; if the namespace specified on the command-line is not present in this file,
+the script will terminate with an error.
 * Python 2.7 and its standard library
 
 ## Usage
@@ -73,16 +89,14 @@ at filesystem location `/home/kubernetes/develop`, use the following command:
 ```
 
 ## Notes, caveats, improvements
-* the `-n` command line parameter, which specifies namespace, is currently not used; namespace in deployment definition
-is instead based on the `AWS_PROJECT_ID` environment variable - it may be desirable to allow this environment variable
-to be overridden by spoecifying an optional namespace parameter
-* base service template to use is currently hard coded - make this an optional command-line parameter in a future version
 * add the option to push generated deployment configuration files to Git
-* move from using a per-namespace environment file to a single ConfigParser format config file that has settings for 
-multiple namespaces in the same file
+
 
 ## Version history
 * version 1.0 - February 2020 - first production version
 * version 1.1 - February 2020 - removed EnvVarName field from input CSV file and from code
+* version 1.2 - February 2020 - made base template a command-line parameter rather than hardcoded
+* version 1.3 - February 2020 - allowed --namespace parameter to override namespace from environment definition file
+* version 1.4 - February 2020 - implemented support for unified environment definition file in ConfigParser / .ini file format
  
 

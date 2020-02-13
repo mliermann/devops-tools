@@ -12,6 +12,7 @@ import sys
 import yaml
 import re
 import csv
+import ConfigParser
 
 OK = "OK"
 ERR = "ERR"
@@ -68,7 +69,7 @@ def makeCliParser():
                           help=("environment variables source file (default: %s)" % ".env"))
     myParser.add_argument('-s', '--svcfile', action='store', default="svcfile", dest="svcFile",
                           help=("service details source file (default: %s)" % "svcfile"))
-    myParser.add_argument('-n', '--namespace', action='store', default="develop", dest="svcNamespace",
+    myParser.add_argument('-n', '--namespace', action='store', default="NONE", dest="svcNamespace",
                           help="namespace / project ID to use (default: develop)")
     myParser.add_argument('-v', '--verbose', action='store_true', default=False, help="verbose mode (default: off)")
     myParser.add_argument('-t', '--test', action='store_true', default=False, help='testing mode ON (default: off)')
@@ -141,10 +142,46 @@ def envParser(inFile):
     return envVars
 
 
+def envFileParser(envFile, k8sNamespace):
+    """
+    parses a ConfigParser-formatted environment definition
+    :param envFile: ConfigParser-format configuration file with a section per namespace
+    :param k8sNamespace: K8S namespace (needs to match AWS_PROJECT_ID, else return an error
+    :return: Pythonic dict, or ERR on failures
+    """
+    # first check if this file even exists
+    # then:
+    #   - get list of sections via RawConfigParser.sections()
+    #   - check if k8sNamespace is in sections; if not, return ERR
+    #   - use RawConfigParser.items() to return key-value pairs in desired section
+    #   - loop over the result of the above & map to Python dict
+    #   - return dict - output will remain the same as from envParser
+    # only needed code change for rest of script is to pass desired namespace to envFileParser along with env file name
+    if not os.path.isfile(envFile):
+        logWriter("could not locate K8S environment file %s, aborting!" % envFile, CRITICAL)
+        return ERR
+    try:
+        thisConfig = ConfigParser.RawConfigParser()
+        thisConfig.readfp(open(envFile))
+        if thisConfig.has_section(k8sNamespace):
+            envVars = {}
+            for key, value in thisConfig.items(k8sNamespace):
+                envVars[str(key).upper()] = value
+            return envVars
+        else:
+            logWriter("could not find environment details for namespace %s in file %s" % (k8sNamespace, envFile), CRITICAL)
+            logWriter("aborting program run!", CRITICAL)
+            print "ERROR: Could not find environment details for namespace %s in file %s" % (k8sNamespace, envFile)
+            return ERR
+    except Exception, e:
+        logWriter("error parsing config file %s: %s" % (envFile, e), CRITICAL)
+        return ERR
+
+
 def parseTemplate(templateFile, verbose=False):
     """
     read YAML file into Python dict & return
-    :param templateFile: service template file, usually templates/svctemplaye.yml
+    :param templateFile: service template file, from myOpts.baseTemplate
     :return: Python dict or ERR
     """
     try:
@@ -205,7 +242,8 @@ if __name__ == "__main__":
         logWriter(("Using environment file %s for this run" % myOpts.envFile), INFO)
         logWriter(("Using service definition file %s for this run" % myOpts.svcFile), INFO)
     # parse our environment, or try to
-    myEnvironment = envParser(myOpts.envFile)
+    targetNamespace = myOpts.svcNamespace
+    myEnvironment = envFileParser(myOpts.envFile, targetNamespace)
     if myEnvironment == ERR:
         logWriter("Cannot parse environment file %s - aborting" % myOpts.envFile, CRITICAL)
         print "Cannot parse environment file %s - aborting" % myOpts.envFile
@@ -253,7 +291,7 @@ if __name__ == "__main__":
         thisService = serviceBaseTemplate
         thisDeployment['metadata']['labels']['app'] = myService['serviceName']
         thisDeployment['metadata']['name'] = myService['serviceName']
-        thisDeployment['metadata']['namespace']= str(myEnvironment['AWS_PROJECT_ID'])
+        thisDeployment['metadata']['namespace']= targetNamespace
         thisDeployment['spec']['selector']['matchLabels']['app'] = myService['serviceName']
         thisDeployment['spec']['template']['metadata']['labels']['app'] = myService['serviceName']
         thisDeployment['spec']['template']['spec']['affinity']['podAntiAffinity']['preferredDuringSchedulingIgnoredDuringExecution'][0]['podAffinityTerm']['labelSelector']['matchExpressions'][0]['values'][0] = myService['serviceName']
@@ -293,7 +331,7 @@ if __name__ == "__main__":
             pprint(thisDeployment)
         # make changes to service template data
         thisService['metadata']['name'] = myService['serviceName']
-        thisService['metadata']['namespace'] = str(myEnvironment['AWS_PROJECT_ID'])
+        thisService['metadata']['namespace'] = targetNamespace
         thisService['metadata']['labels']['app'] = myService['serviceName']
         thisService['spec']['selector']['app'] = myService['serviceName']
         if myOpts.test:
