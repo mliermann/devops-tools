@@ -52,8 +52,8 @@ def makeCliParser():
     :return: argparse instance
     """
     progDescription="A tool to generate K8S deployment files from an environment specification file & a service manifest."
-    progDescription = progDescription + "\nEnvironment specification is a standard Bash dotfile that exports environment variables."
-    progDescription = progDescription + "\nService manifest is a CSV file with headers and nine columns:"
+    progDescription = progDescription + "\nEnvironment specification is an INI-format file that holds environment variables."
+    progDescription = progDescription + "\nService manifest is a CSV file with headers and eight columns:"
     progDescription = progDescription + "\n * ServiceName"
     progDescription = progDescription + "\n * ImageNameName"
     progDescription = progDescription + "\n * ImageTag"

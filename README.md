@@ -53,12 +53,11 @@ usage: svccreate.py [-h] [-c ENVFILE] [-s SVCFILE] [-n SVCNAMESPACE] [-v] [-t]
                     [-d SVCDESTPATH]
 
 A tool to generate K8S deployment files from an environment specification file & a service manifest.
-Environment specification is a standard Bash dotfile that exports environment variables.
-Service manifest is a CSV file with headers and nine columns:
+Environment specification is an INI-format file that holds environment variables.
+Service manifest is a CSV file with headers and eight columns:
  * ServiceName
  * ImageNameName
  * ImageTag
- * EnvVarName (possibly unused?)
  * DbServer (optional)
  * DbName (optional)
  * JAVA_HEAP_MAX
