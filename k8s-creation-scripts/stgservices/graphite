@@ -1,0 +1,98 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  labels:
+    app: graphite
+  name: graphite
+  namespace: staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: graphite
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: graphite
+        component: hazelcast
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - graphite
+              topologyKey: kubernetes.io/hostname
+            weight: 100
+      containers:
+      - env:
+        - name: SPRING_CLOUD_CONFIG_URI
+          value: http://server-config:8080
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql:///?useSSL=false&characterEncoding=utf8
+        - name: JAVA_OPTS
+          value: -Dnetworkaddress.cache.ttl=60
+        - name: JAVA_HEAP_MAX
+          value: 768m
+        - name: JAVA_META_MAX
+          value: 192m
+        - name: JAVA_STACK_MAX
+          value: 10m
+        image: registry.gitlab.com/playsafe/lithium/docker/graphite:develop
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /health
+            port: 7000
+            scheme: HTTP
+          initialDelaySeconds: 120
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: graphite
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 25
+          httpGet:
+            path: /health
+            port: 7000
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 8
+        resources:
+          limits:
+            cpu: 1000m
+          requests:
+            cpu: 150m
+      imagePullSecrets:
+      - name: gitlab.com
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: graphite
+  name: graphite
+  namespace: staging
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: graphite
+  type: NodePort

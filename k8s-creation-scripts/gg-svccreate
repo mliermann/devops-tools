@@ -1,0 +1,323 @@
+#!/bin/bash
+source ./.env
+AWS_PROJECT_ID=gogame
+clear
+echo "#########################################"
+echo "## This will create the services files ##"
+echo "#########################################"
+for (( i=10; i>0; i--)); do
+    printf "\rStarting script in $i seconds.  Hit any key to continue."
+    read -s -n 1 -t 1 key
+    if [ $? -eq 0 ]
+    then
+        break
+    fi
+done
+echo
+rm -f services/*
+
+nf=1
+i=1
+cat svcfile | while read filename; do
+  newfile=`awk 'FNR == '$nf' {print $1}' svcfile`
+  cp -i templates/svctemplate.yml "services/$newfile".yml
+  svcname=`awk 'FNR == '$i' {print $1}' svcfile`
+  dbserver=`awk 'FNR == '$i' {print $2}' svcfile`
+  dbname=`awk 'FNR == '$i' {print $3}' svcfile`
+  sed -i "s/svcname/$svcname/g" "services/$newfile".yml
+  sed -i "s/dbserver/$dbserver/g" "services/$newfile".yml
+  sed -i "s/dbname/$dbname/g" "services/$newfile".yml
+  sed -i "s/PROJECT_ID/$AWS_PROJECT_ID/g" "services/$newfile".yml
+  sed -i "s~REGISTRY~$AWS_REG~g" "services/$newfile".yml
+
+  let i++
+  let nf++
+done
+sleep 2
+# read -p "Press [Enter] to continue..."
+#################################################################
+sed -i "s~IMAGE~$server_sshd~g" "services/sshd".yml
+sed -i "s/TAG/$server_sshd_tag/g" "services/sshd".yml
+
+sed -i "s~IMAGE~$service_user_mock_vipps~g" "services/svc-user-mock-vipps".yml
+sed -i "s/TAG/$service_user_mock_vipps_tag/g" "services/svc-user-mock-vipps".yml
+
+sed -i "s~IMAGE~$service_mail_provider_smtp~g" "services/svc-mail-pr-smtp".yml
+sed -i "s/TAG/$service_mail_provider_smtp_tag/g" "services/svc-mail-pr-smtp".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_wumg_paycr~g" "services/svc-cpp-wumg-paycr".yml
+sed -i "s/TAG/$service_cashier_processor_wumg_paycr_tag/g" "services/svc-cpp-wumg-paycr".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_wumg_directeller~g" "services/svc-cpp-wumg-directeller".yml
+sed -i "s/TAG/$service_cashier_processor_wumg_directeller_tag/g" "services/svc-cpp-wumg-directeller".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_wumg_paymentclicks~g" "services/svc-cpm-wumg-paymentclicks".yml
+sed -i "s/TAG/$service_cashier_processor_wumg_paymentclicks_tag/g" "services/svc-cpm-wumg-paymentclicks".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_wumg_paymentclicks~g" "services/svc-cpm-wumg-paymentclicks".yml
+sed -i "s/TAG/$service_cashier_mock_wumg_paymentclicks_tag/g" "services/svc-cpm-wumg-paymentclicks".yml
+
+sed -i "s~IMAGE~$service_sms_mock_clickatell~g" "services/svc-smsm-clickatell".yml
+sed -i "s/TAG/$service_sms_mock_clickatell_tag/g" "services/svc-smsm-clickatell".yml
+
+sed -i "s~IMAGE~$service_sms_provider_clickatell~g" "services/svc-smsp-clickatell".yml
+sed -i "s/TAG/$service_sms_provider_clickatell_tag/g" "services/svc-smsp-clickatell".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_cc_qwipi~g" "services/svc-cpp-cc-qwipi".yml
+sed -i "s/TAG/$service_cashier_processor_cc_qwipi_tag/g" "services/svc-cpp-cc-qwipi".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_btc_upay~g" "services/svc-cpp-btc-upay".yml
+sed -i "s/TAG/$service_cashier_processor_btc_upay_tag/g" "services/svc-cpp-btc-upay".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_cc_upaywise~g" "services/svc-cpm-cc-upaywise".yml
+sed -i "s/TAG/$service_cashier_mock_cc_upaywise_tag/g" "services/svc-cpm-cc-upaywise".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_cc_trustspay~g" "services/svc-cpm-cc-trustspay".yml
+sed -i "s/TAG/$service_cashier_mock_cc_trustspay_tag/g" "services/svc-cpm-cc-trustspay".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_cc_qwipi~g" "services/svc-cpm-cc-qwipi".yml
+sed -i "s/TAG/$service_cashier_mock_cc_qwipi_tag/g" "services/svc-cpm-cc-qwipi".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_upay~g" "services/svc-cpm-upay".yml
+sed -i "s/TAG/$service_cashier_mock_upay_tag/g" "services/svc-cpm-upay".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_upay_upay~g" "services/svc-cpp-upay-upay".yml
+sed -i "s/TAG/$service_cashier_processor_upay_upay_tag/g" "services/svc-cpp-upay-upay".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_btc_globalbitlocker~g" "services/svc-cpp-btc-gbl".yml
+sed -i "s/TAG/$service_cashier_processor_btc_globalbitlocker_tag/g" "services/svc-cpp-btc-gbl".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_cc_ecardon~g" "services/svc-cpp-cc-ecardon".yml
+sed -i "s/TAG/$service_cashier_processor_cc_ecardon_tag/g" "services/svc-cpp-cc-ecardon".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_cc_upaywise~g" "services/svc-cpp-cc-upaywise".yml
+sed -i "s/TAG/$service_cashier_processor_cc_upaywise_tag/g" "services/svc-cpp-cc-upaywise".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_wumg_directeller~g" "services/svc-cpm-wumg-directeller".yml
+sed -i "s/TAG/$service_cashier_mock_wumg_directeller_tag/g" "services/svc-cpm-wumg-directeller".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_btc_globalbitlocker~g" "services/svc-cpm-btc-gbl".yml
+sed -i "s/TAG/$service_cashier_mock_btc_globalbitlocker_tag/g" "services/svc-cpm-btc-gbl".yml
+
+sed -i "s~IMAGE~$service_casino_provider_2winpower~g" "services/svc-cpp-2winpower".yml
+sed -i "s/TAG/$service_casino_provider_2winpower_tag/g" "services/svc-cpp-2winpower".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_cc_trustspay~g" "services/svc-cpp-cc-trustspay".yml
+sed -i "s/TAG/$service_cashier_processor_cc_trustspay_tag/g" "services/svc-cpp-cc-trustspay".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_btc_clearcollect~g" "services/svc-cpp-btc-clearcollect".yml
+sed -i "s/TAG/$service_cashier_processor_btc_clearcollect_tag/g" "services/svc-cpp-btc-clearcollect".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_none_none~g" "services/svc-cpp-none-none".yml
+sed -i "s/TAG/$service_cashier_processor_none_none_tag/g" "services/svc-cpp-none-none".yml
+
+sed -i "s~IMAGE~$service_casino_provider_nucleus~g" "services/svc-casino-pr-nucleus".yml
+sed -i "s/TAG/$service_casino_provider_nucleus_tag/g" "services/svc-casino-pr-nucleus".yml
+
+sed -i "s~IMAGE~$service_casino_provider_betsoft~g" "services/svc-casino-pr-betsoft".yml
+sed -i "s/TAG/$service_casino_provider_betsoft_tag/g" "services/svc-casino-pr-betsoft".yml
+
+#sed -i "s~IMAGE~$~g" "svc-casino-pr-connective".yml
+
+sed -i "s~IMAGE~$service_casino_provider_livedealer~g" "services/svc-casino-pr-livedealer".yml
+sed -i "s/TAG/$service_casino_provider_livedealer_tag/g" "services/svc-casino-pr-livedealer".yml
+
+sed -i "s~IMAGE~$service_casino_provider_rival~g" "services/svc-casino-pr-rival".yml
+sed -i "s/TAG/$service_casino_provider_rival_tag/g" "services/svc-casino-pr-rival".yml
+
+sed -i "s~IMAGE~$service_casino_provider_supera~g" "services/svc-casino-pr-supera".yml
+sed -i "s/TAG/$service_casino_provider_supera_tag/g" "services/svc-casino-pr-supera".yml
+
+sed -i "s~IMAGE~$service_casino_mock_2winpower~g" "services/svc-cpm-2winpower".yml
+sed -i "s/TAG/$service_casino_mock_2winpower_tag/g" "services/svc-cpm-2winpower".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_bank~g" "services/svc-cashier-pr-bank".yml
+sed -i "s/TAG/$service_cashier_processor_bank_tag/g" "services/svc-cashier-pr-bank".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_btc_clearcollect~g" "services/svc-cpm-btc-clearcollect".yml
+sed -i "s/TAG/$service_cashier_mock_btc_clearcollect_tag/g" "services/svc-cpm-btc-clearcollect".yml
+
+#sed -i "s~IMAGE~$~g" "svc-cashier-pr-mnet".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_netaxept~g" "services/svc-cashier-pr-netaxept".yml
+sed -i "s/TAG/$service_cashier_processor_netaxept_tag/g" "services/svc-cashier-pr-netaxept".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_quickbit~g" "services/svc-cashier-pr-quickbit".yml
+sed -i "s/TAG/$service_cashier_processor_quickbit_tag/g" "services/svc-cashier-pr-quickbit".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_vespay~g" "services/svc-cashier-pr-vespay".yml
+sed -i "s/TAG/$service_cashier_processor_vespay_tag/g" "services/svc-cashier-pr-vespay".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_vespay~g" "services/svc-cashier-mock-vespay".yml
+sed -i "s/TAG/$service_cashier_mock_vespay_tag/g" "services/svc-cashier-mock-vespay".yml
+
+sed -i "s~IMAGE~$service_affiliate~g" "services/svc-aff".yml
+sed -i "s/TAG/$service_affiliate_tag/g" "services/svc-aff".yml
+
+sed -i "s~IMAGE~$service_cashier_mock_quickbit~g" "services/svc-cashier-mock-quickbit".yml
+sed -i "s/TAG/$service_cashier_mock_quickbit_tag/g" "services/svc-cashier-mock-quickbit".yml
+
+sed -i "s~IMAGE~$service_access_provider_kycgbg~g" "services/svc-access-pr-kycgbg".yml
+sed -i "s/TAG/$service_access_provider_kycgbg_tag/g" "services/svc-access-pr-kycgbg".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_giap~g" "services/svc-cashier-pr-giap".yml
+sed -i "s/TAG/$service_cashier_processor_giap_tag/g" "services/svc-cashier-pr-giap".yml
+
+sed -i "s~IMAGE~$service_cashier_processor_ids_idebit~g" "services/svc-cashier-pr-ids-idebit".yml
+sed -i "s/TAG/$service_cashier_processor_ids_idebit_tag/g" "services/svc-cashier-pr-ids-idebit".yml
+
+sed -i "s~IMAGE~$service_affiliate_provider_ia~g" "services/svc-affiliate-pr-ia".yml
+sed -i "s/TAG/$service_affiliate_provider_ia_tag/g" "services/svc-affiliate-pr-ia".yml
+
+#### END NEW ####
+
+sed -i "s~IMAGE~$service_affiliate_provider_ia~g" "services/svc-affiliate-pr-ia".yml
+sed -i "s/TAG/$service_affiliate_provider_ia_tag/g" "services/svc-affiliate-pr-ia".yml
+
+sed -i "s~IMAGE~$service_affiliate~g" "services/svc-affiliate".yml
+sed -i "s/TAG/$service_affiliate_tag/g" "services/svc-affiliate".yml
+
+sed -i "s~IMAGE~$service_avatar~g" "services/svc-avatar".yml
+sed -i "s/TAG/$service_avatar_tag/g" "services/svc-avatar".yml
+
+sed -i "s~IMAGE~$service_stats~g" "services/svc-stats".yml
+sed -i "s/TAG/$service_stats_tag/g" "services/svc-stats".yml
+
+sed -i "s~IMAGE~$service_casino_mock_all~g" "services/svc-casino-mock-all".yml
+sed -i "s/TAG/$service_casino_mock_all_tag/g" "services/svc-casino-mock-all".yml
+
+sed -i "s~IMAGE~$service_exchange~g" "services/svc-exchange".yml
+sed -i "s/TAG/$service_exchange_tag/g" "services/svc-exchange".yml
+
+sed -i "s~IMAGE~$service_missions~g" "services/svc-missions".yml
+sed -i "s/TAG/$service_missions_tag/g" "services/svc-missions".yml
+
+sed -i "s~IMAGE~$service_product~g" "services/svc-product".yml
+sed -i "s/TAG/$service_product_tag/g" "services/svc-product".yml
+
+sed -i "s~IMAGE~$service_pushmsg~g" "services/svc-pushmsg".yml
+sed -i "s/TAG/$service_pushmsg_tag/g" "services/svc-pushmsg".yml
+
+sed -i "s~IMAGE~$service_pushmsg_provider_onesignal~g" "services/svc-pushmsg-pr-onesignal".yml
+sed -i "s/TAG/$service_pushmsg_provider_onesignal_tag/g" "services/svc-pushmsg-pr-onesignal".yml
+
+sed -i "s~IMAGE~$service_leaderboard~g" "services/svc-leaderboard".yml
+sed -i "s/TAG/$service_leaderboard_tag/g" "services/svc-leaderboard".yml
+
+sed -i "s~IMAGE~$service_mail_provider_smtp~g" "services/svc-mail-pr-smtp".yml
+sed -i "s/TAG/$service_mail_provider_smtp_tag/g" "services/svc-mail-pr-smtp".yml
+
+sed -i "s~IMAGE~$service_xp~g" "services/svc-xp".yml
+sed -i "s/TAG/$service_xp_tag/g" "services/svc-xp".yml
+
+#sed -i "s~IMAGE~$service_cashier_mock_cc_upaywise~g" "services/svc-cashier-mock-cc-upaywise".yml
+#sed -i "s/TAG/$service_cashier_mock_cc_upaywise_tag/g" "services/svc-cashier-mock-cc-upaywise".yml
+
+sed -i "s~IMAGE~$service_notifications~g" "services/svc-notifications".yml
+sed -i "s/TAG/$service_notifications_tag/g" "services/svc-notifications".yml
+
+sed -i "s~IMAGE~$service_access~g" "services/svc-access".yml
+sed -i "s/TAG/$service_access_tag/g" "services/svc-access".yml
+
+sed -i "s~IMAGE~$service_accounting_provider_internal~g" "services/svc-accounting-provider-internal".yml
+sed -i "s/TAG/$service_accounting_provider_internal_tag/g" "services/svc-accounting-provider-internal".yml
+sed -i "s~minReplicas: 1~minReplicas: 3~g" "services/svc-accounting-provider-internal".yml
+sed -i "s~maxReplicas: 2~maxReplicas: 9~g" "services/svc-accounting-provider-internal".yml
+sed -i "s~value: 768~value: 3072~g" "services/svc-accounting-provider-internal".yml
+sed -i "s~value: 192~value: 384~g" "services/svc-accounting-provider-internal".yml
+sed -i "s~value: 10~value: 20~g" "services/svc-accounting-provider-internal".yml
+
+  sed -i "s~IMAGE~$service_accounting~g" "services/svc-accounting".yml
+  sed -i "s/TAG/$service_accounting_tag/g" "services/svc-accounting".yml
+
+  sed -i "s~IMAGE~$service_aff_pvd_pap~g" "services/svc-aff-pvd-pap".yml
+  sed -i "s/TAG/$service_aff_pvd_pap_tag/g" "services/svc-aff-pvd-pap".yml
+
+  sed -i "s~IMAGE~$service_cashier~g" "services/svc-cashier".yml
+  sed -i "s/TAG/$service_cashier_tag/g" "services/svc-cashier".yml
+
+  sed -i "s~IMAGE~$service_casino~g" "services/svc-casino".yml
+  sed -i "s/TAG/$service_casino_tag/g" "services/svc-casino".yml
+  sed -i "s~minReplicas: 1~minReplicas: 3~g" "services/svc-casino".yml
+  sed -i "s~maxReplicas: 2~maxReplicas: 9~g" "services/svc-casino".yml
+
+  sed -i "s~IMAGE~$service_casino_provider_gogame~g" "services/svc-casino-pr-gogame".yml
+  sed -i "s/TAG/$service_casino_provider_gogame_tag/g" "services/svc-casino-pr-gogame".yml
+
+  sed -i "s~IMAGE~$service_changelog~g" "services/svc-changelog".yml
+  sed -i "s/TAG/$service_changelog_tag/g" "services/svc-changelog".yml
+
+  sed -i "s~IMAGE~$service_document~g" "services/svc-document".yml
+  sed -i "s/TAG/$service_document_tag/g" "services/svc-document".yml
+
+  sed -i "s~IMAGE~$service_domain~g" "services/svc-domain".yml
+  sed -i "s/TAG/$service_domain_tag/g" "services/svc-domain".yml
+
+  sed -i "s~IMAGE~$service_event~g" "services/svc-event".yml
+  sed -i "s/TAG/$service_event_tag/g" "services/svc-event".yml
+
+  sed -i "s~IMAGE~$service_games~g" "services/svc-games".yml
+  sed -i "s/TAG/$service_games_tag/g" "services/svc-games".yml
+
+  sed -i "s~IMAGE~$service_geo~g" "services/svc-geo".yml
+  sed -i "s/TAG/$service_geo_tag/g" "services/svc-geo".yml
+
+  sed -i "s~IMAGE~$service_limit~g" "services/svc-limit".yml
+  sed -i "s/TAG/$service_limit_tag/g" "services/svc-limit".yml
+
+  sed -i "s~IMAGE~$service_mail~g" "services/svc-mail".yml
+  sed -i "s/TAG/$service_mail_tag/g" "services/svc-mail".yml
+
+  sed -i "s~IMAGE~$service_report_games~g" "services/svc-report-games".yml
+  sed -i "s/TAG/$service_report_games_tag/g" "services/svc-report-games".yml
+
+  sed -i "s~IMAGE~$service_report_players~g" "services/svc-report-players".yml
+  sed -i "s/TAG/$service_report_players_tag/g" "services/svc-report-players".yml
+
+  sed -i "s~IMAGE~$service_report_player_trans~g" "services/svc-report-player-trans".yml
+  sed -i "s/TAG/$service_report_player_trans_tag/g" "services/svc-report-player-trans".yml
+
+  sed -i "s~IMAGE~$service_settlement~g" "services/svc-settlement".yml
+  sed -i "s/TAG/$service_settlement_tag/g" "services/svc-settlement".yml
+
+  sed -i "s~IMAGE~$service_sms~g" "services/svc-sms".yml
+  sed -i "s/TAG/$service_sms_tag/g" "services/svc-sms".yml
+
+  sed -i "s~IMAGE~$service_sms_mock_clickatell~g" "services/svc-smsm-clickatell".yml
+  sed -i "s/TAG/$service_sms_mock_clickatell_tag/g" "services/svc-smsm-clickatell".yml
+
+  sed -i "s~IMAGE~$service_sms_provider_clickatell~g" "services/svc-smsp-clickatell".yml
+  sed -i "s/TAG/$service_sms_provider_clickatell_tag/g" "services/svc-smsp-clickatell".yml
+
+  sed -i "s~IMAGE~$service_translate~g" "services/svc-translate".yml
+  sed -i "s/TAG/$service_translate_tag/g" "services/svc-translate".yml
+
+  sed -i "s~IMAGE~$service_user~g" "services/svc-user".yml
+  sed -i "s/TAG/$service_user_tag/g" "services/svc-user".yml
+
+  sed -i "s~IMAGE~$service_raf~g" "services/svc-raf".yml
+  sed -i "s/TAG/$service_raf_tag/g" "services/svc-raf".yml
+
+  sed -i "s~IMAGE~$svc_cashier_pr_pp_interac~g" "services/svc-cashier-pr-pp-interac".yml
+  sed -i "s/TAG/$svc_cashier_pr_pp_interac_tag/g" "services/svc-cashier-pr-pp-interac".yml
+
+  sed -i "s~IMAGE~$svc_cashier_pr_pp_etransfer~g" "services/svc-cashier-pr-pp-etransfer".yml
+  sed -i "s/TAG/$svc_cashier_pr_pp_etransfer_tag/g" "services/svc-cashier-pr-pp-etransfer".yml
+
+  sed -i "s~IMAGE~$svc_cashier_pr_emerchant~g" "services/svc-cashier-pr-emerchant".yml
+  sed -i "s/TAG/$svc_cashier_pr_emerchant_tag/g" "services/svc-cashier-pr-emerchant".yml
+
+  sed -i "s~IMAGE~$svc_cashier_pr_cheque_overnight~g" "services/svc-cashier-pr-cheque-overnight".yml
+  sed -i "s/TAG/$svc_cashier_pr_cheque_overnight_tag/g" "services/svc-cashier-pr-cheque-overnight".yml
+
+  sed -i "s~IMAGE~$svc_cashier_pr_cheque_standard~g" "services/svc-cashier-pr-cheque-standard".yml
+  sed -i "s/TAG/$svc_cashier_pr_cheque_standard_tag/g" "services/svc-cashier-pr-cheque-standard".yml
+
+  sed -i "s~IMAGE~$svc_access_pr_iovation~g" "services/svc-access-pr-iovation".yml
+  sed -i "s/TAG/$svc_access_pr_iovation_tag/g" "services/svc-access-pr-iovation".yml
+  
+  sed -i "s~IMAGE~$svc_cashier_pr_neosurf~g" "services/svc-cashier-pr-neosurf".yml
+  sed -i "s/TAG/$svc_cashier_pr_neosurf_tag/g" "services/svc-cashier-pr-neosurf".yml
+
+echo "Services Creations complete..."
+
