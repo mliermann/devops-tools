@@ -346,7 +346,7 @@ def querySingleTermNoSslDateRange(esUrl, esPort, esIndex, esField, esQueryTerm, 
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
@@ -391,7 +391,7 @@ def querySingleTermNoSsl15m(esUrl, esPort, esIndex, esField, esQueryTerm, verbos
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
@@ -705,7 +705,7 @@ def querySingleTermNoSsl(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=F
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
@@ -790,7 +790,7 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
@@ -882,7 +882,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
@@ -971,7 +971,7 @@ def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne
     results = json.loads(response.text)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
-    scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
+    scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
     while results['hits']['hits'] is not None:
         response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
