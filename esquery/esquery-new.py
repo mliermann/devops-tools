@@ -7,6 +7,8 @@ esquery-new.py:     script to perform Elasticsearch queries and return count of 
                     * to support optional SSL client cert based auth
                     * to support filtering results by time
                     * USE PROPER FUCKING QUERIES THIS TIME zOMFG
+                    * changed time range filter to express time in hours, not days, to avoid discrepancies between
+                        this plugin and Kibana
 """
 
 # module imports
@@ -86,17 +88,31 @@ def makeParser():
     simpleParser = cmdParser.add_parser('simple')
     simpleParser.add_argument('-f', '--field', dest="esFieldOne", action="store", help="field to search against")
     simpleParser.add_argument('-q', '--query', dest="esQueryOne", action="store", help="query string")
+    ###
+    simple15mParser = cmdParser.add_parser('simple_15m')
+    simple15mParser.add_argument('-f', '--field', dest="esFieldOne", action="store", help="field to search against")
+    simple15mParser.add_argument('-q', '--query', dest="esQueryOne", action="store", help="query string")
+    ###
     simpleDateParser = cmdParser.add_parser('simple_date')
     simpleDateParser.add_argument('-f', '--field', dest="esFieldOne", action="store", help="field to search against")
     simpleDateParser.add_argument('-q', '--query', dest="esQueryOne", action="store", help="query string")
     simpleDateParser.add_argument('-d', '--days-back', dest='esDaysBack', action='store', type=int,
                                   help='days back to query')
+    ###
     complexAndParser = cmdParser.add_parser('complex_and')
     complexAndParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store",
                                   help="field to search against")
     complexAndParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
     complexAndParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
     complexAndParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
+    complexAnd15mParser = cmdParser.add_parser('complex_and_15m')
+    complexAnd15mParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store",
+                                  help="field to search against")
+    complexAnd15mParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
+    complexAnd15mParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
+    complexAnd15mParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
     complexAndDateParser = cmdParser.add_parser('complex_and_date')
     complexAndDateParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store",
                                       help="field to search against")
@@ -106,11 +122,19 @@ def makeParser():
     complexAndDateParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
     complexAndDateParser.add_argument('-d', '--days-back', dest='esDaysBack', action='store', type=int,
                                       help='days back to query')
+    ###
     complexOrParser = cmdParser.add_parser('complex_or')
     complexOrParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store", help="field to search against")
     complexOrParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
     complexOrParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
     complexOrParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
+    complexOr15mParser = cmdParser.add_parser('complex_or_15m')
+    complexOr15mParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store", help="field to search against")
+    complexOr15mParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
+    complexOr15mParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
+    complexOr15mParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
     complexOrDateParser = cmdParser.add_parser('complex_or_date')
     complexOrDateParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store",
                                      help="field to search against")
@@ -120,11 +144,19 @@ def makeParser():
     complexOrDateParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
     complexOrDateParser.add_argument('-d', '--days-back', dest='esDaysBack', action='store', type=int,
                                      help='days back to query')
+    ###
     complexNotParser = cmdParser.add_parser('complex_not')
     complexNotParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store", help="field to search against")
     complexNotParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
     complexNotParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
     complexNotParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
+    complexNot15mParser = cmdParser.add_parser('complex_not_15m')
+    complexNot15mParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store", help="field to search against")
+    complexNot15mParser.add_argument('-q', '--queryone', dest="esQueryOne", action="store", help="query string")
+    complexNot15mParser.add_argument('-F', '--fieldtwo', dest="esFieldTwo", action="store", help="field to search against")
+    complexNot15mParser.add_argument('-Q', '--querytwo', dest="esQueryTwo", action="store", help="query string")
+    ###
     complexNotDateParser = cmdParser.add_parser('complex_not_date')
     complexNotDateParser.add_argument('-f', '--fieldone', dest="esFieldOne", action="store",
                                       help="field to search against")
@@ -160,7 +192,7 @@ def querySingleTermSslAuth(esUrl, esPort, esIndex, esField, esQueryTerm, esClien
         sys.exit(1)
     searchUrl = "https://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query)
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -190,7 +222,7 @@ def querySingleTermSslAuthDateRange(esUrl, esPort, esIndex, esField, esQueryTerm
                     "bool": {
                         "must": [
                             {"match_phrase": {"%s" % esField: "%s" % esQueryTerm}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ]
                     }
                 }
@@ -200,7 +232,46 @@ def querySingleTermSslAuthDateRange(esUrl, esPort, esIndex, esField, esQueryTerm
         sys.exit(1)
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query)
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
+    except Exception, e:
+        logWriter("query failed: error %s" % e, ERROR)
+        return ERR
+    results=json.loads(response.text)
+    if verbose:
+        pprint.pprint(results)
+    return results
+
+
+def querySingleTermSslAuth15m(esUrl, esPort, esIndex, esField, esQueryTerm, esClientCert, esClientKey, verbose=False):
+    """
+    query Elasticsearch for a single term using SSL client authentication
+    :param esUrl: URL of Elasticsearch server
+    :param esPort: port for Elasticsearch search API
+    :param esIndex: index to query
+    :param esField: field to search
+    :param esQueryTerm: string to query for
+    :param esClientCert: SSL client certificate
+    :param esClientKey: SSL client cert key
+    :param verbose:
+    :return:
+    """
+    try:
+        query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esField: "%s" % esQueryTerm}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ]
+                    }
+                }
+            })
+    except Exception, e:
+        print e
+        sys.exit(1)
+    searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
+    try:
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -228,7 +299,7 @@ def querySingleTermNoSslDateRange(esUrl, esPort, esIndex, esField, esQueryTerm, 
                     "bool": {
                         "must": [
                             {"match_phrase": {"%s" % esField: "%s" % esQueryTerm}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ]
                     }
                 }
@@ -238,7 +309,44 @@ def querySingleTermNoSslDateRange(esUrl, esPort, esIndex, esField, esQueryTerm, 
         sys.exit(1)
     searchUrl = "http://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, data=query)
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
+    except Exception, e:
+        logWriter("query failed: error %s" % e, ERROR)
+        return ERR
+    results=json.loads(response.text)
+    if verbose:
+        pprint.pprint(results)
+    return results
+
+
+def querySingleTermNoSsl15m(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=False):
+    """
+    query Elasticsearch for a single term using SSL client authentication
+    :param esUrl: URL of Elasticsearch server
+    :param esPort: port for Elasticsearch search API
+    :param esIndex: index to query
+    :param esField: field to search
+    :param esQueryTerm: string to query for
+    :param verbose:
+    :return:
+    """
+    try:
+        query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esField: "%s" % esQueryTerm}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ]
+                    }
+                }
+            })
+    except Exception, e:
+        print e
+        sys.exit(1)
+    searchUrl = "http://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
+    try:
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -315,7 +423,7 @@ def queryTwoTermsSslAuth(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esF
             sys.exit()
     searchUrl = "https://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query)
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -352,7 +460,7 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                         "must": [
                             {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
                             {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ]
                     }
                 }
@@ -367,7 +475,7 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                     "bool": {
                         "must": [
                             {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ],
                         "must_not": {
                             "match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}
@@ -388,7 +496,7 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                             {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}}
                         ],
                         "must": [
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ],
                         "minimum_should_match": 1
                     }
@@ -399,7 +507,92 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
             sys.exit()
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query)
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+                                headers={'Content-Type': 'application/json'})
+    except Exception, e:
+        logWriter("query failed: error %s" % e, ERROR)
+        return ERR
+    results = json.loads(response.text)
+    if verbose:
+        pprint.pprint(results)
+    return results
+
+
+def queryTwoTermsSslAuth15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo,
+                            esQueryOperator, esClientCert, esClientKey, verbose=False):
+    """
+    perform search on two terms (AND, NOT or OR based on esQueryOperator
+    :param esUrl: ES server URL
+    :param esPort: ES query port
+    :param esIndex: index to query
+    :param esFieldOne: field for first query
+    :param esQueryTermOne: term for first query
+    :param esFieldTwo: field for second query
+    :param esQueryTermTwo: term for second query
+    :param esQueryOperator: query operator; one of AND, NOT or OR
+    :param esClientCert: SSL client cert for client authentication
+    :param esClientKey: key file for abocve client cert
+    :param verbose:
+    :return: data set
+    """
+    if esQueryOperator == "AND":
+        # construct compound query with bool "must" operator
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ]
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit(1)
+    elif esQueryOperator == "NOT":
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ],
+                        "must_not": {
+                            "match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}
+                        }
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit()
+    elif esQueryOperator == "OR":
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "should": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}}
+                        ],
+                        "must": [
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ],
+                        "minimum_should_match": 1
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit()
+    searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
+    try:
+        response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+                                headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -431,7 +624,7 @@ def querySingleTermNoSsl(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=F
     print query
     searchUrl = "http://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, data=query)
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -441,7 +634,8 @@ def querySingleTermNoSsl(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=F
     return results
 
 
-def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo, esQueryOperator, verbose=False):
+def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo, esQueryOperator,
+                       verbose=False):
     """
     perform search on two terms (AND, NOT or OR based on esQueryOperator
     :param esUrl: ES server URL
@@ -507,7 +701,7 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
             sys.exit()
     searchUrl = "http://%s:%s/%s/_search?size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, data=query)
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -517,7 +711,8 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
     return results
 
 
-def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo, esQueryOperator, esDaysBack, verbose=False):
+def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo,
+                                esQueryOperator, esDaysBack, verbose=False):
     """
     perform search on two terms (AND, NOT or OR based on esQueryOperator
     :param esUrl: ES server URL
@@ -543,7 +738,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                         "must": [
                             {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
                             {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ]
                     }
                 }
@@ -558,7 +753,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                     "bool": {
                         "must": [
                             {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ],
                         "must_not": {
                             "match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}
@@ -579,7 +774,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                             {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}}
                         ],
                         "must": [
-                            {"range": {"@timestamp": {"gte": "now-%sd/d" % esDaysBack, "lt": "now"}}}
+                            {"range": {"@timestamp": {"gte": "now-%sh/h" % (esDaysBack * 24), "lt": "now"}}}
                         ],
                         "minimum_should_match": 1
                     }
@@ -590,7 +785,88 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
             sys.exit()
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
-        response = requests.get(searchUrl, data=query)
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
+    except Exception, e:
+        logWriter("query failed: error %s" % e, ERROR)
+        return ERR
+    results = json.loads(response.text)
+    if verbose:
+        pprint.pprint(results)
+    return results
+
+
+def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFieldTwo, esQueryTermTwo,
+                              esQueryOperator, verbose=False):
+    """
+    perform search on two terms (AND, NOT or OR based on esQueryOperator
+    :param esUrl: ES server URL
+    :param esPort: ES query port
+    :param esIndex: index to query
+    :param esFieldOne: field for first query
+    :param esQueryTermOne: term for first query
+    :param esFieldTwo: field for second query
+    :param esQueryTermTwo: term for second query
+    :param esQueryOperator: query operator; one of AND, NOT or OR
+    :param verbose:
+    :return: data set
+    """
+    if esQueryOperator == "AND":
+        # construct compound query with bool "must" operator
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ]
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit(1)
+    elif esQueryOperator == "NOT":
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ],
+                        "must_not": {
+                            "match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}
+                        }
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit()
+    elif esQueryOperator == "OR":
+        try:
+            query = json.dumps({
+                "query": {
+                    "bool": {
+                        "should": [
+                            {"match_phrase": {"%s" % esFieldOne: "%s" % esQueryTermOne}},
+                            {"match_phrase": {"%s" % esFieldTwo: "%s" % esQueryTermTwo}}
+                        ],
+                        "must": [
+                            {"range": {"@timestamp": {"gte": "now-15m/m", "lt": "now"}}}
+                        ],
+                        "minimum_should_match": 1
+                    }
+                }
+            })
+        except Exception, e:
+            print e
+            sys.exit()
+    searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
+    try:
+        response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
@@ -615,10 +891,27 @@ if myOpts.command == "simple":
             sys.exit(1)
         clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
         clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
-        resultSet = querySingleTermSslAuth(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne, myOpts.esQueryOne,
-                                           clientCertFull, clientKeyFull)
+        resultSet = querySingleTermSslAuth(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                           myOpts.esQueryOne, clientCertFull, clientKeyFull)
     elif not myOpts.ssl:
-        resultSet = querySingleTermNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne, myOpts.esQueryOne)
+        resultSet = querySingleTermNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                         myOpts.esQueryOne)
+elif myOpts.command == "simple_15m":
+    # simple query, one term only, past 15 minutes
+    if myOpts.ssl:
+        # need to do SSL cert auth for API call
+        clientCert = "%s.crt" % myOpts.sslCertBasename
+        clientKey = "%s.key" % myOpts.sslCertBasename
+        if not os.path.isdir(myOpts.sslCertPath):
+            logWriter("SSL cert auth requested but path to SSL certs is not correct!", CRITICAL)
+            sys.exit(1)
+        clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
+        clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
+        resultSet = querySingleTermSslAuth15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                              myOpts.esQueryOne, clientCertFull, clientKeyFull)
+    elif not myOpts.ssl:
+        resultSet = querySingleTermNoSsl15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                            myOpts.esQueryOne)
 elif myOpts.command == "simple_date":
     # single term query with date range filter
     if myOpts.ssl:
@@ -652,6 +945,23 @@ elif myOpts.command == "complex_and":
     elif not myOpts.ssl:
         resultSet = queryTwoTermsNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne, myOpts.esQueryOne,
                            myOpts.esFieldTwo, myOpts.esQueryTwo, "AND")
+elif myOpts.command == "complex_and_15m":
+    # compound query, no date range filter
+    if myOpts.ssl:
+        # need to do SSL cert auth for API call
+        clientCert = "%s.crt" % myOpts.sslCertBasename
+        clientKey = "%s.key" % myOpts.sslCertBasename
+        if not os.path.isdir(myOpts.sslCertPath):
+            logWriter("SSL cert auth requested but path to SSL certs is not correct!", CRITICAL)
+            sys.exit(1)
+        clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
+        clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
+        resultSet = queryTwoTermsSslAuth15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                            myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "AND",
+                                            clientCertFull, clientKeyFull)
+    elif not myOpts.ssl:
+        resultSet = queryTwoTermsNoSslLast15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                              myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "AND")
 elif myOpts.command == "complex_and_date":
     # compound query, date range filter
     if myOpts.ssl:
@@ -689,7 +999,24 @@ elif myOpts.command == "complex_or":
                                          clientCertFull, clientKeyFull)
     elif not myOpts.ssl:
         resultSet = queryTwoTermsNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne, myOpts.esQueryOne,
-                           myOpts.esFieldTwo, myOpts.esQueryTwo, "OR")
+                                       myOpts.esFieldTwo, myOpts.esQueryTwo, "OR")
+elif myOpts.command == "complex_or_15m":
+    # compound query, no date range filter
+    if myOpts.ssl:
+        # need to do SSL cert auth for API call
+        clientCert = "%s.crt" % myOpts.sslCertBasename
+        clientKey = "%s.key" % myOpts.sslCertBasename
+        if not os.path.isdir(myOpts.sslCertPath):
+            logWriter("SSL cert auth requested but path to SSL certs is not correct!", CRITICAL)
+            sys.exit(1)
+        clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
+        clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
+        resultSet = queryTwoTermsSslAuth15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                            myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "OR",
+                                            clientCertFull, clientKeyFull)
+    elif not myOpts.ssl:
+        resultSet = queryTwoTermsNoSslLast15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                              myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "OR")
 elif myOpts.command == "complex_or_date":
     # compound query, date range filter
     if myOpts.ssl:
@@ -725,6 +1052,23 @@ elif myOpts.command == "complex_not":
     elif not myOpts.ssl:
         resultSet = queryTwoTermsNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne, myOpts.esQueryOne,
                                        myOpts.esFieldTwo, myOpts.esQueryTwo, "NOT")
+elif myOpts.command == "complex_not_15m":
+    # compound query, no date range filter
+    if myOpts.ssl:
+        # need to do SSL cert auth for API call
+        clientCert = "%s.crt" % myOpts.sslCertBasename
+        clientKey = "%s.key" % myOpts.sslCertBasename
+        if not os.path.isdir(myOpts.sslCertPath):
+            logWriter("SSL cert auth requested but path to SSL certs is not correct!", CRITICAL)
+            sys.exit(1)
+        clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
+        clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
+        resultSet = queryTwoTermsSslAuth15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                            myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "NOT",
+                                            clientCertFull, clientKeyFull)
+    elif not myOpts.ssl:
+        resultSet = queryTwoTermsNoSslLast15m(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
+                                              myOpts.esQueryOne, myOpts.esFieldTwo, myOpts.esQueryTwo, "NOT")
 elif myOpts.command == "complex_not_date":
     # compound query, date range filter
     if myOpts.ssl:
