@@ -15,9 +15,10 @@ import logging
 import os
 import requests
 import json
-import urllib3
 import pprint
 import argparse
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 # define constants
@@ -70,6 +71,7 @@ def makeParser():
     myParser.add_argument('-i', '--index', dest="esIndex", action="store", help="ES index to query")
     myParser.add_argument('-n', '--namespace', dest='esNamespace', action='store',help="namespace to query",
                           default="all")
+    myParser.add_argument('-D', '--debug', action='store_true', default=False, help="debug mode")
     # implement subparsers for different modes of operation below
     # subcommands as follows:
     #   * simple (search for one term)                                              done
@@ -744,12 +746,19 @@ elif myOpts.command == "complex_not_date":
 if resultSet == ERR:
     print "Query failed."
     sys.exit(1)
+if myOpts.verbose:
+    pprint.pprint(resultSet)
 if myOpts.esNamespace == "all":
     queryHits = resultSet['hits']['total']['value']
     print queryHits
     sys.exit(0)
 else:
     queryHits = 0
+    if myOpts.debug:
+        print resultSet['hits']
+        print len(resultSet['hits'])
+        print len(resultSet['hits']['hits'])
+        print type(resultSet['hits']['hits'])
     for thisResult in resultSet['hits']['hits']:
         if 'namespace_labels' in thisResult['_source']['kubernetes']:
             if thisResult['_source']['kubernetes']['namespace_labels']['name'] == myOpts.esNamespace:
