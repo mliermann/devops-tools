@@ -191,7 +191,7 @@ def querySingleTermSslAuth(esUrl, esPort, esIndex, esField, esQueryTerm, esClien
     except Exception, e:
         print e
         sys.exit(1)
-    searchUrl = "https://%s:%s/%s/_search?scroll=10msize=10000" % (esUrl, esPort, esIndex)
+    searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
     except Exception, e:
@@ -199,11 +199,14 @@ def querySingleTermSslAuth(esUrl, esPort, esIndex, esField, esQueryTerm, esClien
         return ERR
     allResults = []
     results = json.loads(response.text)
+    if verbose:
+        pprint.pprint(results)
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
@@ -237,13 +240,13 @@ def querySingleTermSslAuthDateRange(esUrl, esPort, esIndex, esField, esQueryTerm
                     }
                 }
             })
-    except Exception, e:
+    except Exception as e:
         print e
         sys.exit(1)
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -251,8 +254,9 @@ def querySingleTermSslAuthDateRange(esUrl, esPort, esIndex, esField, esQueryTerm
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
@@ -285,14 +289,14 @@ def querySingleTermSslAuth15m(esUrl, esPort, esIndex, esField, esQueryTerm, esCl
                     }
                 }
             })
-    except Exception, e:
+    except Exception as e:
         print e
         sys.exit(1)
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
                                 headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -300,8 +304,9 @@ def querySingleTermSslAuth15m(esUrl, esPort, esIndex, esField, esQueryTerm, esCl
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
@@ -333,13 +338,13 @@ def querySingleTermNoSslDateRange(esUrl, esPort, esIndex, esField, esQueryTerm, 
                     }
                 }
             })
-    except Exception, e:
+    except Exception as e:
         print e
         sys.exit(1)
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -347,8 +352,9 @@ def querySingleTermNoSslDateRange(esUrl, esPort, esIndex, esField, esQueryTerm, 
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -378,13 +384,13 @@ def querySingleTermNoSsl15m(esUrl, esPort, esIndex, esField, esQueryTerm, verbos
                     }
                 }
             })
-    except Exception, e:
+    except Exception as e:
         print e
         sys.exit(1)
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -392,8 +398,9 @@ def querySingleTermNoSsl15m(esUrl, esPort, esIndex, esField, esQueryTerm, verbos
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -431,7 +438,7 @@ def queryTwoTermsSslAuth(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esF
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -448,7 +455,7 @@ def queryTwoTermsSslAuth(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esF
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -463,13 +470,13 @@ def queryTwoTermsSslAuth(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esF
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -477,8 +484,9 @@ def queryTwoTermsSslAuth(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esF
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(json.loads(response.text)['hits']['hits'])
@@ -519,7 +527,7 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -537,7 +545,7 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -556,14 +564,14 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
                                 headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -571,8 +579,9 @@ def queryTwoTermsSslAuthDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTer
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
@@ -612,7 +621,7 @@ def queryTwoTermsSslAuth15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, 
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -630,7 +639,7 @@ def queryTwoTermsSslAuth15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, 
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -649,14 +658,14 @@ def queryTwoTermsSslAuth15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, 
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
                                 headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -664,8 +673,9 @@ def queryTwoTermsSslAuth15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, 
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "https://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=query,
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, cert=(esClientCert, esClientKey), verify=False, data=scrollQuery,
                                 headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
@@ -690,14 +700,14 @@ def querySingleTermNoSsl(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=F
                 "query": {
                     "match_phrase": {"%s" % esField: "%s" % esQueryTerm}}
             })
-    except Exception, e:
+    except Exception as e:
         print e
         sys.exit(1)
     print query
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     results=json.loads(response.text)
@@ -706,8 +716,9 @@ def querySingleTermNoSsl(esUrl, esPort, esIndex, esField, esQueryTerm, verbose=F
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -745,7 +756,7 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -762,7 +773,7 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -777,13 +788,13 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -791,8 +802,9 @@ def queryTwoTermsNoSsl(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne, esFie
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -832,7 +844,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -850,7 +862,7 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -869,13 +881,13 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -883,8 +895,9 @@ def queryTwoTermsNoSslDateRange(esUrl, esPort, esIndex, esFieldOne, esQueryTermO
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -921,7 +934,7 @@ def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit(1)
     elif esQueryOperator == "NOT":
@@ -939,7 +952,7 @@ def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     elif esQueryOperator == "OR":
@@ -958,13 +971,13 @@ def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne
                     }
                 }
             })
-        except Exception, e:
+        except Exception as e:
             print e
             sys.exit()
     searchUrl = "http://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
@@ -972,8 +985,9 @@ def queryTwoTermsNoSslLast15m(esUrl, esPort, esIndex, esFieldOne, esQueryTermOne
     scrollId = results['_scroll_id']
     allResults.append(results['hits']['hits'])
     scrollUrl = "http://%s:%s/_search/scroll?scroll=10m&scroll_id=%s" % (esUrl, esPort, scrollId)
-    while results['hits']['hits'] is not None:
-        response = requests.get(scrollUrl, data=query, headers={'Content-Type': 'application/json'})
+    scrollQuery = json.dumps({"scroll_id": "%s" % scrollId})
+    while len(results['hits']['hits']) > 0:
+        response = requests.get(scrollUrl, data=scrollQuery, headers={'Content-Type': 'application/json'})
         results = json.loads(response.text)
         allResults.append(results['hits']['hits'])
     if verbose:
@@ -997,7 +1011,7 @@ if myOpts.command == "simple":
         clientCertFull = os.path.join(myOpts.sslCertPath, clientCert)
         clientKeyFull = os.path.join(myOpts.sslCertPath, clientKey)
         resultSet = querySingleTermSslAuth(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
-                                           myOpts.esQueryOne, clientCertFull, clientKeyFull)
+                                           myOpts.esQueryOne, clientCertFull, clientKeyFull, myOpts.verbose)
     elif not myOpts.ssl:
         resultSet = querySingleTermNoSsl(myOpts.esUrl, myOpts.esPort, myOpts.esIndex, myOpts.esFieldOne,
                                          myOpts.esQueryOne)
@@ -1198,23 +1212,19 @@ if resultSet == ERR:
 if myOpts.verbose:
     pprint.pprint(resultSet)
 if myOpts.esNamespace == "all":
-    queryHits = resultSet['hits']['total']['value']
+    queryHits = len(resultSet[0])
     print queryHits
     sys.exit(0)
 else:
     queryHits = 0
     if myOpts.debug:
-        print resultSet['hits']
-        print len(resultSet['hits'])
-        print len(resultSet['hits']['hits'])
-        print type(resultSet['hits']['hits'])
-    for thisResult in resultSet['hits']['hits']:
-        if 'namespace_labels' in thisResult['_source']['kubernetes']:
-            if thisResult['_source']['kubernetes']['namespace_labels']['name'] == myOpts.esNamespace:
-                queryHits = queryHits + 1
-        elif 'namespace_name' in thisResult['_source']['kubernetes']:
-            if thisResult['_source']['kubernetes']['namespace_name'] == myOpts.esNamespace:
-                queryHits = queryHits + 1
+        print len(resultSet[0])
+        print type(resultSet[0])
+        print len(resultSet[1])
+        print type(resultSet[1])
+    for thisResult in resultSet[0]:
+        if thisResult['_source']['kubernetes'][u'namespace_name'] == myOpts.esNamespace:
+            queryHits = queryHits + 1
     print queryHits
 sys.exit()
 

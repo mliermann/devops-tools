@@ -1,0 +1,13 @@
+[root@master1 zabbix]# oc whoami --show-server
+https://opencluster.donira.local:8443
+
+[root@master1 zabbix]# oc project lithium
+Already on project "lithium" on server "https://opencluster.donira.local:8443".
+[root@master1 zabbix]# oc create serviceaccount uatu
+serviceaccount "uatu" created
+[root@master1 zabbix]# oc policy add-role-to-user admin system:serviceaccount:lithium:uatu
+role "admin" added: "system:serviceaccount:lithium:uatu"
+[root@master1 zabbix]# oc sa get-token uatu
+eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJsaXRoaXVtIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6InVhdHUtdG9rZW4tYzFycDQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoidWF0dSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6ImY2ODIzNDRjLTU5NWEtMTFlYS1iY2RkLTAwNTA1Njk0MTY4MiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpsaXRoaXVtOnVhdHUifQ.njtd3LrirWbbL3ZyUs2TKxQEGs1xSroD7oMAHZ07VDlkIjFsbac_lisqr8_zE8lQnFa5PXTY5fhCS14bHXzVwZ8zGxFPFPMXh5lSOODAnovf8hMFR2MwBSxcOAp2ToWG4PhxDFJlLf0UqgkgfKeuSW9gMuVd2HNz7a9s9GN8SFphUJg2Fe9bloTkjMNKOq6SCXUOUyY10huUb6To9CeQcGDtYo4JFhfHscL7x_tSKViW3-0TE9q0C4m35Z4BlUPA44Qs8OoSzgCYIiFFgaBeEILZsz-awrWNLfqT2jH7hhAyVQmhXuWIJFuvEe_U68Hh2WVPVxv92SboKbQuFHO7EA
+
+lithium service account name: uatu
