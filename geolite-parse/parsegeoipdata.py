@@ -69,6 +69,7 @@ except Exception as e:
     logWriter("failed to retrieve data from URL: %s" % e, ERROR)
     sys.exit(1)
 logWriter("retrieved geodata zip file from Maxmind")
+logWriter("directory contents now: %s" % os.listdir(os.curdir))
 open(GEODATA_FILE, 'wb').write(geodataFile.content)
 try:
     with ZipFile(GEODATA_FILE, 'r') as zipObj:
@@ -77,6 +78,7 @@ except Exception as e:
     logWriter("could not unzip geodata file: %s" % e, ERROR)
     sys.exit()
 logWriter("extracted %s to %s" % (GEODATA_FILE, GEODATA_DIR))
+logWriter("directory contents now: %s" % os.listdir(os.curdir))
 # copy the two CSVs we actually need to process & clean up the rest
 dataSubdir = os.listdir(GEODATA_DIR)[0]
 copyfile(os.path.join(dir_path, GEODATA_DIR, dataSubdir, 'GeoLite2-City-Locations-en.csv'),
