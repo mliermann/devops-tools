@@ -146,7 +146,7 @@ for i in geoDataProcessed:
     if i['country_iso_code'] != "":
         thisCountry = i['country_iso_code']
         geonameList = i['geo_name_ids']
-        thisOutfile = os.path.join(os.getcwd(),'outputfiles',("%s.txt" % str(thisCountry).lower()))
+        thisOutfile = os.path.join(os.getcwd(),'outputfiles',("%s.txt" % str(thisCountry)))
         netList = []
         for geoname in geonameList:
             if geoname in networkData:
