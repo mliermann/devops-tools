@@ -70,8 +70,12 @@ except Exception as e:
     sys.exit(1)
 logWriter("retrieved geodata zip file from Maxmind")
 open(GEODATA_FILE, 'wb').write(geodataFile.content)
-with ZipFile(GEODATA_FILE, 'r') as zipObj:
-    zipObj.extractall(GEODATA_DIR)
+try:
+    with ZipFile(GEODATA_FILE, 'r') as zipObj:
+        zipObj.extractall(GEODATA_DIR)
+except Exception as e:
+    logWriter("could not unzip geodata file: %s" % e, ERROR)
+    sys.exit()
 logWriter("extracted %s to %s" % (GEODATA_FILE, GEODATA_DIR))
 # copy the two CSVs we actually need to process & clean up the rest
 dataSubdir = os.listdir(GEODATA_DIR)[0]
