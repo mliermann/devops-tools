@@ -34,6 +34,7 @@ def logWriter(logString, logLevel=INFO):
     :param logLevel: a log level (INFO, WARNING, ERROR) - defaults to INFO
     :return: OK or ERR
     """
+    print logLevel, logString
     if logLevel == DEBUG:
         logging.debug(logString)
     if logLevel == INFO:
