@@ -117,13 +117,20 @@ for key, value in itertools.groupby(geoData, key=itemgetter('country_iso_code'))
 #   to drive a loop to generate the desired output files
 
 # load networks data into dict
+# NB - there is a one-to-many relationship between geoname_id and network in the below CSV file
+#       so that needs to be catered for in the code
+#   change 1: amended code to append IP network block to list rather than map to dict value
 logWriter("loading networks data file %s" % 'GeoLite2-City-Blocks-IPv4.csv')
 networkData = {}
 with open('GeoLite2-City-Blocks-IPv4.csv') as csv_file:
     csv_reader = csv.DictReader(csv_file)
     rowCount = 0
     for row in csv_reader:
-        networkData[row['geoname_id']] = row['network']
+        if row['geoname_id'] in networkData:
+            networkData[row['geoname_id']].append(row['network'])
+        else:
+            networkData[row['geoname_id']] = []
+            networkData[row['geoname_id']].append(row['network'])
         rowCount += 1
     logWriter("processed %s rows of network ID data" % rowCount)
 
@@ -144,7 +151,8 @@ for i in geoDataProcessed:
         for geoname in geonameList:
             if geoname in networkData:
                 netBlock = networkData[geoname]
-                netList.append(netBlock)
+                for k in netBlock:
+                    netList.append(k)
             else:
                 problemData = {}
                 problemData['country_iso_code'] = i['country_iso_code']
