@@ -225,11 +225,11 @@ for i in geoData:
     # remember we need to treat US differently here
     if i['country_iso_code'] != "" and i['country_iso_code'] != "US":
         thisCountry = i['country_iso_code']
-        networkList = i['networks']
         thisOutfile = os.path.join(os.getcwd(),'outputfiles',("%s.txt" % str(thisCountry)))
         netList = []
-        for network in networkList:
-            netList.append(k)
+        if 'networks' in i:
+            for network in i['networks']:
+                netList.append(network)
         with open(thisOutfile, "ab") as outFile:
             for j in netList:
                 outFile.write(j + "\n")
@@ -237,11 +237,14 @@ for i in geoData:
         # do per-state output files here
         thisCountry = i['country_iso_code']
         thisState = i['state_iso_code']
-        geonameList = i['geoname_id']
+        if 'networks' in i:
+            networkList = i['networks']
+        else:
+            networkList = []
         thisOutfile = os.path.join(os.getcwd(), 'outputfiles', ("%s-%s.txt" % (str(thisCountry), str(thisState))))
         netList = []
         for network in networkList:
-            netList.append(k)
+            netList.append(network)
         with open(thisOutfile, "ab") as outFile:
             for j in netList:
                 outFile.write(j + "\n")
