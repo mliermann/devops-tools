@@ -57,7 +57,6 @@ def logWriter(logString, logLevel=INFO):
     :param logLevel: a log level (INFO, WARNING, ERROR) - defaults to INFO
     :return: OK or ERR
     """
-    print logLevel, logString
     if logLevel == DEBUG:
         logging.debug(logString)
     if logLevel == INFO:
@@ -73,14 +72,16 @@ def logWriter(logString, logLevel=INFO):
     return OK
 
 
-def parseLocations(locationFile):
+def newLocParser(locationFile):
     """
-    parses locations file from CSV
+    parse location file from CSV
     :param locationFile: CSV locations file from Maxmind
-    :return: list of dicts {country ISO code, state ISO code, geoname ID)
+    :return:
     """
     logWriter("processing file %s to generate table of ISO codes and associated geoname IDs" % locationFile)
-    geoData = []
+    # OMFG kludge warning - have to precreate list with enough elements so each geoname_id can serve as an index
+    #   hopefully preinitialising with None means this will not blow away too much memory
+    theData = [None]*20000000
     with open(locationFile) as csvFile:
         csvReader = csv.DictReader(csvFile)
         logWriter("step 1: extracting just ISO code / geoname ID pairs from %s" % locationFile)
@@ -88,40 +89,63 @@ def parseLocations(locationFile):
         ncCount = 0
         for row in csvReader:
             if row['country_iso_code'] != "":
-                myData = {'country_iso_code': row['country_iso_code'], 'state_iso_code': row['subdivision_1_iso_code'],
-                          'geoname_id': row['geoname_id']}
-                count += 1
+                if row['subdivision_1_iso_code'] != "":
+                    myData = {'country_iso_code': row['country_iso_code'],
+                              'state_iso_code': row['subdivision_1_iso_code']}
+                    count += 1
+                else:
+                    myData = {'country_iso_code': row['country_iso_code'], 'state_iso_code': 'nostate'}
+                    count += 1
             else:
-                myData = {'country_iso_code': 'nocountry', 'state_iso_code': row['subdivision_1_iso_code'],
-                          'geoname_id': row['geoname_id']}
-                ncCount += 1
-            geoData.append(myData)
-    logWriter("Found %s raw records with country ISO codes and %s raw records with no ISO code" % (count, ncCount))
-    logWriter("generated table with %s elements" % len(geoData))
-    return geoData
+                if row['subdivision_1_iso_code'] != "":
+                    myData = {'country_iso_code': 'nocountry', 'state_iso_code': row['subdivision_1_iso_code']}
+                    ncCount += 1
+                else:
+                    myData = {'country_iso_code': 'nocountry', 'state_iso_code': 'nostate'}
+            theData[int(row['geoname_id'])] = myData
+        logWriter("Found %s raw records with country ISO codes and %s raw records with no ISO code" % (count, ncCount))
+        logWriter("generated table with %s elements" % (count + ncCount))
+    return theData
 
 
-def parseNetworks(networkFile):
+def parseNetworkFile(networkFile):
     """
     parses IP blocks file from CSV
     :param networkFile: IP network blocks file from Maxmind
     :return: list of dicts {geoname ID, IP block}
     """
     logWriter("loading networks data file %s" % networkFile)
-    networkData = {}
+    networkData = []
     with open(networkFile) as csv_file:
         csv_reader = csv.DictReader(csv_file)
         rowCount = 0
         for row in csv_reader:
-            if row['geoname_id'] in networkData:
-                networkData[row['geoname_id']].append(row['network'])
+            geoBlock = {}
+            if row['geoname_id'] != "":
+                geoBlock['geoname_id'] = row['geoname_id']
+                geoBlock['network'] = row['network']
+                networkData.append(geoBlock)
+                rowCount += 1
             else:
-                networkData[row['geoname_id']] = []
-                networkData[row['geoname_id']].append(row['network'])
-            rowCount += 1
+                if row['registered_country_geoname_id'] != "":
+                    geoBlock['geoname_id'] = row['registered_country_geoname_id']
+                    logWriter("found network dataset with no geoname_id", INFO)
+                    logWriter("substituted: %s" % row['registered_country_geoname_id'], INFO)
+                    geoBlock['network'] = row['network']
+                    networkData.append(geoBlock)
+                    rowCount += 1
+                elif row['represented_country_geoname_id'] != "":
+                    geoBlock['geoname_id'] = row['represented_country_geoname_id']
+                    logWriter("found network dataset with no geoname_id", INFO)
+                    logWriter("substituted: %s" % row['represented_country_geoname_id'], INFO)
+                    geoBlock['network'] = row['network']
+                    networkData.append(geoBlock)
+                    rowCount += 1
+                else:
+                    logWriter("skipping network dataset with no parseable geoname_id", INFO)
+                    logWriter("raw data: %s" % row)
         logWriter("processed %s rows of network ID data" % rowCount)
     return networkData
-
 
 
 #parse command-line arguments
@@ -168,81 +192,12 @@ os.remove(os.path.join(dir_path, geoFile))
 logWriter("moved two required CSVs into working directory and deleted unneeded files...")
 # we have input files and have cleaned up - now we can process
 logWriter("processing file GeoLite2-City-Locations-en.csv to generate table of ISO codes and associated geoname IDs")
-geoData = []
-with open('GeoLite2-City-Locations-en.csv') as csv_file:
-    csv_reader = csv.DictReader(csv_file)
-    logWriter("step 1: extracting just ISO code / geoname ID pairs from GeoLite2-City-Locations-en.csv")
-    count = 0
-    ncCount = 0
-    for row in csv_reader:
-        if row['country_iso_code'] != "":
-            myData = {'country_iso_code': row['country_iso_code'], 'state_iso_code': row['subdivision_1_iso_code'],
-                      'geoname_id': row['geoname_id']}
-            count += 1
-        else:
-            myData = {'country_iso_code': 'nocountry', 'state_iso_code': row['subdivision_1_iso_code'],
-                      'geoname_id': row['geoname_id']}
-            ncCount += 1
-        geoData.append(myData)
-logWriter("Found %s raw records with country ISO codes and %s raw records with no ISO code" % (count, ncCount))
-logWriter("generated table with %s elements" % len(geoData))
-logWriter("step 2: de-duplicating and aggregating raw data table")
-geoData = sorted(geoData, key=itemgetter('country_iso_code'))
-#pprint.pprint(geoData)
-for key, value in itertools.groupby(geoData, key=itemgetter('country_iso_code', 'state_iso_code')):
-    print key, type(key)
-    for i in value:
-        print i
-sys.exit()
-geoDataProcessed = []
-for key, value in itertools.groupby(geoData, key=itemgetter('country_iso_code', 'state_iso_code')):
-    myGeoData = {}
-    myGeoData['country_iso_code'] = key[0]
+geoData = newLocParser('GeoLite2-City-Locations-en.csv')
+# at this point, geoData is a list using geoname_id as list index, each list item is dict {country ISO, state ISO}
+# when processing over IP blocks file, append IP block as list item to appropriate dict
 
-### data structure we need to create here:
-#
-#   {country ISO code, [list of geoname_ids]} - if ISO code is not US
-#   {country ISO code, [list of {state ISO code, [list of geoname IDs]}]} - if ISO code is US
-#
-#   could the below work for both?
-#   {country ISO code, [list of {state ISO code, [list of geoname IDs]}]} - if ISO code is US
-#   {country ISO code, [one-element list {ALL, [list of geoname IDs]}]} - if ISO code is not US
-#
-#   this would just need some logic in this function, to only do state-level aggregation for US geoname IDs
-#   plus a similar special case in the loop that generates the output code
-
-
-
-
-    logWriter("aggregating entries for country ISO code %s" % key)
-    geoNames = []
-    for i in value:
-        geoNames.append(i.get('geoname_id'))
-    myGeoData['geo_name_ids'] = geoNames
-    logWriter("found these geoname_ids for ISO code %s: %s" % (key, geoNames))
-    logWriter("ISO code %s has %s geoname IDs associated with it." % (key, len(geoNames)))
-    geoDataProcessed.append(myGeoData)
-# now we have a sorted, iterable list of country ISO codes and the geoname_ids associated with each, which we can use
-#   to drive a loop to generate the desired output files
-
-# load networks data into dict
-# NB - there is a one-to-many relationship between geoname_id and network in the below CSV file
-#       so that needs to be catered for in the code
-#   change 1: amended code to append IP network block to list rather than map to dict value
-logWriter("loading networks data file %s" % 'GeoLite2-City-Blocks-IPv4.csv')
-networkData = {}
-with open('GeoLite2-City-Blocks-IPv4.csv') as csv_file:
-    csv_reader = csv.DictReader(csv_file)
-    rowCount = 0
-    for row in csv_reader:
-        if row['geoname_id'] in networkData:
-            networkData[row['geoname_id']].append(row['network'])
-        else:
-            networkData[row['geoname_id']] = []
-            networkData[row['geoname_id']].append(row['network'])
-        rowCount += 1
-    logWriter("processed %s rows of network ID data" % rowCount)
-
+networkData = parseNetworkFile('GeoLite2-City-Blocks-IPv4.csv')
+# create output directories to hold results
 try:
     os.makedirs('outputfiles')
 except Exception, e:
@@ -251,39 +206,50 @@ except Exception, e:
 
 # set up a container for data we could not process, for verification
 couldNotProcess = []
-for i in geoDataProcessed:
-    if i['country_iso_code'] != "":
+
+for i in networkData:
+    if i['geoname_id'] != "":
+        if "networks" in geoData[int(i['geoname_id'])].keys():
+            geoData[int(i['geoname_id'])]['networks'].append(i['network'])
+        else:
+            geoData[int(i['geoname_id'])]['networks'] = []
+            geoData[int(i['geoname_id'])]['networks'].append(i['network'])
+    else:
+        logWriter("found IP blocks record with no geoname_id", ERROR)
+        logWriter("raw data: %s" % i)
+
+# filter out nulls
+geoData = filter(None, geoData)
+
+for i in geoData:
+    # remember we need to treat US differently here
+    if i['country_iso_code'] != "" and i['country_iso_code'] != "US":
         thisCountry = i['country_iso_code']
-        geonameList = i['geo_name_ids']
+        networkList = i['networks']
         thisOutfile = os.path.join(os.getcwd(),'outputfiles',("%s.txt" % str(thisCountry)))
         netList = []
-        for geoname in geonameList:
-            if geoname in networkData:
-                netBlock = networkData[geoname]
-                for k in netBlock:
-                    netList.append(k)
-            else:
-                problemData = {}
-                problemData['country_iso_code'] = i['country_iso_code']
-                problemData['geoname_id'] = geoname
-                couldNotProcess.append(problemData)
-        with open(thisOutfile, "wb") as outFile:
+        for network in networkList:
+            netList.append(k)
+        with open(thisOutfile, "ab") as outFile:
+            for j in netList:
+                outFile.write(j + "\n")
+    elif i['country_iso_code'] != "" and i['country_iso_code'] == "US":
+        # do per-state output files here
+        thisCountry = i['country_iso_code']
+        thisState = i['state_iso_code']
+        geonameList = i['geoname_id']
+        thisOutfile = os.path.join(os.getcwd(), 'outputfiles', ("%s-%s.txt" % (str(thisCountry), str(thisState))))
+        netList = []
+        for network in networkList:
+            netList.append(k)
+        with open(thisOutfile, "ab") as outFile:
             for j in netList:
                 outFile.write(j + "\n")
     else:
         logWriter("Skipped faulty data set; raw data: %s" % i, ERROR)
 
-# log the data we could not process
-if len(couldNotProcess) > 0:
-    logWriter("Could not find network ranges for the following geoname IDs:", ERROR)
-    with open('unresolved.csv', 'wb') as csvfile:
-        writer = csv.writer(csvfile)
-        writer.writerow(["country_iso_code", "geoname_id"])
-        for i in sorted(couldNotProcess):
-            logWriter("Country: %s - geoname ID %s" % (i['country_iso_code'], i['geoname_id']))
-            writer.writerow([i['country_iso_code'], i['geoname_id']])
-
 logWriter("program run complete.")
+sys.exit()
 
 
 
