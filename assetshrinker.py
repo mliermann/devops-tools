@@ -97,10 +97,8 @@ def main():
         fileFullName = os.path.join(myOpts.srcPath, thisFile)
         zippedFile = fileFullName + ".gz"
         # code for gzip operation goes here
-        data = open(fileFullName, 'rb')
-        fileOut = gzip.open(zippedFile, 'wb', compresslevel = 9)
-        fileOut.write(data)
-        fileOut.close()
+        with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb') as f_out:
+            f_out.writelines(f_in)
         if myOpts.deleteSrc:
             os.remove(fileFullName)
             os.rename(zippedFile, fileFullName)
