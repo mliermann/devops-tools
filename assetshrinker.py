@@ -96,8 +96,11 @@ def main():
     for thisFile in filesToProcess:
         fileFullName = os.path.join(myOpts.srcPath, thisFile)
         zippedFile = fileFullName + ".gz"
-        with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb') as f_out:
-            shutil.copyfileobj(f_in, f_out)
+        # code for gzip operation goes here
+        data = open(fileFullName, 'rb')
+        fileOut = gzip.open(zippedFile, 'wb', compresslevel = 9)
+        fileOut.write(data)
+        fileOut.close()
         if myOpts.deleteSrc:
             os.remove(fileFullName)
             os.rename(zippedFile, fileFullName)
