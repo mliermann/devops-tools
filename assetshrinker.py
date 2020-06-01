@@ -79,6 +79,7 @@ def main():
     try:
         logFilename = (str(os.path.basename(__file__)).rstrip(".py")) + ".log"
         logging.basicConfig(filename=logFilename, level=logging.INFO, format='%(asctime)s %(message)s')
+        logging.getLogger().addHandler(logging.StreamHandler(sys.stdout))
         logWriter("Program started", INFO)
     except Exception as e:
         print "FATAL: could not set up logging: %s" % e
@@ -86,10 +87,13 @@ def main():
 
     # get list of files only in target directory
     if myOpts.verbose:
-        print "Getting contents of path %s" % myOpts.srcPath
-    allFiles = [f for f in os.listdir(myOpts.srcPath) if os.path.isfile(os.path.join(myOpts.srcPath, f))]
-    if myOpts.verbose:
-        print allFiles
+        logWriter("Getting contents of path %s" % myOpts.srcPath)
+    try:
+        allFiles = [f for f in os.listdir(myOpts.srcPath) if os.path.isfile(os.path.join(myOpts.srcPath, f))]
+    except Exception as e:
+        logWriter("Could not get contents of directory %s - aborting!" % myOpts.srcPath, CRITICAL)
+        logWriter("Error: %s" % e, CRITICAL)
+        return ERR
     # now find only those files matching desired extension
     filesToProcess = []
     for i in allFiles:
@@ -98,25 +102,43 @@ def main():
             filesToProcess.append(i)
     # now we have a list of files matching the desired extensions
     if myOpts.verbose:
-        print "Found these files to process: %s" % filesToProcess
+        logWriter("Found these files to process: %s" % filesToProcess)
     for thisFile in filesToProcess:
         if myOpts.verbose:
-            print "Processing file %s" % thisFile
-        fileFullName = os.path.join(myOpts.srcPath, thisFile)
+            logWriter("Processing file %s" % thisFile)
+        try:
+            fileFullName = os.path.join(myOpts.srcPath, thisFile)
+        except Exception as e:
+            logWriter("Could not construct full path for file %s: %s" % (thisFile, e), CRITICAL)
+            return ERR
         if myOpts.verbose:
-            print "Full input file path is %s" % fileFullName
+            logWriter("Full input file path is %s" % fileFullName)
         zippedFile = fileFullName + ".gz"
         if myOpts.verbose:
-            print "Output file name is %s" % zippedFile
+            logWriter("Output file name is %s" % zippedFile)
         # gzip compression of found files
-        with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb') as f_out:
-            f_out.writelines(f_in)
+        try:
+            with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb', compresslevel=9) as f_out:
+                f_out.writelines(f_in)
+                if myOpts.verbose:
+                    logWriter("Wrote compressed file %s" % zippedFile)
+        except Exception as e:
+            logWriter("Could not perform gzip compression: %s" % e, CRITICAL)
+            return ERR
         if myOpts.deleteSrc:
             os.remove(fileFullName)
+            if myOpts.verbose:
+                logWriter("Deleted source file %s" % fileFullName)
             os.rename(zippedFile, fileFullName)
+            if myOpts.verbose:
+                logWriter("Renamed output file %s to %s" % (zippedFile, fileFullName))
         elif not myOpts.deleteSrc:
             os.rename(fileFullName, (fileFullName + ".bak"))
+            if myOpts.verbose:
+                logWriter("Renamed source file %s to %s" % (fileFullName, (fileFullName + ".bak")))
             os.rename(zippedFile, fileFullName)
+            if myOpts.verbose:
+                logWriter("Renamed output file %s to %s" % (zippedFile, fileFullName))
     return OK
 
 
