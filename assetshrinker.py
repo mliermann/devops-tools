@@ -85,7 +85,7 @@ def main():
         return ERR
 
     # get list of files only in target directory
-    allFiles = [f for f in os.listdir(myParser.srcPath) if os.path.isfile(os.path.join(FILEPATH, f))]
+    allFiles = [f for f in os.listdir(myOpts.srcPath) if os.path.isfile(os.path.join(FILEPATH, f))]
     # now find only those files matching desired extension
     filesToProcess = []
     for i in allFiles:
@@ -94,14 +94,14 @@ def main():
             filesToProcess.append(i)
     # now we have a list of files matching the desired extensions
     for thisFile in filesToProcess:
-        fileFullName = os.path.join(myParser.srcPath, thisFile)
+        fileFullName = os.path.join(myOpts.srcPath, thisFile)
         zippedFile = fileFullName + ".gz"
         with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb') as f_out:
             shutil.copyfileobj(f_in, f_out)
-        if DELETE_SOURCE:
+        if myOpts.deleteSrc:
             os.remove(fileFullName)
             os.rename(zippedFile, fileFullName)
-        elif not DELETE_SOURCE:
+        elif not myOpts.deleteSrc:
             os.rename(fileFullName, (fileFullName + ".bak"))
             os.rename(zippedFile, fileFullName)
     return OK
