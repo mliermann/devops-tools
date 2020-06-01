@@ -1778,3 +1778,14 @@ but found another document
 2020-02-13 13:27:11,308 writing template file /home/msl/Scripts/k8s-creation-scripts/stgservices/youwager-mock to disk
 2020-02-13 13:27:11,313 writing template file /home/msl/Scripts/k8s-creation-scripts/stgservices/zabbix-server to disk
 2020-02-13 13:27:11,317 completed program run, service definitions created and written.
+2020-03-17 12:53:30,222 Program started
+2020-03-17 12:53:30,227 error parsing config file .env: File contains no section headers.
+file: .env, line: 3
+'export CREATE_DATE=`date +%Y-%m-%d`\n'
+2020-03-17 12:53:30,227 Cannot parse environment file .env - aborting
+2020-03-17 12:53:35,418 Program started
+2020-03-17 12:53:57,371 Program started
+2020-03-17 12:53:57,372 error parsing config file ./.env: File contains no section headers.
+file: ./.env, line: 3
+'export CREATE_DATE=`date +%Y-%m-%d`\n'
+2020-03-17 12:53:57,372 Cannot parse environment file ./.env - aborting
