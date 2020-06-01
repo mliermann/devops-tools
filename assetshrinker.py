@@ -31,7 +31,7 @@ def makeParser():
     create command-line parser instance
     :return: OptionParser instance
     """
-    myParser = optparse.OptionParser(usage="Usage: parsegeoipdatav2.py [options]")
+    myParser = optparse.OptionParser(usage="Usage: assetshrinker.py [options]")
     myParser.add_option('-v', '--verbose', action='store_true', default=False, help="verbose mode")
     myParser.add_option('-s', '--srcpath', action='store', dest="srcPath",
                         help="path for files to compress (default: %s)" % FILEPATH, default=FILEPATH)
@@ -85,7 +85,11 @@ def main():
         return ERR
 
     # get list of files only in target directory
-    allFiles = [f for f in os.listdir(myOpts.srcPath) if os.path.isfile(os.path.join(FILEPATH, f))]
+    if myOpts.verbose:
+        print "Getting contents of path %s" % myOpts.srcPath
+    allFiles = [f for f in os.listdir(myOpts.srcPath) if os.path.isfile(os.path.join(myOpts.srcPath, f))]
+    if myOpts.verbose:
+        print allFiles
     # now find only those files matching desired extension
     filesToProcess = []
     for i in allFiles:
@@ -93,10 +97,18 @@ def main():
         if k.split(".")[-1] in SHRINK_FILETYPES:
             filesToProcess.append(i)
     # now we have a list of files matching the desired extensions
+    if myOpts.verbose:
+        print "Found these files to process: %s" % filesToProcess
     for thisFile in filesToProcess:
+        if myOpts.verbose:
+            print "Processing file %s" % thisFile
         fileFullName = os.path.join(myOpts.srcPath, thisFile)
+        if myOpts.verbose:
+            print "Full input file path is %s" % fileFullName
         zippedFile = fileFullName + ".gz"
-        # code for gzip operation goes here
+        if myOpts.verbose:
+            print "Output file name is %s" % zippedFile
+        # gzip compression of found files
         with open(fileFullName, 'rb') as f_in, gzip.open(zippedFile, 'wb') as f_out:
             f_out.writelines(f_in)
         if myOpts.deleteSrc:
