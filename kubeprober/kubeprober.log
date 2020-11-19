@@ -1,0 +1,5 @@
+2020-04-06 16:23:11,464 Program started
+2020-04-06 16:23:44,328 Program started
+2020-04-06 16:23:49,375 Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7f353456cd50>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /apis/metrics.k8s.io/v1beta1/namespaces/default/pods
+2020-04-06 16:23:54,380 Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7f35344d6290>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /apis/metrics.k8s.io/v1beta1/namespaces/default/pods
+2020-04-06 16:23:59,382 Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.VerifiedHTTPSConnection object at 0x7f35344d6350>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /apis/metrics.k8s.io/v1beta1/namespaces/default/pods
