@@ -225,14 +225,15 @@ except Exception as e:
     print("FATAL: could not parse command line arguments - error is\n%s" % e)
     sys.exit(1)
 # set up logfile
-baseName = os.path.basename(__file__).rstrip('.py')
-logName = baseName + ".log"
+baseName = __file__.rstrip('.py') + ".log"
+logName = os.path.join(os.getcwd(), baseName)
+print(logName)
 if cliArgs.debugLog:
-    logLevel = "logging.DEBUG"
+    logLevel = "DEBUG"
 else:
-    logLevel = "logging.INFO"
+    logLevel = "INFO"
 try:
-    logging.basicConfig(level=logLevel, file=logName)
+    logging.basicConfig(level=logLevel, filename=logName)
 except Exception as e:
     print("FATAL ERROR: could not set up log file. Aborting.")
     print("Error was: %s" % e)
@@ -271,6 +272,7 @@ if configDict['useAuth']:
         responseData['statusCode'] = r.status_code
         responseData['responseText'] = r.text
         responseData['headers'] = r.headers
+        responseData['testResult'] = testResult
     elif configDict['authSchema'] == "Bearer":
         # use bearer token auth
         authToken = getToken((urlBase + configDict['authGetToken']), configDict['authUser'], configDict['authPassword'])
@@ -291,6 +293,7 @@ if configDict['useAuth']:
         responseData['statusCode'] = r.status_code
         responseData['responseText'] = r.text
         responseData['headers'] = r.headers
+        responseData['testResult'] = testResult
 elif not configDict['useAuth']:
     # plain vanilla HTTP get with no auth at all
     r = requests.get(urlToTest)
@@ -304,10 +307,12 @@ elif not configDict['useAuth']:
     responseData['statusCode'] = r.status_code
     responseData['responseText'] = r.text
     responseData['headers'] = r.headers
+    responseData['testResult'] = testResult
 # print test result for now
 print("Test result: %s" % testResult)
 # write test result to Elasticsearch
-writeToElastic(responseData, configDict)
+#writeToElastic(responseData, configDict)
+print(responseData)
 
 
 
