@@ -69,6 +69,8 @@ def makeParser():
                         default='url-tester.ini', help='name of configuration file')
         parser.add_argument('-d', '--debug', action='store_true', dest='debugLog',
                         default=False, help='turn on debug logging')
+        parser.add_argument('-e', '--elastic', action='store_false', dest='esOutput',
+                            default=True, help="write to Elasticsearch")
     except Exception as e:
         print("Could not construct command-line parser: error %s" % e)
         print("Aborting.")
@@ -310,9 +312,12 @@ elif not configDict['useAuth']:
     responseData['testResult'] = testResult
 # print test result for now
 print("Test result: %s" % testResult)
-# write test result to Elasticsearch
-#writeToElastic(responseData, configDict)
-print(responseData)
+if not configDict['esOutput']:
+    print(responseData)
+else:
+    # write test result to Elasticsearch
+    writeToElastic(responseData, configDict)
+
 
 
 
