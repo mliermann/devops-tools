@@ -229,7 +229,6 @@ except Exception as e:
 # set up logfile
 baseName = __file__.rstrip('.py') + ".log"
 logName = os.path.join(os.getcwd(), baseName)
-print(logName)
 if cliArgs.debugLog:
     logLevel = "DEBUG"
 else:
@@ -260,6 +259,7 @@ urlBase = urlPrefix + configDict['testHost'] + ":" + configDict['testPort']
 urlToTest = urlBase + configDict['testEndpoint']
 # by default we fail the test
 testResult = "FAIL"
+responseData = {}
 if configDict['useAuth']:
     if configDict['authSchema'] == "Basic":
         # use basic HTTP auth, i.e. username & password
@@ -270,7 +270,6 @@ if configDict['useAuth']:
         else:
             testStatus = r.status_code
         # assemble response object to write to Elasticsearch
-        responseData = {}
         responseData['statusCode'] = r.status_code
         responseData['responseText'] = r.text
         responseData['headers'] = r.headers
@@ -291,7 +290,6 @@ if configDict['useAuth']:
         else:
             testStatus = r.status_code
         # assemble response object to write to Elasticsearch
-        responseData = {}
         responseData['statusCode'] = r.status_code
         responseData['responseText'] = r.text
         responseData['headers'] = r.headers
@@ -305,14 +303,13 @@ elif not configDict['useAuth']:
     else:
         testStatus = r.status_code
     # assemble response object to write to Elasticsearch
-    responseData = {}
     responseData['statusCode'] = r.status_code
     responseData['responseText'] = r.text
     responseData['headers'] = r.headers
     responseData['testResult'] = testResult
 # print test result for now
 print("Test result: %s" % testResult)
-if not configDict['esOutput']:
+if not cliArgs.esOutput:
     print(responseData)
 else:
     # write test result to Elasticsearch
