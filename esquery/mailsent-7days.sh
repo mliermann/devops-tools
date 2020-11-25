@@ -1,2 +1,2 @@
 #!/bin/sh
-/usr/lib/zabbix/externalscripts/esquery-new.py -u "logging-es" -p 9200 -S -i "project.lithium*" -n lithium -c /usr/lib/zabbix/externalscripts -C elastic complex_and_date -f message -q "Mail sent" -F "kubernetes.labels.app" -Q "svc-mail-pr-smtp" -d 7
+/usr/lib/zabbix/externalscripts/esquery.py -u "logging-es" -p 9200 -S -i "project.lithium*" -n lithium -c /usr/lib/zabbix/externalscripts -C elastic complex_and_date -f message -q "Mail sent" -F "kubernetes.labels.app" -Q "svc-mail-pr-smtp" -d 7

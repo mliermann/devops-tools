@@ -1,0 +1,2 @@
+### requirements for esquery.py - no specific versions required
+requests

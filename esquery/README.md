@@ -1,4 +1,4 @@
-# README for esquery-new.py
+# README for esquery.py
 
 ## Purpose
 This script is intended for use in a monitoring system such as Nagios or Zabbix.
@@ -12,15 +12,17 @@ different queries:
 * compound NOT with date range
 
 ## Requirements
-* Python 2.7
-* Requests
+* Python (2.7 or 3.x)
+* Requests library for Python
 * for authenticated connections, a valid client certificate and matching key
+
+Use the command `pip install -r requirements.txt` to install needed Python libraries. 
 
 ## Usage
 The plugin has various sub-commands, as illustrated in the usage messages below.
     
-    msl@msl-mintbox:~/Scripts/devops-tools/esquery$ python esquery-new.py -h
-    usage: esquery-new.py [-h] [-v] [-S] [-c SSLCERTPATH] [-C SSLCERTBASENAME]
+    msl@msl-mintbox:~/Scripts/devops-tools/esquery$ python esquery.py -h
+    usage: esquery.py [-h] [-v] [-S] [-c SSLCERTPATH] [-C SSLCERTBASENAME]
                       [-u ESURL] [-p ESPORT] [-i ESINDEX] [-n ESNAMESPACE]
                       [-D]
                       {simple,simple_date,complex_and,complex_and_date,complex_or,complex_or_date,complex_not,complex_not_date}
