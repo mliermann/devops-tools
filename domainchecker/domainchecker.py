@@ -5,6 +5,7 @@ domainchecker.py:   tool to retrieve & display information about a domain
 """
 
 # module imports
+from __future__ import print_function
 import argparse
 import whois
 import datetime
@@ -13,8 +14,8 @@ import logging
 import os
 
 # define constants
-OK="OK"
-ERR="ERR"
+OK = "OK"
+ERR = "ERR"
 LOGFILE = os.path.basename(__file__).rstrip(".py") + ".log"
 DEBUG = "debug"
 INFO = "info"
@@ -100,7 +101,7 @@ def doWhois(theDomain):
     """
     try:
         w = whois.whois(theDomain)
-    except Exception, e:
+    except Exception as e:
         logWriter("could not retrieve whois data for domain %s - error is %s" % (theDomain, e), ERROR)
         return ERR
     return w
@@ -126,49 +127,59 @@ def main():
 
     # what subcommand are we executing?
     if myOpts.command == "expiry":
-        print whoisData.expiration_date
+        if type(whoisData.expiration_date) == list:
+            print(whoisData.expiration_date[0])
+        else:
+            print(whoisData.expiration_date)
         return OK
 
     if myOpts.command == "validity":
-        print (whoisData.expiration_date - datetime.datetime.now()).days
+        if type(whoisData.expiration_date) == list:
+            print((whoisData.expiration_date[0] - datetime.datetime.now()).days)
+        else:
+            print((whoisData.expiration_date - datetime.datetime.now()).days)
         return OK
 
     if myOpts.command == "updated":
         # there might be more than one date in updated_date, so need to assume there are multiple & return the most recent one
         updateDates = whoisData.updated_date
         if len(updateDates) == 1:
-            print updateDates[0]
+            print(updateDates[0])
             return OK
         else:
-            print max(updateDates)
+            print(max(updateDates))
             return OK
 
     if myOpts.command == "name":
-        print whoisData.name
+        if whoisData.name == None:
+            if type(whoisData.domain_name) == list:
+                print(whoisData.domain_name[0])
+        else:
+            print(whoisData.name)
         return OK
 
     if myOpts.command == "city":
-        print whoisData.city
+        print(whoisData.city)
         return OK
 
     if myOpts.command == "country":
-        print whoisData.country
+        print(whoisData.country)
         return OK
 
     if myOpts.command == "registrar":
-        print whoisData.registrar
+        print(whoisData.registrar)
         return OK
 
     if myOpts.command == "nameservers":
-        print whoisData.name_servers
+        print(whoisData.name_servers)
         return OK
 
     if myOpts.command == "creation":
-        print min(whoisData.creation_date)
+        print(min(whoisData.creation_date))
         return OK
 
     if myOpts.command == "all":
-        print whoisData
+        print(whoisData)
         return OK
 
 
