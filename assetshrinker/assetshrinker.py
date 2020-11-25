@@ -6,8 +6,6 @@ assetshrinker.py:   script to do GZIP compression of files with specified extens
 
 # module imports
 import os
-import zipfile
-import shutil
 import sys
 import logging
 import optparse
@@ -16,7 +14,7 @@ import gzip
 # define constants
 OK = "OK"
 ERR = "ERR"
-FILEPATH = "/home/msl/Scripts/foo"
+FILEPATH = "~/foo"
 SHRINK_FILETYPES = ["css", "ts", "js", "csv", "txt"]
 DELETE_SOURCE = False
 DEBUG = "debug"
