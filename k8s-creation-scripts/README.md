@@ -1,11 +1,12 @@
 # Documentation for svccreate.py
 
 ## Description
-This is a tool, written in Python 2.7, that creates Kubernetes deployment files (in YAML format) based on a service 
-manifest file in CSV format and an environment file.
+This is a tool, written in Python, that creates Kubernetes deployment files (in YAML format) based on a service manifest
+file in CSV format and an environment file.
 
 ## Requirements
 You will need the following:
+* Python (2.7 or 3.x) and its standard library
 * a CSV formatted file listing services you wish to deploy. The file needs to be formatted as follows:
 ```
  ServiceName;ImageName;ImageTag;DbServer;DbName;JAVA_HEAP_MAX;JAVA_META_MAX;JAVA_STACK_MAX
@@ -44,7 +45,6 @@ AWS_TAG:staging
 ~~~
 Each namespace forms its own named section; if the namespace specified on the command-line is not present in this file,
 the script will terminate with an error.
-* Python 2.7 and its standard library
 
 ## Usage
 ```

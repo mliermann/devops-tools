@@ -4,6 +4,7 @@ jsonunpacker.py:    script to generate services CSV file from JSON-format deploy
 """
 
 # module imports
+from __future__ import print_function
 import csv
 import json
 import sys
@@ -15,6 +16,7 @@ OK = "OK"
 ERR = "ERR"
 JSONFILE = "kl-lithium-deployments.json"
 CSVFILE = "klima.csv"
+VERBOSE = False
 
 
 def unpackDeployment(deploymentData):
@@ -92,8 +94,8 @@ if __name__ == "__main__":
     try:
         with open(JSONFILE) as json_file:
             jsonData= json.load(json_file)
-    except Exception, e:
-        print e
+    except Exception as e:
+        print(e)
         sys.exit(1)
     json_file.close()
     # init empty list object to hold unpacked deployment data
@@ -103,10 +105,11 @@ if __name__ == "__main__":
         if deployData != "ERR":
             allDeploys.append(deployData)
     # now write to output CSV file
-    print allDeploys
+    if VERBOSE:
+        print(allDeploys)
     outStatus = writeToCsv(allDeploys, CSVFILE)
     if outStatus == "OK":
-        print "wrote CSV file, program complete"
+        print("wrote CSV file, program complete")
     else:
-        print "something failed"
+        print("something failed")
     sys.exit()

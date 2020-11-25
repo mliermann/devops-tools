@@ -4,6 +4,7 @@ svccreate.py:   script to create Kubernetes service definition files for PSSA
                 based on existing Bash scripts
 """
 
+from __future__ import print_function
 import argparse
 import logging
 from pprint import pprint
@@ -105,9 +106,9 @@ def svcCsvFileParser(inFile):
                 serviceDetail['javaStackMax'] = row['JAVA_STACK_MAX']
                 serviceData.append(serviceDetail)
         f.close()
-    except Exception, e:
+    except Exception as e:
         logWriter("Could not read file %s: error %s" % (inFile, e), ERROR)
-        print "Could not read file %s: error %s" % (inFile, e)
+        print("Could not read file %s: error %s" % (inFile, e))
         return ERR
     return serviceData
 
@@ -122,8 +123,8 @@ def envParser(inFile):
         with open (inFile, 'r') as f:
             fileContent = f.readlines()
             f.close()
-    except Exception, e:
-        print "Could not read file %s: error %s" % (inFile, e)
+    except Exception as e:
+        print("Could not read file %s: error %s" % (inFile, e))
         return ERR
     # set up empty dict to store parsed data
     envVars = {}
@@ -171,9 +172,9 @@ def envFileParser(envFile, k8sNamespace):
         else:
             logWriter("could not find environment details for namespace %s in file %s" % (k8sNamespace, envFile), CRITICAL)
             logWriter("aborting program run!", CRITICAL)
-            print "ERROR: Could not find environment details for namespace %s in file %s" % (k8sNamespace, envFile)
+            print("ERROR: Could not find environment details for namespace %s in file %s" % (k8sNamespace, envFile))
             return ERR
-    except Exception, e:
+    except Exception as e:
         logWriter("error parsing config file %s: %s" % (envFile, e), CRITICAL)
         return ERR
 
@@ -194,7 +195,7 @@ def parseTemplate(templateFile, verbose=False):
                 templateData.append(thisDoc)
             f.close()
             return templateData
-    except Exception, e:
+    except Exception as e:
         logWriter("could not parse service template file %s: error %s" % (templateFile, e), CRITICAL)
         return ERR
 
@@ -222,8 +223,8 @@ def writeTemplate(templateName, deployTemplateDict, serviceTemplateDict):
         with open(templateName, 'w') as f:
             f.write(yaml.dump_all([deployTemplateDict, serviceTemplateDict], default_flow_style=False))
         f.close()
-    except Exception, e:
-        print e
+    except Exception as e:
+        print(e)
         return ERR
     return OK
 
@@ -246,13 +247,13 @@ if __name__ == "__main__":
     myEnvironment = envFileParser(myOpts.envFile, targetNamespace)
     if myEnvironment == ERR:
         logWriter("Cannot parse environment file %s - aborting" % myOpts.envFile, CRITICAL)
-        print "Cannot parse environment file %s - aborting" % myOpts.envFile
+        print("Cannot parse environment file %s - aborting" % myOpts.envFile)
         sys.exit(1)
     # parse services file next, abort on failure
     myServices = svcCsvFileParser(myOpts.svcFile)
     if myServices == ERR:
         logWriter("Cannot parse services file %s - aborting" % myOpts.svcFile, CRITICAL)
-        print "Cannot parse services file %s - aborting" % myOpts.svcFile
+        print("Cannot parse services file %s - aborting" % myOpts.svcFile)
         sys.exit(1)
     if myOpts.test:
         pprint(myServices)
@@ -262,13 +263,13 @@ if __name__ == "__main__":
         logWriter("using file %s as base template" % myOpts.baseTemplate, INFO)
     if not os.path.isfile(myOpts.baseTemplate):
         logWriter("base template %s not found or not readable - aborting!" % myOpts.baseTemplate, CRITICAL)
-        print "Base template %s not found or not readable - aborting!" % myOpts.baseTemplate
+        print("Base template %s not found or not readable - aborting!" % myOpts.baseTemplate)
         sys.exit(1)
     # try to parse the service template file
     templateData = parseTemplate(myOpts.baseTemplate)
     if templateData == "ERR":
         logWriter("cannot parse service template - aborting program run.", CRITICAL)
-        print "Cannot parse base service template %s - aborting program run." % myOpts.baseTemplate
+        print("Cannot parse base service template %s - aborting program run." % myOpts.baseTemplate)
         sys.exit(1)
     # we have a valid service template loaded now & can begin to create services based on it
     # but first, split templateData into deployBaseTemplate and serviceBaseTemplate
@@ -279,10 +280,10 @@ if __name__ == "__main__":
             serviceBaseTemplate = thisDoc
     # test whether split templates are good or not
     if myOpts.test:
-        print "Split base service template svctemplate.yml into the below two subtemplates."
-        print "Deployment template:"
+        print("Split base service template svctemplate.yml into the below two subtemplates.")
+        print("Deployment template:")
         pprint(deployBaseTemplate)
-        print "Service template:"
+        print("Service template:")
         pprint(serviceBaseTemplate)
     # set up main program loop here
     for myService in myServices:
@@ -343,22 +344,22 @@ if __name__ == "__main__":
             if not os.path.isdir(myOpts.svcDestPath):
                 try:
                     os.makedirs(myOpts.svcDestPath)
-                except Exception, e:
+                except Exception as e:
                     logWriter("destination directory %s does not exist, and I could not create it!"
                               % myOpts.svcDestPath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
-                    print "Error writing templates - check log files!"
+                    print("Error writing templates - check log files!")
                     sys.exit(1)
             if not os.path.exists(myOpts.svcDestPath):
                 try:
                     os.makedirs(myOpts.svcDestPath)
-                except Exception, e:
+                except Exception as e:
                     logWriter("destination directory %s does not exist, and I could not create it!"
                               % myOpts.svcDestPath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
-                    print "Error writing templates - check log files!"
+                    print("Error writing templates - check log files!")
                     sys.exit(1)
             templateOutName = os.path.join(myOpts.svcDestPath, myService['serviceName'])
         else:
@@ -367,22 +368,22 @@ if __name__ == "__main__":
             if not os.path.exists(basePath):
                 try:
                     os.makedirs(basePath)
-                except Exception, e:
+                except Exception as e:
                     logWriter("destination directory %s does not exist, and I could not create it!"
                               % basePath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
-                    print "Error writing templates - check log files!"
+                    print("Error writing templates - check log files!")
                     sys.exit(1)
             if not os.path.isdir(basePath):
                 try:
                     os.makedirs(basePath)
-                except Exception, e:
+                except Exception as e:
                     logWriter("destination directory %s does not exist, and I could not create it!"
                               % basePath, CRITICAL)
                     logWriter("error from system: %s" % e, CRITICAL)
                     logWriter("cannot write templates, exiting!", CRITICAL)
-                    print "Error writing templates - check log files!"
+                    print("Error writing templates - check log files!")
                     sys.exit(1)
             templateOutName = os.path.join(basePath, myService['serviceName'])
         # we have the target path now & can write the YAML to disk
@@ -390,7 +391,7 @@ if __name__ == "__main__":
             logWriter("writing template file %s to disk" % templateOutName, INFO)
         writeTemplate(templateOutName, thisDeployment, thisService)
     logWriter("completed program run, service definitions created and written.")
-    print "Completed program run, service definitions created and written."
+    print("Completed program run, service definitions created and written.")
     sys.exit(0)
 
 
