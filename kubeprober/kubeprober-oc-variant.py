@@ -1,12 +1,9 @@
 #!/usr/bin/python
 
-import os
-import sys
-import yaml
+from __future__ import print_function
 from kubernetes import client, config
 from openshift.dynamic import DynamicClient
 
-#config.load_incluster_config()
 config.load_kube_config()
 k8s_config = client.Configuration()
 k8s_client = client.api_client.ApiClient(configuration=k8s_config)

@@ -1,7 +1,7 @@
 README for kubeprober*.py
 -------------------------
 
-These are a set of check scripts, implemented in Python 2.7, for monitoring Kubernetes clusters from Zabbix.
+These are a set of check scripts, implemented in Python, for monitoring Kubernetes clusters from Zabbix.
 
 Python library requirements:
 ----------------------------

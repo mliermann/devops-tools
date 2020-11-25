@@ -5,6 +5,7 @@ kubeprober.py:  Python tool to retrieve all manner of data from a Kubernetes clu
                 Michael Liermann (michael.liermann@playsafesa.com), November 2019
 """
 
+from __future__ import print_function
 from kubernetes import client, config
 from datetime import datetime, timedelta
 import pytz
@@ -96,7 +97,7 @@ def parseYaml(yamlFile):
         with open(yamlFile, 'r') as f:
             myDict = yaml.load(f, Loader=yaml.FullLoader)
         f.close()
-    except Exception, e:
+    except Exception as e:
         logWriter("Could not parse YAML file %s: error %s" % (yamlFile, e), WARNING)
         return ERR
     return myDict
@@ -109,7 +110,7 @@ def prettyTime(uglyTime):
     """
     try:
         uglySeconds = uglyTime.total_seconds()
-    except Exception, e:
+    except Exception as e:
         return "an unknown time"
     theHours, remainder = divmod(uglySeconds, 3600)
     theMinutes, theSeconds = divmod(remainder, 60)
@@ -155,7 +156,7 @@ def getEventData(apiClient):
     """
     try:
         eventData = apiClient.list_event_for_all_namespaces()
-    except Exception, e:
+    except Exception as e:
         logWriter(("Error retrieving events data from Kubernetes: %s" % e), ERROR)
         return ERR
     return eventData
@@ -210,13 +211,13 @@ def getPodData(apiClient, k8sNamespace):
     if k8sNamespace == "ALL":
         try:
             podData = apiClient.list_pod_for_all_namespaces(watch=False, timeout_seconds=60)
-        except Exception, e:
+        except Exception as e:
             logWriter(("Error retrieving pod data: %s" % e), ERROR)
             return ERR
     else:
         try:
             podData = apiClient.list_namespaced_pod(k8sNamespace, watch=False, timeout_seconds=60)
-        except Exception, e:
+        except Exception as e:
             logWriter(("Error retrieving pod data: %s" % e), ERROR)
             return ERR
     return podData
@@ -342,7 +343,7 @@ def getPodCounts(podData, podNamespace, podName):
                 if i.metadata.name.startswith(podName):
                     # print "pod name match"
                     if i.status.container_statuses[0].ready:
-                        print "pod is ready"
+                        print("pod is ready")
                         podsFound += 1
         elif i.metadata.namespace == podNamespace:
             # print "namespace match"
@@ -365,8 +366,9 @@ def inspectPod(aPod):
     # the logic to use here:
     # check status.container_statuses[0].ready - if True, pod has no problems; otherwise, continue below
     # look at status.container_statuses[0].last_state
-    # (if all three subitems of last_state are None, then container started clean & kept running
+    # if all three subitems of last_state are None, then container started clean & kept running
     # check status.container_statuses[0].restart_count - if it is greater than 0 and pod is not ready, assume CrashLoopBackoff
+    #
     # init some booleans that we use to track state
     podInTrouble = False
     podHasInitialised = False
@@ -557,16 +559,16 @@ def printPodData(podData):
     :return: OK
     """
     for i in podData.items:
-        print "POD------------------------------------"
-        print "Pod name: %s" % i.metadata.name
-        print "Pod IP: %s" % i.status.pod_ip
-        print "Pod namespace: %s" % i.metadata.namespace
-        print "Pod restart count: %s" % i.status.container_statuses[0].restart_count
-        print "Base image for container is %s" % i.spec.containers[0].image
+        print("POD------------------------------------")
+        print("Pod name: %s" % i.metadata.name)
+        print("Pod IP: %s" % i.status.pod_ip)
+        print("Pod namespace: %s" % i.metadata.namespace)
+        print("Pod restart count: %s" % i.status.container_statuses[0].restart_count)
+        print("Base image for container is %s" % i.spec.containers[0].image)
         if i.spec.containers[0].ports is not None:
-            print "Container port is %s" % i.spec.containers[0].ports[0].container_port
+            print("Container port is %s" % i.spec.containers[0].ports[0].container_port)
         else:
-            print "No port information found for this container!"
+            print("No port information found for this container!")
         # check if pod status changed
         podChanged = False
         if i.status.container_statuses[0].last_state.running is not None:
@@ -579,9 +581,9 @@ def printPodData(podData):
             podChanged = True
             lastState = "WAITING"
         if podChanged == True:
-            print "Container status changed - last state was %s" % lastState
+            print("Container status changed - last state was %s" % lastState)
         else:
-            print "No status changes logged for container %s" % i.status.container_statuses[0].container_id
+            print("No status changes logged for container %s" % i.status.container_statuses[0].container_id)
         # get container state for this pod
         theStatus = ""
         if i.status.container_statuses[0].state.running is not None:
@@ -590,19 +592,19 @@ def printPodData(podData):
             theStatus = "Terminated"
         elif i.status.container_statuses[0].state.waiting is not None:
             theStatus = "Waiting"
-        print "Container status: %s" % theStatus
-        print "Host IP: %s" % i.status.host_ip
-        print "Pod running since %s" % i.status.start_time
-        print "Pod running on node %s" % i.spec.node_name
+        print("Container status: %s" % theStatus)
+        print("Host IP: %s" % i.status.host_ip)
+        print("Pod running since %s" % i.status.start_time)
+        print("Pod running on node %s" % i.spec.node_name)
         # get list of all state changes & list
         for k in i.status.conditions:
-            print "Pod entered state %s at %s" % (k.type, k.last_transition_time)
+            print("Pod entered state %s at %s" % (k.type, k.last_transition_time))
         timeNow = datetime.now().replace(tzinfo=pytz.UTC)
-        print "Time now is %s" % timeNow
+        print("Time now is %s" % timeNow)
         timeRunning = (timeNow - i.status.start_time)
-        print "Pod has been running for %s" % prettyTime(timeRunning)
-        print "------------------------------"
-    print "Done listing pods."
+        print("Pod has been running for %s" % prettyTime(timeRunning))
+        print("------------------------------")
+    print("Done listing pods.")
     return OK
 
 
@@ -616,14 +618,14 @@ def getDeploymentData(apiClient, k8sNamespace):
     if k8sNamespace == "ALL":
         try:
             deploymentData = apiClient.list_deployment_for_all_namespaces()
-        except Exception, e:
+        except Exception as e:
             logWriter("Error: could not retrieve deployment data from K8S API!", ERROR)
             logWriter(("Error is %s" % e), ERROR)
             return ERR
     else:
         try:
             deploymentData = apiClient.list_namespaced_deployment(k8sNamespace)
-        except Exception, e:
+        except Exception as e:
             logWriter("Error: could not retrieve deployment data from K8S API!", ERROR)
             logWriter(("Error is %s" % e), ERROR)
             return ERR
@@ -687,25 +689,25 @@ def printDeploymentData(deploymentData):
     :return: OK
     """
     for i in deploymentData.items:
-        print "DEPLOYMENT----------------------"
-        print "Namespace for this deployment: %s" % i.metadata.namespace
-        print "Name of this deployment: %s" % i.metadata.name
-        print "Deployment creation timestamp: %s" % i.metadata.creation_timestamp
-        print "UID for this deployment: %s" % i.metadata.uid
-        print "Strategy for this deployment is %s" % i.spec.strategy.type
-        print "Deployment source image: %s" % i.spec.template.spec.containers[0].image
-        print "Container port for this deployment: %s" % i.spec.template.spec.containers[0].ports[0].container_port
-        print "Available replicas for this deployment: %s" % i.status.available_replicas
+        print("DEPLOYMENT----------------------")
+        print("Namespace for this deployment: %s" % i.metadata.namespace)
+        print("Name of this deployment: %s" % i.metadata.name)
+        print("Deployment creation timestamp: %s" % i.metadata.creation_timestamp)
+        print("UID for this deployment: %s" % i.metadata.uid)
+        print("Strategy for this deployment is %s" % i.spec.strategy.type)
+        print("Deployment source image: %s" % i.spec.template.spec.containers[0].image)
+        print("Container port for this deployment: %s" % i.spec.template.spec.containers[0].ports[0].container_port)
+        print("Available replicas for this deployment: %s" % i.status.available_replicas)
         if i.status.ready_replicas != i.status.available_replicas:
-            print "WARNING: not all available replicas are in a ready state!"
+            print("WARNING: not all available replicas are in a ready state!")
         if i.status.unavailable_replicas is not None:
-            print "WARNING: %s replicas are unavailable!" % i.status.unavailable_replicas
+            print("WARNING: %s replicas are unavailable!" % i.status.unavailable_replicas)
         if i.status.updated_replicas != i.status.available_replicas:
-            print "WARNING: not all replicas have updated (%s of %s updated, %s not updated)" % \
-                (i.status.updated_replicas, i.status.available_replicas, (i.status.available_replicas - i.status.updated_replicas))
+            print("WARNING: not all replicas have updated (%s of %s updated, %s not updated)" % \
+                (i.status.updated_replicas, i.status.available_replicas, (i.status.available_replicas - i.status.updated_replicas)))
         else:
-            print "All replicas for this deployment are up to date."
-    print "Deployment data done."
+            print("All replicas for this deployment are up to date.")
+    print("Deployment data done.")
     return OK
 
 
@@ -717,7 +719,7 @@ def getNamespaces(apiClient):
     """
     try:
         namespaceData = apiClient.list_namespace()
-    except Exception, e:
+    except Exception as e:
         logWriter(("ERROR retrieving namespaces: %s" % e), ERROR)
         return ERR
     return namespaceData
@@ -749,12 +751,12 @@ def printNamespaces(namespaceData):
     :return: OK
     """
     for i in namespaceData.items:
-        print "NAMESPACE-----------------------------"
-        print "Namespace name: %s" % i.metadata.name
-        print "Namespace created at %s" % i.metadata.creation_timestamp
-        print "Namespace UID is %s" % i.metadata.uid
-        print "Namespace status is %s" % i.status.phase
-    print "-----------------------------------"
+        print("NAMESPACE-----------------------------")
+        print("Namespace name: %s" % i.metadata.name)
+        print("Namespace created at %s" % i.metadata.creation_timestamp)
+        print("Namespace UID is %s" % i.metadata.uid)
+        print("Namespace status is %s" % i.status.phase)
+    print("-----------------------------------")
     return OK
 
 
@@ -766,7 +768,7 @@ def getNodes(apiClient):
     """
     try:
         nodeData = apiClient.list_node()
-    except Exception, e:
+    except Exception as e:
         logWriter(("ERROR retrieving node data: %s" % e), ERROR)
         return ERR
     return nodeData
@@ -843,23 +845,23 @@ def printNodeData(nodeData):
     :return: OK
     """
     for i in nodeData.items:
-        print "NODE------------------------------------"
-        print "Node name is %s" % i.metadata.name
+        print("NODE------------------------------------")
+        print("Node name is %s" % i.metadata.name)
         if i.metadata.cluster_name is not None:
-            print "Node is part of cluster %s" % i.metadata.cluster_name
+            print("Node is part of cluster %s" % i.metadata.cluster_name)
         # hacky stuff to determine node public IP happens here
         publicIP = ""
         for key in i.metadata.annotations:
             if "public-ip" in key:
                 publicIP = i.metadata.annotations[key]
         if publicIP != "":
-            print "Node public IP is %s" % publicIP
-        print "Node creation time is %s" % i.metadata.creation_timestamp
+            print("Node public IP is %s" % publicIP)
+        print("Node creation time is %s" % i.metadata.creation_timestamp)
         if i.metadata.namespace is not None:
-            print "Node namespace is %s" % i.metadata.namespace
+            print("Node namespace is %s" % i.metadata.namespace)
         if i.spec.pod_cidr is not None:
-            print "Pod network is %s" % i.spec.pod_cidr
-        print "Node internal IP is %s" % i.status.addresses[0].address
+            print("Pod network is %s" % i.spec.pod_cidr)
+        print("Node internal IP is %s" % i.status.addresses[0].address)
         # get node state - do not assume that number of elements in conditions will always be constant
         # so, what we should do here to identify problems:
         #   - iterate over conditions list
@@ -868,22 +870,22 @@ def printNodeData(nodeData):
         for j in i.status.conditions:
             if j.status == "True":
                 if j.reason == "KubeletReady":
-                    print "Node is in state READY since %s" % j.last_transition_time
+                    print("Node is in state READY since %s" % j.last_transition_time)
                 else:
-                    print "Node is reporting problem %s since %s" % (j.type, j.last_transition_time)
+                    print("Node is reporting problem %s since %s" % (j.type, j.last_transition_time))
             elif j.status == "False":
                 if j.reason == "KubeletReady":
-                    print "Node is NOT READY since %s" % j.last_transition_time
+                    print("Node is NOT READY since %s" % j.last_transition_time)
         # get node specs
-        print "Docker runtime version on this node is %s" % i.status.node_info.container_runtime_version
-        print "Kubelet version on this node is %s" % i.status.node_info.kubelet_version
-        print "Node architecture and OS is %s/%s" % (i.status.node_info.architecture, i.status.node_info.operating_system)
-        print "Node kernel version is %s" % i.status.node_info.kernel_version
+        print("Docker runtime version on this node is %s" % i.status.node_info.container_runtime_version)
+        print("Kubelet version on this node is %s" % i.status.node_info.kubelet_version)
+        print("Node architecture and OS is %s/%s" % (i.status.node_info.architecture, i.status.node_info.operating_system))
+        print("Node kernel version is %s" % i.status.node_info.kernel_version)
         # enumerate images present on node
-        print "The following images are present on this node:"
+        print("The following images are present on this node:")
         for k in i.status.images:
-            print " -- %s" % k.names[1]
-    print "------------------------------------------------------"
+            print(" -- %s" % k.names[1])
+    print("------------------------------------------------------")
     return OK
 
 
@@ -897,13 +899,13 @@ def getReplicas(apiClient,  k8sNamespace):
     if k8sNamespace == "ALL":
         try:
             replicaData = apiClient.list_replica_set_for_all_namespaces()
-        except Exception, e:
+        except Exception as e:
             logWriter(("Could not retrieve replica set data - error is %s" % e), CRITICAL)
             return ERR
     else:
         try:
             replicaData = apiClient.list_namespaced_replica_set(k8sNamespace)
-        except Exception, e:
+        except Exception as e:
             logWriter(("Could not retrieve replica set data - error is %s" % e), CRITICAL)
             return ERR
     return replicaData
@@ -916,19 +918,19 @@ def printReplicaData(replicaData):
     :return: OK
     """
     for i in replicaData.items:
-        print "REPLICA-----------------------------------------------"
-        print "Replica name is %s" % i.metadata.name
-        print "Replica namespace is %s" % i.metadata.namespace
-        print "Replica is part of app %s" % i.metadata.labels.app
-        print "Replica creation timestamp is %s" % i.metadata.creation_timestamp
-        print "Replica generation is %s" % i.metadata.generation
-        print "Number of desired replicas is %s" % i.spec.replicas
-        print "Replica uses container image %s" % i.spec.template.spec.containers[0].image
-        print "Replica has container name %s" % i.spec.template.spec.containers[0].name
-        print "Replica container port is %s" % i.spec.template.spec.containers[0].ports[0].container_port
-        print "Replica container protocol is %s" % i.spec.template.spec.containers[0].ports[0].protocol
-        print "Number of available replicas is %s" % i.status.available_replicas
-        print "Number of replicas ready is %s" % i.status.ready_replicas
+        print("REPLICA-----------------------------------------------")
+        print("Replica name is %s" % i.metadata.name)
+        print("Replica namespace is %s" % i.metadata.namespace)
+        print("Replica is part of app %s" % i.metadata.labels.app)
+        print("Replica creation timestamp is %s" % i.metadata.creation_timestamp)
+        print("Replica generation is %s" % i.metadata.generation)
+        print("Number of desired replicas is %s" % i.spec.replicas)
+        print("Replica uses container image %s" % i.spec.template.spec.containers[0].image)
+        print("Replica has container name %s" % i.spec.template.spec.containers[0].name)
+        print("Replica container port is %s" % i.spec.template.spec.containers[0].ports[0].container_port)
+        print("Replica container protocol is %s" % i.spec.template.spec.containers[0].ports[0].protocol)
+        print("Number of available replicas is %s" % i.status.available_replicas)
+        print("Number of replicas ready is %s" % i.status.ready_replicas)
     return OK
 
 
@@ -1020,19 +1022,19 @@ def main():
     # load Kubernetes config & initialise API connection
     try:
         config.load_kube_config(configFile)
-    except Exception, e:
+    except Exception as e:
         logWriter("Could not process config file %s - error is %s" % (configFile, e), CRITICAL)
         logWriter("This means connections to Kubernetes will fail.", CRITICAL)
         logWriter("Cannot continue - aborting!", CRITICAL)
         sys.exit(1)
     try:
         v1 = client.CoreV1Api()
-    except Exception, e:
+    except Exception as e:
         logWriter(("error initialising API client: %s" % e), CRITICAL)
         sys.exit(1)
     try:
         newApi = client.AppsV1Api()
-    except Exception, e:
+    except Exception as e:
         logWriter(("error initialising API client: %s" % e), CRITICAL)
         sys.exit(1)
 
@@ -1101,7 +1103,7 @@ def main():
         if podData != ERR:
             restartCount = getPodRestartCount(prepPodData(podData), myOpts.kubeNamespace)
             if restartCount != ERR:
-                print restartCount
+                print(restartCount)
     # end of get-restarts command handler
 
     # get-problem-pods command
@@ -1114,7 +1116,7 @@ def main():
             # 3 lines below toggled off for testing - MSL
             problemPods = getPodProblems(podData, myOpts.kubeNamespace)
             if problemPods != ERR:
-                print problemPods
+                print(problemPods)
     # end of get-problem-pods command handler
 
     # show-pod command handler
@@ -1134,18 +1136,15 @@ def main():
             podCount = getPodCounts(podData, myOpts.kubeNamespace, myOpts.podName)
             if myOpts.opsMode == "compare":
                 if podCount != int(myOpts.expectCount):
-                    print "CRITICAL: pod count (%s) does NOT match expected count (%s)!" % (podCount, myOpts.expectCount)
+                    print("CRITICAL: pod count (%s) does NOT match expected count (%s)!" % (podCount, myOpts.expectCount))
                 else:
-                    print "OK: pod counts MATCH expected count!"
+                    print("OK: pod counts MATCH expected count!")
             elif myOpts.opsMode == "report":
-                print podCount
+                print(podCount)
     # end of get-pod-count command handler
 
     logWriter("program run complete.", INFO)
     return OK
-
-
-
 
 
 if __name__ == '__main__':

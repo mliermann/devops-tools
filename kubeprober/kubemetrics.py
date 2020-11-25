@@ -4,6 +4,7 @@ kubemetrics.py: get metrics for Kubernetes pod
                 Michael Liermann (michael.liermann@playsafesa.com), November 2019
 """
 
+from __future__ import print_function
 from kubernetes import client, config
 from pprint import pprint
 import sys
@@ -89,7 +90,7 @@ def main():
         # load incluster config
         try:
             config.load_incluster_config()
-        except Exception, e:
+        except Exception as e:
             logWriter("Could not load incluster Kubernetes config", CRITICAL)
             logWriter("Are you sure you are running from inside a Kubernetes cluster?", CRITICAL)
             logWriter("Cannot continue - aborting!", CRITICAL)
@@ -97,14 +98,14 @@ def main():
     else:
         try:
             config.load_kube_config(configFile)
-        except Exception, e:
+        except Exception as e:
             logWriter("Could not process config file %s - error is %s" % (configFile, e), CRITICAL)
             logWriter("This means connections to Kubernetes will fail.", CRITICAL)
             logWriter("Cannot continue - aborting!", CRITICAL)
             sys.exit(1)
     try:
         apiClient = client.ApiClient()
-    except Exception, e:
+    except Exception as e:
         logWriter(("error initialising API client: %s" % e), CRITICAL)
         sys.exit(1)
     apiUri = "/apis/metrics.k8s.io/v1beta1/namespaces/%s/pods" % myOpts.namespace
@@ -113,7 +114,7 @@ def main():
     response = ret_metrics[0].data.decode('utf-8')
     apiData = json.loads(str(response))
     if myOpts.verbose:
-        print "Received this response from API:"
+        print("Received this response from API:")
         pprint(apiData)
     podData = apiData['items']
     # multiple pods may match the podname specified, so we need to anticipate that
@@ -123,20 +124,20 @@ def main():
         podName = str(podName)
         if podName.startswith(myOpts.podname):
             if myOpts.verbose:
-                print "*** HIT: %s ***" % podName
+                print("*** HIT: %s ***" % podName)
             podCpu = 0.0
             podMemory = 0.0
             for j in i['containers']:
                 thisPodCpu = str(j['usage']['cpu']).rstrip('n')
                 thisPodMemory = str(j['usage']['memory']).rstrip('Ki')
                 if myOpts.verbose:
-                    print thisPodCpu, type(thisPodCpu)
-                    print thisPodMemory, type(thisPodMemory)
+                    print(thisPodCpu, type(thisPodCpu))
+                    print(thisPodMemory, type(thisPodMemory))
                 podCpu = podCpu + float(thisPodCpu)
                 podMemory = podMemory + float(thisPodMemory)
             myData.append({'cpu': podCpu, 'memory': podMemory})
             if myOpts.verbose:
-                print "CPU: %s, memory: %s" % (podCpu, podMemory)
+                print("CPU: %s, memory: %s" % (podCpu, podMemory))
     if myOpts.verbose:
         pprint(myData)
     cpuTotal = 0
@@ -145,9 +146,9 @@ def main():
         cpuTotal = cpuTotal + i['cpu']
         memTotal = memTotal + i['memory']
     if myOpts.metric == 'cpu':
-        print cpuTotal
+        print(cpuTotal)
     elif myOpts.metric == 'ram':
-        print "%s" % (memTotal / (1024.0 * 1024.0))
+        print("%s" % (memTotal / (1024.0 * 1024.0)))
     return OK
 
 

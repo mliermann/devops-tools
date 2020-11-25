@@ -77,7 +77,7 @@ def parseYaml(yamlFile, quietMode):
         with open(yamlFile, 'r') as f:
             myDict = yaml.load(f, Loader=yaml.BaseLoader)
         f.close()
-    except Exception, e:
+    except Exception as e:
         if not quietMode:
             logWriter("Could not parse YAML file %s: error %s" % (yamlFile, e), WARNING)
         return ERR
@@ -96,7 +96,7 @@ def getEventData(apiClient, quietMode, verboseMode):
         logWriter("retrieving all event data from Kubernetes...", INFO)
     try:
         eventData = apiClient.list_event_for_all_namespaces()
-    except Exception, e:
+    except Exception as e:
         if not quietMode:
             logWriter(("Error retrieving events data from Kubernetes: %s" % e), ERROR)
         return ERR
@@ -240,7 +240,7 @@ def main():
 
     try:
         kubernetes.config.load_kube_config(configFile)
-    except Exception, e:
+    except Exception as e:
         if not myOpts.quiet:
             logWriter("Could not process config file %s - error is %s" % (configFile, e), CRITICAL)
             logWriter("This means connections to Kubernetes will fail.", CRITICAL)
@@ -248,7 +248,7 @@ def main():
         sys.exit(1)
     try:
         apiInstance = kubernetes.client.CoreV1Api()
-    except Exception, e:
+    except Exception as e:
         if not myOpts.quiet:
             logWriter(("error initialising API client: %s" % e), CRITICAL)
         sys.exit(1)
@@ -259,7 +259,7 @@ def main():
         scalingCount = getScalingEventCount(neatEvents, myOpts.podNamespace, myOpts.timeInterval, myOpts.quiet, myOpts.verbose)
         print(scalingCount)
     else:
-        scalingTable=getScalingEventTable(neatEvents, myOpts.podNamespace, myOpts.timeInterval, myOpts.quiet, myOpts.verbose)
+        scalingTable = getScalingEventTable(neatEvents, myOpts.podNamespace, myOpts.timeInterval, myOpts.quiet, myOpts.verbose)
         print(scalingTable)
     return OK
 

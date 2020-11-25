@@ -5,16 +5,15 @@ kubeprober-podrestarts.py:  script to return Kubernetes pod restart count for a 
                             Michael Liermann (michael.liermann@playsafesa.com), November 2019
 """
 
+from __future__ import print_function
 import kubernetes
 from datetime import datetime
 import pytz
-from pprint import pprint
 from optparse import OptionParser
 import sys
 import os
 import logging
 import yaml
-import argparse
 
 
 # define constants
@@ -54,7 +53,7 @@ def parseYaml(yamlFile):
         with open(yamlFile, 'r') as f:
             myDict = yaml.load(f, Loader=yaml.FullLoader)
         f.close()
-    except Exception, e:
+    except Exception as e:
         logWriter("Could not parse YAML file %s: error %s" % (yamlFile, e), WARNING)
         return ERR
     return myDict
@@ -88,7 +87,7 @@ def getPodData(apiClient):
     """
     try:
         podData = apiClient.list_pod_for_all_namespaces(watch=False, timeout_seconds=60)
-    except Exception, e:
+    except Exception as e:
         logWriter(("Error retrieving pod data: %s" % e), ERROR)
         return ERR
     return podData
@@ -214,14 +213,14 @@ def main():
     # obtain Kubernetes config & authenticate against the cluster, then create API client objects
     try:
         kubernetes.config.load_kube_config(configFile)
-    except Exception, e:
+    except Exception as e:
         logWriter("Could not process config file %s - error is %s" % (configFile, e), CRITICAL)
         logWriter("This means connections to Kubernetes will fail.", CRITICAL)
         logWriter("Cannot continue - aborting!", CRITICAL)
         sys.exit(1)
     try:
         v1 = kubernetes.client.CoreV1Api()
-    except Exception, e:
+    except Exception as e:
         logWriter(("error initialising API client: %s" % e), CRITICAL)
         sys.exit(1)
     # obtain required data, prepare it, and return it
@@ -238,15 +237,16 @@ def main():
         if myOpts.outputFormat == 'numeric':
             restartCount=getPodRestartCount(podData, myOpts.podNamespace)
             if restartCount != ERR:
-                print restartCount
+                print(restartCount)
                 sys.exit(0)
             else:
-                print "ERROR: could not retrieve pod restart count."
+                print("ERROR: could not retrieve pod restart count.")
                 sys.exit(255)
         else:
             restartTable=getPodRestarts(podData, myOpts.podNamespace)
-            print restartTable
+            print(restartTable)
             sys.exit(0)
+
 
 if __name__ == '__main__':
     main()
