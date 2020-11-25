@@ -9,6 +9,7 @@ Token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2Vh
 """
 
 # module imports
+from __future__ import print_function
 import sys
 import logging
 import os
@@ -63,37 +64,44 @@ def makeParser():
     """
     myParser = argparse.ArgumentParser()
     myParser.add_argument('-v', '--verbose', action='store_true', default=False, help='verbose mode')
-    myParser.add_argument('-S', '--ssl', action='store_true', default=False, help="use SSL for API call")
-    myParser.add_argument('-u', '--url', action='store', dest='ocUrl', help="URL of Openshift cluster")
-    myParser.add_argument('-p', '--port', action='store', dest='ocPort', help="ES cluster port", default=9200)
-    myParser.add_argument('-t', "--token", dest='osToken', action='store', help='bearer token for Openshift API auth')
     myParser.add_argument('-D', '--debug', action='store_true', default=False, help="debug mode")
     # implement subparsers for different modes of operation below
-    cmdParser = myParser.add_subparsers(dest='command')
+    cmdParser = myParser.add_subparsers(dest='command', help='subcommand to query cluster')
+    # set up parent parser for the subcommand parsers with required common options
+    parentParser = argparse.ArgumentParser(add_help=False)
+    parentParser.add_argument('-S', '--ssl', action='store_true', default=False, help="use SSL for API call")
+    parentParser.add_argument('-u', '--url', action='store', dest='ocUrl', help="URL of Openshift cluster",
+                              required=True)
+    parentParser.add_argument('-p', '--port', action='store', dest='ocPort', help="Openshift cluster port",
+                              required=True)
+    parentParser.add_argument('-t', "--token", dest='osToken', action='store',
+                              help='bearer token for Openshift API auth', required=True)
     ###
-    getPodsParser = cmdParser.add_parser('get-pods')
+    getPodsParser = cmdParser.add_parser('get-pods', parents=[parentParser], help='get list of pods')
     getPodsParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                help="namespace to inspect, ALL if not specified")
     ###
-    getDeploymentsParser = cmdParser.add_parser('get-deployments')
+    getDeploymentsParser = cmdParser.add_parser('get-deployments', parents=[parentParser],
+                                                help='get list of deployments')
     getDeploymentsParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                       help="namespace to inspect, ALL if not specified")
     ###
-    getRestartsParser = cmdParser.add_parser('get-restarts')
+    getRestartsParser = cmdParser.add_parser('get-restarts', parents=[parentParser], help='get pod restart count')
     getRestartsParser.add_argument('-o', '--output', action='store', dest='outputFormat', choices=['numeric', 'text'],
                                    default='numeric', help='output format')
     getRestartsParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                    help="namespace to inspect, ALL if not specified")
     ###
-    getProblemPodsParser = cmdParser.add_parser('get-problem-pods')
+    getProblemPodsParser = cmdParser.add_parser('get-problem-pods', parents=[parentParser],
+                                                help='get list of pods with problems')
     getProblemPodsParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                       help="namespace to inspect, ALL if not specified")
     ###
-    getNamespacesParser = cmdParser.add_parser('get-namespaces')
+    getNamespacesParser = cmdParser.add_parser('get-namespaces', parents=[parentParser], help='list namespaces')
     ###
-    getNodesParser = cmdParser.add_parser('get-nodes')
+    getNodesParser = cmdParser.add_parser('get-nodes', parents=[parentParser], help='get list of nodes in cluster')
     ###
-    getPodCountParser = cmdParser.add_parser('get-pod-count')
+    getPodCountParser = cmdParser.add_parser('get-pod-count', parents=[parentParser], help='get pod count')
     getPodCountParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                    help="namespace to inspect, ALL if not specified")
     getPodCountParser.add_argument('-e', '--expected', action='store', dest='expectCount', type=int,
@@ -103,7 +111,7 @@ def makeParser():
     getPodCountParser.add_argument('-m', '--mode', action='store', dest='opsMode', default="report",
                                    choices=['compare', 'report'], help="mode of operation")
     ###
-    showPodParser = cmdParser.add_parser('show-pod')
+    showPodParser = cmdParser.add_parser('show-pod', parents=[parentParser], help='show details of specific pod')
     showPodParser.add_argument('-n', '--namespace', action='store', dest='kubeNamespace', default="ALL",
                                help="namespace to inspect, ALL if not specified")
     showPodParser.add_argument('-N', '--name', action='store', dest='podName',
@@ -126,7 +134,7 @@ def makeRequest(requestUrl, requestToken, requestMethod):
     try:
         r = requests.get(theUrl, headers=theHeaders, verify=False)
     except Exception as e:
-        print "FAIL: %s" % e
+        print("FAIL: %s" % e)
         logWriter("API connection failed: %s" % e, CRITICAL)
         return ERR
     return r.json()
@@ -228,7 +236,7 @@ def getNodes(osUrl, osToken, verbose=False):
     # GET /api/v1/nodes and also possibly GET /api/v1/nodes/{name}/status
     myNodes = makeRequest(osUrl, osToken, reqMethod)
     if myNodes['status'] == "Failure" or myNodes['code'] == 403:
-        print "ERROR: %s" % myNodes['message']
+        print("ERROR: %s" % myNodes['message'])
         return ERR
     if myNodes == ERR:
         return ERR
@@ -721,13 +729,13 @@ def getNamespaces(ocUrl, ocToken):
     """
     try:
         namespaceData = makeRequest(ocUrl, ocToken, "/api/v1/namespaces")
-    except Exception, e:
+    except Exception as e:
         logWriter(("ERROR retrieving namespaces: %s" % e), ERROR)
         return ERR
-    print "N.B: due to account restrictions, this function currently does NOT work properly in Openshift!"
+    print("N.B: due to account restrictions, this function currently does NOT work properly in Openshift!")
     if namespaceData['status'] == 'Failure' or namespaceData['code'] == 403:
         logWriter("ERROR enumerating namespaces: %s" % namespaceData['message'], ERROR)
-        print "ERROR enumerating namespaces: %s" % namespaceData['message']
+        print("ERROR enumerating namespaces: %s" % namespaceData['message'])
         return ERR
     return namespaceData
 
@@ -812,7 +820,7 @@ def main():
         if podData != ERR:
             restartCount = getPodRestartCount(prepPodData(podData['items']), myOpts.kubeNamespace)
             if restartCount != ERR:
-                print restartCount
+                print(restartCount)
     # end of get-restarts command handler
 
     # get-problem-pods command
@@ -825,7 +833,7 @@ def main():
             # 3 lines below toggled off for testing - MSL
             problemPods = getPodProblems(podData, myOpts.kubeNamespace)
             if problemPods != ERR:
-                print problemPods
+                print(problemPods)
     # end of get-problem-pods command handler
 
     # show-pod command handler
@@ -845,11 +853,11 @@ def main():
             podCount = getPodCounts(podData, myOpts.kubeNamespace, myOpts.podName)
             if myOpts.opsMode == "compare":
                 if podCount != int(myOpts.expectCount):
-                    print "CRITICAL: pod count (%s) does NOT match expected count (%s)!" % (podCount, myOpts.expectCount)
+                    print("CRITICAL: pod count (%s) does NOT match expected count (%s)!" % (podCount, myOpts.expectCount))
                 else:
-                    print "OK: pod counts MATCH expected count!"
+                    print("OK: pod counts MATCH expected count!")
             elif myOpts.opsMode == "report":
-                print podCount
+                print(podCount)
     # end of get-pod-count command handler
 
     logWriter("program run complete.", INFO)
@@ -868,11 +876,10 @@ def connectTest(osUrl, osToken):
     try:
         r = requests.get(theUrl, headers=theHeaders, verify=False)
     except Exception as e:
-        print "FAIL: %s" % e
+        print("FAIL: %s" % e)
         logWriter("API connection failed: %s" % e, CRITICAL)
         return ERR
     return r.json()
-
 
 
 if __name__ == '__main__':
