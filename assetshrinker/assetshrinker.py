@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python2
 """
 assetshrinker.py:   script to do GZIP compression of files with specified extension, keeping original extension
                     Michael Liermann (Michael.liermann@playsafesa.com), May 2020
@@ -15,7 +15,7 @@ import gzip
 OK = "OK"
 ERR = "ERR"
 FILEPATH = "~/foo"
-SHRINK_FILETYPES = ["css", "ts", "js", "csv", "txt"]
+SHRINK_FILETYPES = ["css", "ts", "js", "csv", "txt", "html"]
 DELETE_SOURCE = False
 DEBUG = "debug"
 INFO = "info"

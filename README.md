@@ -24,4 +24,8 @@ programmatically generating deployment files
 * **oc-prober**: scripts to extract information from an Openshift cluster, for monitoring
 * **oracle-query**: Zabbix/Nagios plugin to query an Oracle DB server
 * **rmq-checkscripts**: utilities to query and monitor a RabbitMQ cluster from Nagios / Zabbix
- 
+* **svccreate**: another utility to generate Kubernetes service definitions
+* **url-tester**: report HTTP resource availability & send results to Elasticsearch 
+
+## Usage and configuration
+See the README in each subdirectory.
