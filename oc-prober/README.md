@@ -54,7 +54,7 @@ optional arguments:
                         namespace to inspect, ALL if not specified
 ```
 Or:
-````
+```
 msl@msl-mintbox:~/Scripts/devops-tools/oc-prober$ python oc-prober.py get-deployments -h
 usage: oc-prober.py get-deployments [-h] [-S] -u OCURL -p OCPORT -t OSTOKEN
                                     [-n KUBENAMESPACE]
