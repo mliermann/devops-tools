@@ -1,0 +1,3 @@
+### requirements for url-tester.py - no specific versions required
+requests
+elasticsearch

@@ -201,11 +201,6 @@ def writeToElastic(esData, esConfig):
             port=esConfig['elasticPort'],
         )
     # now we have a valid Elasticsearch client object & can use it to write data
-    # TODO: decide on document format, results being passed back
-    doc = {
-        'text': esData,
-        'timestamp': datetime.now(),
-    }
     # generate document
     doc = {}
     doc['timestamp'] = datetime.now()
