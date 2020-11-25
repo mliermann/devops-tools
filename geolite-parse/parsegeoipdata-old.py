@@ -1,5 +1,6 @@
 #!/usr/bin/python
 
+from __future__ import print_function
 import requests
 import csv
 from zipfile import ZipFile
@@ -34,7 +35,7 @@ def logWriter(logString, logLevel=INFO):
     :param logLevel: a log level (INFO, WARNING, ERROR) - defaults to INFO
     :return: OK or ERR
     """
-    print logLevel, logString
+    print(logLevel, logString)
     if logLevel == DEBUG:
         logging.debug(logString)
     if logLevel == INFO:
@@ -143,9 +144,9 @@ with open('GeoLite2-City-Blocks-IPv4.csv') as csv_file:
 
 try:
     os.makedirs('outputfiles')
-except Exception, e:
+except Exception as e:
     logWriter("could not create output directory: %s" % e, ERROR)
-    sys.exit()
+    sys.exit(1)
 
 # set up a container for data we could not process, for verification
 couldNotProcess = []

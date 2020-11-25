@@ -1,5 +1,6 @@
 #!/usr/bin/python
 
+from __future__ import print_function
 import requests
 import csv
 from zipfile import ZipFile
@@ -32,7 +33,7 @@ def makeParser():
     create command-line parser instance
     :return: OptionParser instance
     """
-    myParser = optparse.OptionParser(usage="Usage: parsegeoipdatav2.py [options]")
+    myParser = optparse.OptionParser(usage="Usage: parsegeoipdata.py [options]")
     myParser.add_option('-v', '--verbose', action='store_true', default=False, help="verbose mode")
     myParser.add_option('-u', '--url', action='store', dest="mmUrl", help="URL for Maxmind data source",
                         default=MM_BASEURL)
@@ -156,9 +157,9 @@ def main():
     """
     # get current directory for later file & path operations
     try:
-        dir_path = os.path.dirname(os.path.realpath(__file__))
+        dirPath = os.path.dirname(os.path.realpath(__file__))
     except Exception as e:
-        print "FATAL: could not determine current directory: %s" % e
+        print("FATAL: could not determine current directory: %s" % e)
         return ERR
 
     # parse command-line arguments
@@ -166,7 +167,7 @@ def main():
         myParser = makeParser()
         (myOpts, myArgs) = myParser.parse_args()
     except Exception as e:
-        print "FATAL: could not parse command line arguments: %s" % e
+        print("FATAL: could not parse command line arguments: %s" % e)
         return ERR
 
     # set up logging
@@ -175,32 +176,32 @@ def main():
         logging.basicConfig(filename=logFilename, level=logging.INFO, format='%(asctime)s %(message)s')
         logWriter("Program started", INFO)
     except Exception as e:
-        print "FATAL: could not set up logging: %s" % e
+        print("FATAL: could not set up logging: %s" % e)
         return ERR
 
     # prepare to retrieve input dataset from upstream GeoIP source
     geoFile = (myOpts.mmWorkdir + ".zip")
     # delete old geodata file if it exists
-    if os.path.isfile(os.path.join(dir_path, geoFile)):
+    if os.path.isfile(os.path.join(dirPath, geoFile)):
         try:
-            os.remove(os.path.join(dir_path, geoFile))
+            os.remove(os.path.join(dirPath, geoFile))
         except Exception as e:
             logWriter("could not delete old data file %s - error is: %s" % (geoFile, e), INFO)
             logWriter("should not be a showstopper though, continuing...", INFO)
         logWriter("Found & cleaned up old geodata file %s" % geoFile)
     # clean up the two CSVs we actually process, if they're left over from last run
-    if os.path.isfile(os.path.join(dir_path, "GeoLite2-City-Blocks-IPv4.csv")):
+    if os.path.isfile(os.path.join(dirPath, "GeoLite2-City-Blocks-IPv4.csv")):
         try:
-            os.remove(os.path.join(dir_path, "GeoLite2-City-Blocks-IPv4.csv"))
+            os.remove(os.path.join(dirPath, "GeoLite2-City-Blocks-IPv4.csv"))
             logWriter("found & deleted previous run's input file GeoLite2-City-Blocks-IPv4.csv")
         except Exception as e:
             logWriter("failed to delete previous run's input file GeoLite2-City-Blocks-IPv4.csv", ERROR)
             logWriter("this will cause the rest of this program to fail!", ERROR)
             logWriter("error from OS: %s" % e, ERROR)
             return ERR
-    if os.path.isfile(os.path.join(dir_path, "GeoLite2-City-Locations-en.csv")):
+    if os.path.isfile(os.path.join(dirPath, "GeoLite2-City-Locations-en.csv")):
         try:
-            os.remove(os.path.join(dir_path, "GeoLite2-City-Locations-en.csv"))
+            os.remove(os.path.join(dirPath, "GeoLite2-City-Locations-en.csv"))
             logWriter("found & deleted previous run's input file GeoLite2-City-Locations-en.csv")
         except Exception as e:
             logWriter("failed to delete previous run's input file GeoLite2-City-Locations-en.csv", ERROR)
@@ -268,7 +269,7 @@ def main():
     # create output directories to hold results
     try:
         os.makedirs(myOpts.outputPath)
-    except Exception, e:
+    except Exception as e:
         logWriter("could not create output directory: %s" % e, ERROR)
         return ERR
 
@@ -326,7 +327,7 @@ if __name__ == "__main__":
     thisRun = main()
     if thisRun == ERR:
         logWriter("Program terminated abnormally - check the logs", INFO)
-        print "Program terminated abnormally - check the logs"
+        print("Program terminated abnormally - check the logs")
         sys.exit(1)
     else:
         sys.exit(0)
