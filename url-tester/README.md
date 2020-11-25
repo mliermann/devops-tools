@@ -1,13 +1,13 @@
-#url-tester.py
+# url-tester.py
 
-##utility to monitor and report URL availability
+## utility to monitor and report URL availability
 
-##Description
+## Description
 This is a utility that does the following:
 * attempts to establish a connection to a HTTP/HTTPS resource, optionally using one of several authentication mechanisms
 * output result of above connection attempt to standard out or to an Elasticsearch index
 
-##Requirements
+## Requirements
 This utility requires the following software environment:
 * Python 3
 * Python Requests library
@@ -15,7 +15,7 @@ This utility requires the following software environment:
 
 Run the command `pip install -r requirements.txt` to install the two needed libraries. 
 
-##Usage
+## Usage
 Invoke the utility as follows:
 ```
 python url-tester.py [-c <path-to-config>] [-d] [-e]
@@ -25,7 +25,7 @@ All command-line options default to sensible values & can thus be omitted.
 * use the `-d` flag to activate debug-level logging (default is False)
 * use the `-e` flag to disable Elasticsearch output, e.g. for troubleshooting purposes (default is enabled) 
 
-##Output
+## Output
 This shows a sample run of the utility and the document generated and sent to Elasticsearch:
 ```
 msl@msl-mintbox:~/Scripts/devops-tools/url-tester$ python3 url-tester.py -e
@@ -37,7 +37,7 @@ Test result: PASS
 ```
 Alerting can be done on the `statusCode` field in Elasticsearch, for any values other than `200` or for specific error codes.
 
-##Configuration
+## Configuration
 This utility is configured entirely by values specified in the configuration file, which is in the usual Python 
 ConfigParser format (also used in Windows INI files).
 
@@ -82,7 +82,7 @@ based authentication.
 `ElasticAuthSchema` is `certificate`.
 * **elastic/ElasticIndex**: the Elasticsearch index to write to.
 
-##Potential improvements
+## Potential improvements
 The following possible improvements are in-scope for this tool and should be considered.
 * add support for other authentication methods - OAuth, client certificate, others
 * support output of metrics to other destinations - Splunk, Loggly, fluentd, RabbitMQ / AMQP
