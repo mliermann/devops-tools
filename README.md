@@ -17,4 +17,11 @@ as part of a deployment pipeline to serve GZ-compressed web content from a cloud
 DNS registration expiry dates & alert of impending domain expiry or other issues
 * **esquery**: written to make running queries against Elasticsearch from Nagios or Zabbix less wildly painful; essentially
 a Elasticsearch data source for Nagios or Zabbix
+* **geolite-parse**: utility to retrieve MaxMind GeoIP database files and reformat them as needed by Lithium
+* **k8s-creation-scripts**: set of tools to generate Kubernetes YML format deployment files from CSVs, to facilitate
+programmatically generating deployment files
+* **kubeprober**: check scripts for monitoring Kubernetes clusters from Zabbix
+* **oc-prober**: scripts to extract information from an Openshift cluster, for monitoring
+* **oracle-query**: Zabbix/Nagios plugin to query an Oracle DB server
+* **rmq-checkscripts**: utilities to query and monitor a RabbitMQ cluster from Nagios / Zabbix
  
