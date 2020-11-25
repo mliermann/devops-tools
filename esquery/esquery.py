@@ -195,7 +195,7 @@ def querySingleTermSslAuth(esUrl, esPort, esIndex, esField, esQueryTerm, esClien
     searchUrl = "https://%s:%s/%s/_search?scroll=10m&size=10000" % (esUrl, esPort, esIndex)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False, data=query, headers={'Content-Type': 'application/json'})
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     allResults = []
