@@ -1,5 +1,7 @@
 # apache-s3
-Ubuntu Trusty with [s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) and [supervisor](http://supervisord.org) as base image for other app containers.
+Ubuntu Trusty with [s3fs-fuse](https://github.com/s3fs-fuse/s3fs-fuse) and [supervisor](http://supervisord.org) as base 
+image for other app containers.
+
 Apache 2.4 added with config to serve web documents from S3 bucket and to respect per-directory .htaccess settings.
 
 ## Quick Start

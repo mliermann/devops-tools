@@ -2,5 +2,14 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/certchecker" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/kube-downscaler" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/kube-ops-view" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ocular" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/pssa-depscaler" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/pssa-slot-deployer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/sql_data_randomizer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zabbix-templates" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zabbix_scripts" vcs="Git" />
   </component>
 </project>
