@@ -4,6 +4,8 @@
 This is a tool, written in Python, that creates Kubernetes deployment files (in YAML format) based on a service manifest
 file in CSV format and an environment file.
 
+It also contains a nice example of an ArgumentParser-based command line interface with a rich description.
+
 ## Requirements
 You will need the following:
 * Python (2.7 or 3.x) and its standard library
