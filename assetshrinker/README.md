@@ -27,13 +27,27 @@ path, not a relative one - if it contains spaces, protect it in double quotes, e
 The improved version, `assetshrinkerv2.py`, allows the user to specify output location using the `-o` command-line parameter
 and requires file extensions to be processed to be specified on the command line with the `-e` parameter:
 ```
+Usage: assetshrinkerv2.py [options]
 
+Options:
+  -h, --help            show this help message and exit
+  -v, --verbose         verbose mode
+  -s SRCPATH, --srcpath=SRCPATH
+                        path for files to compress (default: ~/foo)
+  -o DESTPATH, --outpath=DESTPATH
+                        desired output path for processed files (default:
+                        ~/foo
+  -d, --delete          delete source files after processing (default: False)
+  -e FILEEXTS, --extension=FILEEXTS
+                        file extensions to process
 ```
 
-Errors and other information will be written to **assetshrinker.log**.
+Errors and other information will be written to **assetshrinker.log** or **assetshrinkerv2.log** respectively.
 
 ## Improvement roadmap
 The following improvements to this tool are desirable & should be implemented:
 * make output path a parameter rather than always writing to source location
 * make file extension list a parameter rather than using the current hardcoded list 
 (`["css", "ts", "js", "csv", "txt", "html"]`).
+
+NOTE: above implemented in `assetshrinkerv2.py`.
