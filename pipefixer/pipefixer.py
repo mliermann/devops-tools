@@ -6,6 +6,11 @@ pipefixer.py:   tool to modify Gitlab CI YML configs
                 Use this regex to parse mvn commands: ^[\s]*- mvn package (?P<command>[\S]*) -D(?P<param1>[\S]*) -f (?P<infile>[\S]*)
 """
 
+from __future__ import print_function
+import re
+from optparse import OptionParser
+import os
+
 # define constants, if any needed
 OK = 0
 ERR = 1
@@ -13,10 +18,6 @@ MATCH = "match"
 NO_MATCH = "no_match"
 VERSION = "1.0"
 
-import re
-from optparse import OptionParser
-import os
-from datetime import datetime
 
 def makeParser():
     """
@@ -28,6 +29,7 @@ def makeParser():
     myParser.add_option("-o", "--outfile", action="store", dest="outfile", help="output file")
     return myParser
 
+
 def readFile(fileName):
     """
     reads a file line by line & returns a list of strings
@@ -35,22 +37,23 @@ def readFile(fileName):
     :return: list of strings, or ERR if file cannot be read
     """
     if not os.path.exists(fileName):
-        print "ERROR: could not access input file %s" % fileName
+        print("ERROR: could not access input file %s" % fileName)
         return ERR
     if not os.path.isfile(fileName):
-        print "ERROR: %s is not a file!" % fileName
+        print("ERROR: %s is not a file!" % fileName)
         return ERR
     try:
         with open(fileName, 'r') as f:
             fileText = f.read().splitlines()
         f.close()
         return fileText
-    except Exception, e:
-        print "ERROR: exception reading %s" % fileName
-        print "Error message: %s" % e
+    except Exception as e:
+        print("ERROR: exception reading %s" % fileName)
+        print("Error message: %s" % e)
         return ERR
     # should never execute the below line, but just in case...
     return OK
+
 
 def scanLine(textLine, compRegex):
     """
@@ -65,6 +68,7 @@ def scanLine(textLine, compRegex):
         return x.groupdict()
     else:
         return NO_MATCH
+
 
 def makeLine(projName):
     """
@@ -83,6 +87,7 @@ def makeLine(projName):
     newLine = newLine + appName + ":$CI_BUILD_REF_NAME" + " -f " + projName
     return newLine
 
+
 def writeFile(fileContent, fileName):
     """
     write fileContent to fileName
@@ -96,10 +101,11 @@ def writeFile(fileContent, fileName):
                 oneLine = oneLine + "\n"
                 f.write(oneLine)
         f.close()
-    except Exception, e:
-        print e
+    except Exception as e:
+        print(e)
         return ERR
     return OK
+
 
 # dummy main for testing
 cliParser = makeParser()
@@ -113,16 +119,16 @@ for thisLine in theLines:
     isItAMatch = scanLine(thisLine, theRegex)
     if isItAMatch != NO_MATCH:
         projectName = isItAMatch['infile']
-        print "Changing line '%s':" % thisLine
+        print("Changing line '%s':" % thisLine)
         newLine = makeLine(projectName)
-        print "Changed it to '%s'" % newLine
+        print("Changed it to '%s'" % newLine)
         newLines.append(newLine)
     else:
         newLines.append(thisLine)
         pass
-print "New YAML file contents:"
+print("New YAML file contents:")
 for i in newLines:
-    print i
+    print(i)
 writeFile(newLines, outFile)
-print "All done."
+print("All done.")
 
