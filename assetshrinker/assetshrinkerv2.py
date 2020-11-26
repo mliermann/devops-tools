@@ -1,10 +1,14 @@
-#!/usr/bin/python3
+#!/usr/bin/python
 """
-assetshrinker.py:   script to do GZIP compression of files with specified extension, keeping original extension
-                    Michael Liermann (Michael.liermann@playsafesa.com), May 2020
+assetshrinkerv2.py:     script to do GZIP compression of files with specified extension, keeping original extension
+                        Michael Liermann (Michael.liermann@playsafesa.com), May 2020
+                        improvements from assetshrinker.py:
+                        * can specify file types to process on command line
+                        * can specify destination location for output as command-line parameter
 """
 
 # module imports
+from __future__ import print_function
 import os
 import sys
 import logging
@@ -29,12 +33,15 @@ def makeParser():
     create command-line parser instance
     :return: OptionParser instance
     """
-    myParser = optparse.OptionParser(usage="Usage: assetshrinker3.py [options]")
+    myParser = optparse.OptionParser(usage="Usage: %s [options]" % os.path.basename(__file__))
     myParser.add_option('-v', '--verbose', action='store_true', default=False, help="verbose mode")
     myParser.add_option('-s', '--srcpath', action='store', dest="srcPath",
                         help="path for files to compress (default: %s)" % FILEPATH, default=FILEPATH)
+    myParser.add_option('-o', '--outpath', action='store', dest='destPath', default=FILEPATH,
+                        help='desired output path for processed files (default: %s' % FILEPATH)
     myParser.add_option('-d', '--delete', action='store_true', default=DELETE_SOURCE, dest="deleteSrc",
                         help="delete source files after processing (default: %s)" % DELETE_SOURCE)
+    myParser.add_option('-e', '--extension', action="append", dest="fileExts", help="file extensions to process")
     return myParser
 
 
@@ -93,14 +100,29 @@ def main():
         logWriter("Error: %s" % e, CRITICAL)
         return ERR
     # now find only those files matching desired extension
+    # first check if we received file extensions on the command line
+    if len(myOpts.fileExts) > 0:
+        fileTypes = myOpts.fileExts
+    else:
+        fileTypes = SHRINK_FILETYPES
     filesToProcess = []
     for i in allFiles:
         k = i
-        if k.split(".")[-1] in SHRINK_FILETYPES:
+        if k.split(".")[-1] in fileTypes:
             filesToProcess.append(i)
     # now we have a list of files matching the desired extensions
     if myOpts.verbose:
         logWriter("Found these files to process: %s" % filesToProcess)
+    # does output dir differ from source dir? if so, try to create it & fail if we can't
+    if not os.path.isdir(myOpts.destPath):
+        try:
+            logWriter("Creating output directory %s for processed files" % myOpts.destPath)
+            os.mkdir(myOpts.destPath)
+        except Exception as e:
+            logWriter("Could not create output directory %s - aborting." % myOpts.destPath, CRITICAL)
+            logWriter("Error: %s" % e, CRITICAL)
+            return ERR
+    # process files
     for thisFile in filesToProcess:
         if myOpts.verbose:
             logWriter("Processing file %s" % thisFile)
@@ -111,7 +133,8 @@ def main():
             return ERR
         if myOpts.verbose:
             logWriter("Full input file path is %s" % fileFullName)
-        zippedFile = fileFullName + ".gz"
+        zippedFile = os.path.join(myOpts.destPath, thisFile) + ".gz"
+        # zippedFile = fileFullName + ".gz"
         if myOpts.verbose:
             logWriter("Output file name is %s" % zippedFile)
         # gzip compression of found files
@@ -127,16 +150,18 @@ def main():
             os.remove(fileFullName)
             if myOpts.verbose:
                 logWriter("Deleted source file %s" % fileFullName)
-            os.rename(zippedFile, fileFullName)
+            fixedName = os.path.join(myOpts.destPath, thisFile)
+            os.rename(zippedFile, fixedName)
             if myOpts.verbose:
-                logWriter("Renamed output file %s to %s" % (zippedFile, fileFullName))
+                logWriter("Renamed output file %s to %s" % (zippedFile, fixedName))
         elif not myOpts.deleteSrc:
+            fixedName = os.path.join(myOpts.destPath, thisFile)
             os.rename(fileFullName, (fileFullName + ".bak"))
             if myOpts.verbose:
                 logWriter("Renamed source file %s to %s" % (fileFullName, (fileFullName + ".bak")))
-            os.rename(zippedFile, fileFullName)
+            os.rename(zippedFile, fixedName)
             if myOpts.verbose:
-                logWriter("Renamed output file %s to %s" % (zippedFile, fileFullName))
+                logWriter("Renamed output file %s to %s" % (zippedFile, fixedName))
     return OK
 
 

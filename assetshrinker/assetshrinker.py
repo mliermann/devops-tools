@@ -1,10 +1,11 @@
-#!/usr/bin/python2
+#!/usr/bin/python
 """
 assetshrinker.py:   script to do GZIP compression of files with specified extension, keeping original extension
                     Michael Liermann (Michael.liermann@playsafesa.com), May 2020
 """
 
 # module imports
+from __future__ import print_function
 import os
 import sys
 import logging
@@ -29,7 +30,7 @@ def makeParser():
     create command-line parser instance
     :return: OptionParser instance
     """
-    myParser = optparse.OptionParser(usage="Usage: assetshrinker.py [options]")
+    myParser = optparse.OptionParser(usage="Usage: %s [options]" % os.path.basename(__file__))
     myParser.add_option('-v', '--verbose', action='store_true', default=False, help="verbose mode")
     myParser.add_option('-s', '--srcpath', action='store', dest="srcPath",
                         help="path for files to compress (default: %s)" % FILEPATH, default=FILEPATH)
@@ -70,7 +71,7 @@ def main():
         myParser = makeParser()
         (myOpts, myArgs) = myParser.parse_args()
     except Exception as e:
-        print "FATAL: could not parse command line arguments: %s" % e
+        print("FATAL: could not parse command line arguments: %s" % e)
         return ERR
 
     # set up logging
@@ -80,7 +81,7 @@ def main():
         logging.getLogger().addHandler(logging.StreamHandler(sys.stdout))
         logWriter("Program started", INFO)
     except Exception as e:
-        print "FATAL: could not set up logging: %s" % e
+        print("FATAL: could not set up logging: %s" % e)
         return ERR
 
     # get list of files only in target directory

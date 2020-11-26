@@ -1,4 +1,4 @@
-# README for assetshrinker.py
+# README for assetshrinker.py / assetshrinkerv2.py
 
 ## Overview
 This utility is intended for use in a CI pipeline. It will perform GZIP compression of web assets matching a list of file
@@ -6,10 +6,7 @@ extensions, either overwriting the uncompressed source files or retaining the so
 added.
 
 ## Requirements
-* Python 2.7+ for assetshrinker.py
-* Python 3.x for assetshrinker3.py 
-
-Other than targeting different major Python versions, the two scripts are identical.
+* Python (2.7+ or 3.x) 
 
 ## Usage
 Invoke the utility as follows:
@@ -26,6 +23,12 @@ Options:
 ```
 The only option you will need to supply in normal operation is `-s` to specify the source path. This should be an absolute
 path, not a relative one - if it contains spaces, protect it in double quotes, e.g. `-s ""/path/to/my files/src"`
+
+The improved version, `assetshrinkerv2.py`, allows the user to specify output location using the `-o` command-line parameter
+and requires file extensions to be processed to be specified on the command line with the `-e` parameter:
+```
+
+```
 
 Errors and other information will be written to **assetshrinker.log**.
 
