@@ -1,0 +1,59 @@
+{
+  "kind": "sql#instance",
+  "databaseVersion": "MYSQL_5_7",
+  "settings": {
+    "tier": "db-n1-standard-1",
+    "kind": "sql#settings",
+    "replicationType": "SYNCHRONOUS",
+    "activationPolicy": "ALWAYS",
+    "ipConfiguration": {
+      "privateNetwork": "projects/roxor-preprod-rgp/global/networks/pp3-vpc-1",
+      "authorizedNetworks": [
+        {
+          "value": "93.93.84.0/24",
+          "name": "london",
+          "kind": "sql#aclEntry"
+        },
+        {
+          "value": "185.40.206.0/24",
+          "name": "gocd",
+          "kind": "sql#aclEntry"
+        }
+      ],
+      "ipv4Enabled": true
+    },
+    "locationPreference": {
+      "zone": "europe-west2-a",
+      "kind": "sql#locationPreference"
+    },
+    "databaseFlags": [
+      {
+        "name": "max_connections",
+        "value": "800"
+      },
+      {
+        "name": "innodb_file_per_table",
+        "value": "on"
+      },
+      {
+        "name": "query_cache_size",
+        "value": "0"
+      }
+    ],
+    "dataDiskType": "PD_SSD",
+    "backupConfiguration": {
+      "startTime": "10:00",
+      "kind": "sql#backupConfiguration",
+      "enabled": true,
+      "binaryLogEnabled": true
+    },
+    "storageAutoResizeLimit": "0",
+    "storageAutoResize": true,
+    "dataDiskSizeGb": "150"
+  },
+  "instanceType": "CLOUD_SQL_INSTANCE",
+  "project": "roxor-preprod-rgp",
+  "name": "liquidity-db-msl",
+  "region": "europe-west2",
+  "gceZone": "europe-west2-a"
+}

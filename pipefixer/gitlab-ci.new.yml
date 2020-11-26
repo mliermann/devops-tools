@@ -1,0 +1,728 @@
+variables:
+  MAVEN_OPTS: "-Xmx1024m"
+
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script: 
+    - mvn clean package install
+
+push_images:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/devops-hystrixdashboard.$CI_BUILD_REF_NAME -f devops-hystrixdashboard
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/devops-zipkin.$CI_BUILD_REF_NAME -f devops-zipkin
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-config.$CI_BUILD_REF_NAME -f server-config
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-oauth2.$CI_BUILD_REF_NAME -f server-oauth2
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-eureka.$CI_BUILD_REF_NAME -f server-eureka
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access.$CI_BUILD_REF_NAME -f service-access/service-access
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access-provider-iovation.$CI_BUILD_REF_NAME -f service-access/service-access-provider-iovation
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access-provider-kycgbg.$CI_BUILD_REF_NAME -f service-access/service-access-provider-kycgbg
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting.$CI_BUILD_REF_NAME -f service-accounting/service-accounting
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting-provider-internal.$CI_BUILD_REF_NAME -f service-accounting/service-accounting-provider-internal
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-domain/service-domain.$CI_BUILD_REF_NAME -f service-domain/service-domain
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-limit/service-limit.$CI_BUILD_REF_NAME -f service-limit/service-limit
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier.$CI_BUILD_REF_NAME -f service-cashier/service-cashier
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-clearcollect
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-globalbitlocker
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-qwipi
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-trustspay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-upaywise
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-directeller
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-paymentclicks
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-vespay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-vespay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-quickbit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-quickbit
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-giap.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-giap
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-clearcollect
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-globalbitlocker
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-ecardon.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-ecardon
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-qwipi
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-trustspay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-upaywise
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-ids-idebit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-ids-idebit
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-none-none.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-none-none
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-upay-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-upay-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-directeller
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paycr.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paycr
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paymentclicks
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-provider-mercadonet.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-provider-mercadonet
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-netaxept.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-netaxept
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-bank.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-bank
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-vespay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-vespay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-quickbit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-quickbit
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-giap.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-giap
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino.$CI_BUILD_REF_NAME -f service-casino/service-casino
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-mock-2winpower.$CI_BUILD_REF_NAME -f service-casino/service-casino-mock-2winpower
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-2winpower.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-2winpower
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-betsoft.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-betsoft
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-nucleus.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-nucleus
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-rival.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-rival
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-livedealer.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-livedealer
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-supera.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-supera
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-cataboom.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-cataboom
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-sgs.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-sgs
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/customers/gogame/service-casino-provider-gogame.$CI_BUILD_REF_NAME -f customers/gogame/service-casino-provider-gogame
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-changelog/service-changelog.$CI_BUILD_REF_NAME -f service-changelog/service-changelog
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-document/service-document.$CI_BUILD_REF_NAME -f service-document/service-document
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-event/service-event.$CI_BUILD_REF_NAME -f service-event/service-event
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-games/service-games.$CI_BUILD_REF_NAME -f service-games/service-games
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-geo/service-geo.$CI_BUILD_REF_NAME -f service-geo/service-geo
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-mail/service-mail.$CI_BUILD_REF_NAME -f service-mail/service-mail
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-mail/service-mail-provider-smtp.$CI_BUILD_REF_NAME -f service-mail/service-mail-provider-smtp
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-players.$CI_BUILD_REF_NAME -f service-report/service-report-players
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-stats/service-stats.$CI_BUILD_REF_NAME -f service-stats/service-stats
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-translate/service-translate.$CI_BUILD_REF_NAME -f service-translate/service-translate
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user.$CI_BUILD_REF_NAME -f service-user/service-user
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user-mock-vipps.$CI_BUILD_REF_NAME -f service-user/service-user-mock-vipps
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user-provider-vipps.$CI_BUILD_REF_NAME -f service-user/service-user-provider-vipps
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-player-trans.$CI_BUILD_REF_NAME -f service-report/service-report-player-trans
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/gateway.$CI_BUILD_REF_NAME -f gateway
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/ui-network-admin.$CI_BUILD_REF_NAME -f ui-network-admin
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-internal.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-internal
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-pap.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-pap
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-ia.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-ia
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms.$CI_BUILD_REF_NAME -f service-sms/service-sms
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms-provider-clickatell.$CI_BUILD_REF_NAME -f service-sms/service-sms-provider-clickatell
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms-mock-clickatell.$CI_BUILD_REF_NAME -f service-sms/service-sms-mock-clickatell
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg-provider-onesignal.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg-provider-onesignal
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg-mock-onesignal.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg-mock-onesignal
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-settlement/service-settlement.$CI_BUILD_REF_NAME -f service-settlement/service-settlement
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-exchange/service-exchange.$CI_BUILD_REF_NAME -f service-exchange/service-exchange
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-games.$CI_BUILD_REF_NAME -f service-report/service-report-games
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-entity/service-entity.$CI_BUILD_REF_NAME -f service-entity/service-entity
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-machine/service-machine.$CI_BUILD_REF_NAME -f service-machine/service-machine
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-raf/service-raf.$CI_BUILD_REF_NAME -f service-raf/service-raf
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-xp/service-xp.$CI_BUILD_REF_NAME -f service-xp/service-xp
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-avatar/service-avatar.$CI_BUILD_REF_NAME -f service-avatar/service-avatar
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-notifications/service-notifications.$CI_BUILD_REF_NAME -f service-notifications/service-notifications
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-missions/service-missions.$CI_BUILD_REF_NAME -f service-missions/service-missions
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-leaderboard/service-leaderboard.$CI_BUILD_REF_NAME -f service-leaderboard/service-leaderboard
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-product/service-product.$CI_BUILD_REF_NAME -f service-product/service-product
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-mock-all.$CI_BUILD_REF_NAME -f service-casino/service-casino-mock-all
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-cataboom.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-cataboom
+
+push_images_devops_hystrixdashboard:
+  stage: build
+  when: manual
+# return of superfluous comment
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/devops-hystrixdashboard.$CI_BUILD_REF_NAME -f devops-hystrixdashboard
+
+push_images_zipkin:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/devops-zipkin.$CI_BUILD_REF_NAME -f devops-zipkin
+
+push_images_server_config:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-config.$CI_BUILD_REF_NAME -f server-config
+
+push_images_server_oauth2:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-oauth2.$CI_BUILD_REF_NAME -f server-oauth2
+
+push_images_server_eureka:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/server-eureka.$CI_BUILD_REF_NAME -f server-eureka
+
+push_images_service_access:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access.$CI_BUILD_REF_NAME -f service-access/service-access
+
+push_images_service_access_provider_iovation:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access-provider-iovation.$CI_BUILD_REF_NAME -f service-access/service-access-provider-iovation
+
+push_images_service_access_provider_kycgbg:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-access/service-access-provider-kycgbg.$CI_BUILD_REF_NAME -f service-access/service-access-provider-kycgbg
+
+push_images_service_avatar:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-avatar/service-avatar.$CI_BUILD_REF_NAME -f service-avatar/service-avatar
+
+push_images_service_accounting_all:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting.$CI_BUILD_REF_NAME -f service-accounting/service-accounting
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting-provider-internal.$CI_BUILD_REF_NAME -f service-accounting/service-accounting-provider-internal
+
+push_images_service_accounting:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting.$CI_BUILD_REF_NAME -f service-accounting/service-accounting
+
+push_images_service_accounting_provider_internal:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-accounting/service-accounting-provider-internal.$CI_BUILD_REF_NAME -f service-accounting/service-accounting-provider-internal
+
+push_images_service_domain:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-domain/service-domain.$CI_BUILD_REF_NAME -f service-domain/service-domain
+
+push_images_service_limit:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-limit/service-limit.$CI_BUILD_REF_NAME -f service-limit/service-limit
+
+push_images_service_cashier:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier.$CI_BUILD_REF_NAME -f service-cashier/service-cashier
+
+push_images_service_cashier_all_processors:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-clearcollect
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-globalbitlocker
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-ecardon.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-ecardon
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-qwipi
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-trustspay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-ids-idebit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-ids-idebit
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-upaywise
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-none-none.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-none-none
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-upay-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-upay-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-directeller
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paycr.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paycr
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paymentclicks
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-netaxept.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-netaxept
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-giap.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-giap
+
+push_images_service_cashier_all_mocks:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-clearcollect
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-globalbitlocker
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-qwipi
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-trustspay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-upaywise
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-upay
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-directeller
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-paymentclicks
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-giap.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-giap
+
+push_images_service_cashier_provider_mercadonet:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-provider-mercadonet.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-provider-mercadonet
+
+push_images_service_casino:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino.$CI_BUILD_REF_NAME -f service-casino/service-casino
+    
+push_images_service_casino_mock_all:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-mock-all.$CI_BUILD_REF_NAME -f service-casino/service-casino-mock-all
+
+push_images_service_casino_provider_cataboom:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-cataboom.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-cataboom
+
+
+push_images_service_casino_mock_2winpower:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-mock-2winpower.$CI_BUILD_REF_NAME -f service-casino/service-casino-mock-2winpower
+
+push_images_service_casino_provider_2winpower:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-2winpower.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-2winpower
+
+push_images_service_casino_provider_cataboom:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-cataboom.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-cataboom
+
+push_images_service_casino_provider_betsoft:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-betsoft.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-betsoft
+
+push_images_service_casino_provider_nucleus:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-nucleus.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-nucleus
+
+push_images_service_casino_provider_rival:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-rival.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-rival
+
+push_images_service_casino_provider_livedealer:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-livedealer.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-livedealer
+
+push_images_service_casino_provider_supera:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-supera.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-supera
+    
+push_images_service_casino_provider_sgs:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-casino/service-casino-provider-sgs.$CI_BUILD_REF_NAME -f service-casino/service-casino-provider-sgs
+    
+push_images_service_casino_provider_gogame:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/customers/gogame/service-casino-provider-gogame.$CI_BUILD_REF_NAME -f customers/gogame/service-casino-provider-gogame
+    
+push_images_service_cashier_processor_btc_clearcollect:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-clearcollect
+
+push_images_service_cashier_processor_btc_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-upay
+
+push_images_service_cashier_processor_cc_qwipi:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-qwipi
+
+push_images_service_cashier_processor_cc_trustspay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-trustspay
+
+push_images_service_cashier_processor_ids_idebit:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-ids-idebit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-ids-idebit
+
+push_images_service_cashier_processor_upay_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-upay-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-upay-upay
+
+push_images_service_cashier_processor_wumg_paymentclicks:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paymentclicks
+
+push_images_service_cashier_processor_wumg_paycr:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-paycr.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-paycr
+
+push_images_service_cashier_processor_cc_ecardon:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-ecardon.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-ecardon
+
+push_images_service_cashier_processor_bank:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-bank.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-bank
+
+push_images_service_cashier_processor_giap:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-giap.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-giap
+
+push_images_service_cashier_processor_vespay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-vespay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-vespay
+
+push_images_service_cashier_mock_vespay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-vespay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-vespay
+
+push_images_service_cashier_processor_quickbit:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-quickbit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-quickbit
+
+push_images_service_cashier_mock_quickbit:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-quickbit.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-quickbit
+
+push_images_service_cashier_mock_btc_clearcollect:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-clearcollect.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-clearcollect
+
+push_images_service_cashier_mock_cc_qwipi:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-qwipi.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-qwipi
+
+push_images_service_cashier_mock_cc_trustspay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-trustspay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-trustspay
+
+push_images_service_cashier_mock_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-upay.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-upay
+
+push_images_service_cashier_mock_wumg_paymentclicks:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-paymentclicks.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-paymentclicks
+
+push_images_service_cashier_processor_none_none:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-none-none.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-none-none
+
+push_images_service_cashier_processor_wumg_directeller:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-wumg-directeller
+
+push_images_service_cashier_mock_wumg_directeller:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-wumg-directeller.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-wumg-directeller
+
+push_images_service_cashier_processor_btc_globalbitlocker:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-btc-globalbitlocker
+
+push_images_service_cashier_mock_btc_globalbitlocker:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-btc-globalbitlocker.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-btc-globalbitlocker
+
+push_images_service_cashier_processor_cc_upaywise:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-processor-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-processor-cc-upaywise
+
+push_images_mock_cc_upaywise:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-cashier/service-cashier-mock-cc-upaywise.$CI_BUILD_REF_NAME -f service-cashier/service-cashier-mock-cc-upaywise
+
+push_images_service_changelog:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-changelog/service-changelog.$CI_BUILD_REF_NAME -f service-changelog/service-changelog
+
+push_images_service_document:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-document/service-document.$CI_BUILD_REF_NAME -f service-document/service-document
+
+push_images_service_event:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-event/service-event.$CI_BUILD_REF_NAME -f service-event/service-event
+
+push_images_service_games:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-games/service-games.$CI_BUILD_REF_NAME -f service-games/service-games
+
+push_images_service_geo:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-geo/service-geo.$CI_BUILD_REF_NAME -f service-geo/service-geo
+
+push_images_service_leaderboard:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-leaderboard/service-leaderboard.$CI_BUILD_REF_NAME -f service-leaderboard/service-leaderboard
+
+push_images_service_product:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-product/service-product.$CI_BUILD_REF_NAME -f service-product/service-product
+
+push_images_service_machine:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-machine/service-machine.$CI_BUILD_REF_NAME -f service-machine/service-machine
+
+push_images_service_mail:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-mail/service-mail.$CI_BUILD_REF_NAME -f service-mail/service-mail
+
+push_images_service_mail_provider_smtp:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-mail/service-mail-provider-smtp.$CI_BUILD_REF_NAME -f service-mail/service-mail-provider-smtp
+
+push_images_service_missions:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-missions/service-missions.$CI_BUILD_REF_NAME -f service-missions/service-missions
+
+push_images_service_notifications:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-notifications/service-notifications.$CI_BUILD_REF_NAME -f service-notifications/service-notifications
+
+push_images_service_report_players:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-players.$CI_BUILD_REF_NAME -f service-report/service-report-players
+
+push_images_service_stats:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-stats/service-stats.$CI_BUILD_REF_NAME -f service-stats/service-stats
+
+push_images_service_settlement:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-settlement/service-settlement.$CI_BUILD_REF_NAME -f service-settlement/service-settlement
+
+push_images_service_translate:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-translate/service-translate.$CI_BUILD_REF_NAME -f service-translate/service-translate
+
+push_images_service_user:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user.$CI_BUILD_REF_NAME -f service-user/service-user
+
+push_images_service_user_provider_vipps:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user-provider-vipps.$CI_BUILD_REF_NAME -f service-user/service-user-provider-vipps
+
+push_images_service_user_mock_vipps:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-user/service-user-mock-vipps.$CI_BUILD_REF_NAME -f service-user/service-user-mock-vipps
+
+push_images_service_raf:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-raf/service-raf.$CI_BUILD_REF_NAME -f service-raf/service-raf
+
+push_images_service_xp:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-xp/service-xp.$CI_BUILD_REF_NAME -f service-xp/service-xp
+
+push_images_service_report_player_trans:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-player-trans.$CI_BUILD_REF_NAME -f service-report/service-report-player-trans
+
+push_images_gateway:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/gateway.$CI_BUILD_REF_NAME -f gateway
+
+push_images_ui_network_admin:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/ui-network-admin.$CI_BUILD_REF_NAME -f ui-network-admin
+
+push_images_service_affiliate:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate
+
+push_images_service_affiliate_provider_internal:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-internal.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-internal
+
+push_images_service_affiliate_provider_pap:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-pap.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-pap
+
+push_images_service_affiliate_provider_ia:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-affiliate/service-affiliate-provider-ia.$CI_BUILD_REF_NAME -f service-affiliate/service-affiliate-provider-ia
+
+push_images_service_sms:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms.$CI_BUILD_REF_NAME -f service-sms/service-sms
+
+push_images_service_sms_provider_clickatel:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms-provider-clickatell.$CI_BUILD_REF_NAME -f service-sms/service-sms-provider-clickatell
+
+push_images_service_sms_mock_clickatell:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-sms/service-sms-mock-clickatell.$CI_BUILD_REF_NAME -f service-sms/service-sms-mock-clickatell
+
+push_images_service_pushmsg:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg-provider-onesignal.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg-provider-onesignal
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-pushmsg/service-pushmsg-mock-onesignal.$CI_BUILD_REF_NAME -f service-pushmsg/service-pushmsg-mock-onesignal
+
+push_images_service_settlement:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-settlement/service-settlement.$CI_BUILD_REF_NAME -f service-settlement/service-settlement
+
+push_images_service_exchange:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-exchange/service-exchange.$CI_BUILD_REF_NAME -f service-exchange/service-exchange
+    
+push_images_service_report_games:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-report/service-report-games.$CI_BUILD_REF_NAME -f service-report/service-report-games
+
+push_images_service_entity:
+  stage: build
+  when: manual
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/service-entity/service-entity.$CI_BUILD_REF_NAME -f service-entity/service-entity
+    
+update_develop:
+  stage: deploy
+  when: manual
+  dependencies:
+    - push_images
+  only:
+    - develop
+  script:
+    - ssh -l root master1.cloud.playsafesa.com "
+        cd /opt/deploy &&
+        ./update_imagetag_lithium.sh lithium-ci-$CI_BUILD_REF_NAME $CI_BUILD_REF_NAME no
+      "
+      
+update_staging:
+  stage: deploy
+  when: manual
+  dependencies:
+    - push_images
+  only:
+    - tags
+  script:
+    - ssh -l root master1.cloud.playsafesa.com "
+        cd /opt/deploy &&
+        ./update_imagetag_lithium.sh lithium-master $CI_BUILD_REF_NAME no
+      "
+      

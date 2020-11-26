@@ -1,0 +1,728 @@
+variables:
+  MAVEN_OPTS: "-Xmx1024m"
+
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script: 
+    - mvn clean package install
+
+push_images:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f devops-hystrixdashboard
+    - mvn package docker:build -DpushImage -f devops-zipkin
+    - mvn package docker:build -DpushImage -f server-config
+    - mvn package docker:build -DpushImage -f server-oauth2
+    - mvn package docker:build -DpushImage -f server-eureka
+    - mvn package docker:build -DpushImage -f service-access/service-access
+    - mvn package docker:build -DpushImage -f service-access/service-access-provider-iovation
+    - mvn package docker:build -DpushImage -f service-access/service-access-provider-kycgbg
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting-provider-internal
+    - mvn package docker:build -DpushImage -f service-domain/service-domain
+    - mvn package docker:build -DpushImage -f service-limit/service-limit
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-clearcollect
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-globalbitlocker
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-qwipi
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-trustspay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-upaywise
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-directeller
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-paymentclicks
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-vespay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-quickbit
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-giap
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-clearcollect
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-globalbitlocker
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-ecardon
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-qwipi
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-trustspay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-upaywise
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-ids-idebit
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-none-none
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-upay-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-directeller
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paycr
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paymentclicks
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-provider-mercadonet
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-netaxept
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-bank
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-vespay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-quickbit
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-giap
+    - mvn package docker:build -DpushImage -f service-casino/service-casino
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-mock-2winpower
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-2winpower
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-betsoft
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-nucleus
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-rival
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-livedealer
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-supera
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-cataboom
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-sgs
+    - mvn package docker:build -DpushImage -f customers/gogame/service-casino-provider-gogame
+    - mvn package docker:build -DpushImage -f service-changelog/service-changelog
+    - mvn package docker:build -DpushImage -f service-document/service-document
+    - mvn package docker:build -DpushImage -f service-event/service-event
+    - mvn package docker:build -DpushImage -f service-games/service-games
+    - mvn package docker:build -DpushImage -f service-geo/service-geo
+    - mvn package docker:build -DpushImage -f service-mail/service-mail
+    - mvn package docker:build -DpushImage -f service-mail/service-mail-provider-smtp
+    - mvn package docker:build -DpushImage -f service-report/service-report-players
+    - mvn package docker:build -DpushImage -f service-stats/service-stats
+    - mvn package docker:build -DpushImage -f service-translate/service-translate
+    - mvn package docker:build -DpushImage -f service-user/service-user
+    - mvn package docker:build -DpushImage -f service-user/service-user-mock-vipps
+    - mvn package docker:build -DpushImage -f service-user/service-user-provider-vipps
+    - mvn package docker:build -DpushImage -f service-report/service-report-player-trans
+    - mvn package docker:build -DpushImage -f gateway
+    - mvn package docker:build -DpushImage -f ui-network-admin
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-internal
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-pap
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-ia
+    - mvn package docker:build -DpushImage -f service-sms/service-sms
+    - mvn package docker:build -DpushImage -f service-sms/service-sms-provider-clickatell
+    - mvn package docker:build -DpushImage -f service-sms/service-sms-mock-clickatell
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg-provider-onesignal
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg-mock-onesignal
+    - mvn package docker:build -DpushImage -f service-settlement/service-settlement
+    - mvn package docker:build -DpushImage -f service-exchange/service-exchange
+    - mvn package docker:build -DpushImage -f service-report/service-report-games
+    - mvn package docker:build -DpushImage -f service-entity/service-entity
+    - mvn package docker:build -DpushImage -f service-machine/service-machine
+    - mvn package docker:build -DpushImage -f service-raf/service-raf
+    - mvn package docker:build -DpushImage -f service-xp/service-xp
+    - mvn package docker:build -DpushImage -f service-avatar/service-avatar
+    - mvn package docker:build -DpushImage -f service-notifications/service-notifications
+    - mvn package docker:build -DpushImage -f service-missions/service-missions
+    - mvn package docker:build -DpushImage -f service-leaderboard/service-leaderboard
+    - mvn package docker:build -DpushImage -f service-product/service-product
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-mock-all
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-cataboom
+
+push_images_devops_hystrixdashboard:
+  stage: build
+  when: manual
+# return of superfluous comment
+  script:
+    - mvn package com.google.cloud.tools:jib-maven-plugin:build -Dimage=eu.gcr.io/pssa-resources/devops-hystrixdashboard-msl -f devops-hystrixdashboard
+
+push_images_zipkin:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f devops-zipkin
+
+push_images_server_config:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f server-config
+
+push_images_server_oauth2:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f server-oauth2
+
+push_images_server_eureka:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f server-eureka
+
+push_images_service_access:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-access/service-access
+
+push_images_service_access_provider_iovation:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-access/service-access-provider-iovation
+
+push_images_service_access_provider_kycgbg:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-access/service-access-provider-kycgbg
+
+push_images_service_avatar:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-avatar/service-avatar
+
+push_images_service_accounting_all:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting-provider-internal
+
+push_images_service_accounting:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting
+
+push_images_service_accounting_provider_internal:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-accounting/service-accounting-provider-internal
+
+push_images_service_domain:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-domain/service-domain
+
+push_images_service_limit:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-limit/service-limit
+
+push_images_service_cashier:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier
+
+push_images_service_cashier_all_processors:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-clearcollect
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-globalbitlocker
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-ecardon
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-qwipi
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-trustspay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-ids-idebit
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-upaywise
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-none-none
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-upay-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-directeller
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paycr
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paymentclicks
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-netaxept
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-giap
+
+push_images_service_cashier_all_mocks:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-clearcollect
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-globalbitlocker
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-qwipi
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-trustspay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-upaywise
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-upay
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-directeller
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-paymentclicks
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-giap
+
+push_images_service_cashier_provider_mercadonet:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-provider-mercadonet
+
+push_images_service_casino:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino
+    
+push_images_service_casino_mock_all:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-mock-all
+
+push_images_service_casino_provider_cataboom:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-cataboom
+
+
+push_images_service_casino_mock_2winpower:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-mock-2winpower
+
+push_images_service_casino_provider_2winpower:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-2winpower
+
+push_images_service_casino_provider_cataboom:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-cataboom
+
+push_images_service_casino_provider_betsoft:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-betsoft
+
+push_images_service_casino_provider_nucleus:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-nucleus
+
+push_images_service_casino_provider_rival:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-rival
+
+push_images_service_casino_provider_livedealer:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-livedealer
+
+push_images_service_casino_provider_supera:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-supera
+    
+push_images_service_casino_provider_sgs:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-casino/service-casino-provider-sgs
+    
+push_images_service_casino_provider_gogame:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f customers/gogame/service-casino-provider-gogame
+    
+push_images_service_cashier_processor_btc_clearcollect:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-clearcollect
+
+push_images_service_cashier_processor_btc_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-upay
+
+push_images_service_cashier_processor_cc_qwipi:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-qwipi
+
+push_images_service_cashier_processor_cc_trustspay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-trustspay
+
+push_images_service_cashier_processor_ids_idebit:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-ids-idebit
+
+push_images_service_cashier_processor_upay_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-upay-upay
+
+push_images_service_cashier_processor_wumg_paymentclicks:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paymentclicks
+
+push_images_service_cashier_processor_wumg_paycr:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-paycr
+
+push_images_service_cashier_processor_cc_ecardon:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-ecardon
+
+push_images_service_cashier_processor_bank:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-bank
+
+push_images_service_cashier_processor_giap:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-giap
+
+push_images_service_cashier_processor_vespay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-vespay
+
+push_images_service_cashier_mock_vespay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-vespay
+
+push_images_service_cashier_processor_quickbit:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-quickbit
+
+push_images_service_cashier_mock_quickbit:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-quickbit
+
+push_images_service_cashier_mock_btc_clearcollect:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-clearcollect
+
+push_images_service_cashier_mock_cc_qwipi:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-qwipi
+
+push_images_service_cashier_mock_cc_trustspay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-trustspay
+
+push_images_service_cashier_mock_upay:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-upay
+
+push_images_service_cashier_mock_wumg_paymentclicks:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-paymentclicks
+
+push_images_service_cashier_processor_none_none:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-none-none
+
+push_images_service_cashier_processor_wumg_directeller:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-wumg-directeller
+
+push_images_service_cashier_mock_wumg_directeller:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-wumg-directeller
+
+push_images_service_cashier_processor_btc_globalbitlocker:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-btc-globalbitlocker
+
+push_images_service_cashier_mock_btc_globalbitlocker:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-btc-globalbitlocker
+
+push_images_service_cashier_processor_cc_upaywise:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-processor-cc-upaywise
+
+push_images_mock_cc_upaywise:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-cashier/service-cashier-mock-cc-upaywise
+
+push_images_service_changelog:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-changelog/service-changelog
+
+push_images_service_document:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-document/service-document
+
+push_images_service_event:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-event/service-event
+
+push_images_service_games:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-games/service-games
+
+push_images_service_geo:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-geo/service-geo
+
+push_images_service_leaderboard:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-leaderboard/service-leaderboard
+
+push_images_service_product:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-product/service-product
+
+push_images_service_machine:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-machine/service-machine
+
+push_images_service_mail:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-mail/service-mail
+
+push_images_service_mail_provider_smtp:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-mail/service-mail-provider-smtp
+
+push_images_service_missions:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-missions/service-missions
+
+push_images_service_notifications:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-notifications/service-notifications
+
+push_images_service_report_players:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-report/service-report-players
+
+push_images_service_stats:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-stats/service-stats
+
+push_images_service_settlement:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-settlement/service-settlement
+
+push_images_service_translate:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-translate/service-translate
+
+push_images_service_user:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-user/service-user
+
+push_images_service_user_provider_vipps:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-user/service-user-provider-vipps
+
+push_images_service_user_mock_vipps:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-user/service-user-mock-vipps
+
+push_images_service_raf:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-raf/service-raf
+
+push_images_service_xp:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-xp/service-xp
+
+push_images_service_report_player_trans:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-report/service-report-player-trans
+
+push_images_gateway:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f gateway
+
+push_images_ui_network_admin:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f ui-network-admin
+
+push_images_service_affiliate:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate
+
+push_images_service_affiliate_provider_internal:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-internal
+
+push_images_service_affiliate_provider_pap:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-pap
+
+push_images_service_affiliate_provider_ia:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-affiliate/service-affiliate-provider-ia
+
+push_images_service_sms:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-sms/service-sms
+
+push_images_service_sms_provider_clickatel:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-sms/service-sms-provider-clickatell
+
+push_images_service_sms_mock_clickatell:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-sms/service-sms-mock-clickatell
+
+push_images_service_pushmsg:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg-provider-onesignal
+    - mvn package docker:build -DpushImage -f service-pushmsg/service-pushmsg-mock-onesignal
+
+push_images_service_settlement:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-settlement/service-settlement
+
+push_images_service_exchange:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-exchange/service-exchange
+    
+push_images_service_report_games:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-report/service-report-games   
+
+push_images_service_entity:
+  stage: build
+  when: manual
+  script:
+    - mvn package docker:build -DpushImage -f service-entity/service-entity
+    
+update_develop:
+  stage: deploy
+  when: manual
+  dependencies:
+    - push_images
+  only:
+    - develop
+  script:
+    - ssh -l root master1.cloud.playsafesa.com "
+        cd /opt/deploy &&
+        ./update_imagetag_lithium.sh lithium-ci-$CI_BUILD_REF_NAME $CI_BUILD_REF_NAME no
+      "
+      
+update_staging:
+  stage: deploy
+  when: manual
+  dependencies:
+    - push_images
+  only:
+    - tags
+  script:
+    - ssh -l root master1.cloud.playsafesa.com "
+        cd /opt/deploy &&
+        ./update_imagetag_lithium.sh lithium-master $CI_BUILD_REF_NAME no
+      "
+      

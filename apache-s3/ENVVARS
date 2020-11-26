@@ -1,0 +1,6 @@
+# environment variables referenced in this container
+# example working values used in this example
+export BUCKETNAME="httpdtest"
+export AWSACCESSKEYID="AKIAZPSUCL4S52USHAJD"
+export AWSSECRETACCESSKEY="ESnI+r14pMexWR1X+OG3Xh9xUzTtabCDwleYpxO1"
+export IMAGENAME="msl/httpdcontainer"

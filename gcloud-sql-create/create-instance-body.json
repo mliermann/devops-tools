@@ -1,0 +1,96 @@
+{
+  "kind": "sql#instance",
+  "state": "RUNNABLE",
+  "databaseVersion": "MYSQL_5_7",
+  "settings": {
+    "authorizedGaeApplications": [],
+    "tier": "db-n1-standard-1",
+    "kind": "sql#settings",
+    "pricingPlan": "PER_USE",
+    "replicationType": "SYNCHRONOUS",
+    "activationPolicy": "ALWAYS",
+    "ipConfiguration": {
+      "privateNetwork": "projects/roxor-preprod-rgp/global/networks/pp3-vpc-1",
+      "authorizedNetworks": [
+        {
+          "value": "93.93.84.0/24",
+          "name": "london",
+          "kind": "sql#aclEntry"
+        },
+        {
+          "value": "185.40.206.0/24",
+          "name": "gocd",
+          "kind": "sql#aclEntry"
+        }
+      ],
+      "ipv4Enabled": true
+    },
+    "locationPreference": {
+      "zone": "europe-west2-a",
+      "kind": "sql#locationPreference"
+    },
+    "databaseFlags": [
+      {
+        "name": "innodb_log_file_size",
+        "value": "536870912"
+      },
+      {
+        "name": "max_connections",
+        "value": "800"
+      },
+      {
+        "name": "innodb_file_per_table",
+        "value": "on"
+      },
+      {
+        "name": "innodb_log_buffer_size",
+        "value": "16777216"
+      },
+      {
+        "name": "query_cache_size",
+        "value": "0"
+      }
+    ],
+    "dataDiskType": "PD_SSD",
+    "backupConfiguration": {
+      "startTime": "12:59",
+      "kind": "sql#backupConfiguration",
+      "enabled": true,
+      "binaryLogEnabled": true
+    },
+    "settingsVersion": "36",
+    "storageAutoResizeLimit": "0",
+    "storageAutoResize": true,
+    "dataDiskSizeGb": "15"
+  },
+  "etag": "ac59569684f09f2ff9fec020f0cea2c81da05fb28e17b1d4340fedf35143345c",
+  "ipAddresses": [
+    {
+      "type": "PRIMARY",
+      "ipAddress": "34.105.237.29"
+    },
+    {
+      "type": "PRIVATE",
+      "ipAddress": "10.130.80.205"
+    }
+  ],
+  "serverCaCert": {
+    "kind": "sql#sslCert",
+    "certSerialNumber": "0",
+    "cert": "-----BEGIN CERTIFICATE-----\nMIIDfzCCAmegAwIBAgIBADANBgkqhkiG9w0BAQsFADB3MS0wKwYDVQQuEyRjNTY2\nMmRlMC0xODRhLTQ5NjMtODRhMC0zYjgyYzg3NDBiOWUxIzAhBgNVBAMTGkdvb2ds\nZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUsIEluYzELMAkG\nA1UEBhMCVVMwHhcNMjAwODEyMTUyNzI3WhcNMzAwODEwMTUyODI3WjB3MS0wKwYD\nVQQuEyRjNTY2MmRlMC0xODRhLTQ5NjMtODRhMC0zYjgyYzg3NDBiOWUxIzAhBgNV\nBAMTGkdvb2dsZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUs\nIEluYzELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIB\nAQCcZHKQWXkIyTTHEj2GWobBm9bQ0nr/KgIa9Tc20r8vAC4wBcAnf29DztvSd2ak\nkPg+Q9TyD2yRf/N7v4GZqwZFjm3QlOH2AxZUmevyLH6pWT0q5U23mq7piagDqDCr\nGxnxql/130HEmX3eOz+nxQjB91DDmVGm/8QnYbj4iq1scXY4iMEUOTPLdj2l3X2k\nClnQ+JBk6BJjhqxFHcpkqVBBLT50GnAfOrxndW1QmJNDLBdXEkZISLMctLrZUZcR\ncGGUkWMTuHSohs/ieArER1vPFudYgvcgdVOfBhJl45LOGKFCXcVxVAzJXJjHQ0fq\nuiefbQwCXXsWHyqxNMa6XY1VAgMBAAGjFjAUMBIGA1UdEwEB/wQIMAYBAf8CAQAw\nDQYJKoZIhvcNAQELBQADggEBADdLonU9TXRCG4A/1uaUFSGWltxNtTLhTB8HVnUC\nEGpkX2u05ANRshcv3PIsM0w2lJQGsFQpqswuGNJD2ZxH1CrAfGOLneyXCTht8uq4\n/Uud3ZwbueskhuYJgszlj9KTNLDrkLvljcVNu5frtRgwtFbKnC4QqXmfTVgoxPo9\n0bjavyev2KoHfnQ4VkkDl4esTpLdGSyttjiOu+MFj4eH7oYBaBrqVfuByf2Ng9HC\nsZwjgA84atOseZ7IQj6FHV9qCc6gyWhIC3yViz3NIIWY6OBCqUr3ZSXp1ITCVsZ9\nk2PzcELcxqeBIUUeb0cvX8zJpNH5AMVluepKAex8dBRXra8=\n-----END CERTIFICATE-----",
+    "commonName": "C=US,O=Google\\, Inc,CN=Google Cloud SQL Server CA,dnQualifier=c5662de0-184a-4963-84a0-3b82c8740b9e",
+    "sha1Fingerprint": "bfe493e72ca8cbf9e2cf48a6a610a223ba069aba",
+    "instance": "liquidity-db",
+    "createTime": "2020-08-12T15:27:27.591Z",
+    "expirationTime": "2030-08-10T15:28:27.591Z"
+  },
+  "instanceType": "CLOUD_SQL_INSTANCE",
+  "project": "roxor-preprod-rgp",
+  "serviceAccountEmailAddress": "p446907304255-h42dbg@gcp-sa-cloud-sql.iam.gserviceaccount.com",
+  "backendType": "SECOND_GEN",
+  "selfLink": "https://content-sqladmin.googleapis.com/sql/v1beta4/projects/roxor-preprod-rgp/instances/liquidity-db",
+  "connectionName": "roxor-preprod-rgp:europe-west2:liquidity-db",
+  "name": "liquidity-db",
+  "region": "europe-west2",
+  "gceZone": "europe-west2-a"
+}

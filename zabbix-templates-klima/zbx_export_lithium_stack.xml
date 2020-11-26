@@ -1,0 +1,2698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>3.4</version>
+    <date>2020-07-06T11:49:53Z</date>
+    <groups>
+        <group>
+            <name>LithiumTemplates</name>
+        </group>
+    </groups>
+    <templates>
+        <template>
+            <template>Lithium Stack</template>
+            <name>Lithium Stack</name>
+            <description/>
+            <groups>
+                <group>
+                    <name>LithiumTemplates</name>
+                </group>
+            </groups>
+            <applications>
+                <application>
+                    <name>Lithium</name>
+                </application>
+            </applications>
+            <items>
+                <item>
+                    <name>Lithium stack errors</name>
+                    <type>10</type>
+                    <snmp_community/>
+                    <snmp_oid/>
+                    <key>esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;]</key>
+                    <delay>30s</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <status>0</status>
+                    <value_type>3</value_type>
+                    <allowed_hosts/>
+                    <units/>
+                    <snmpv3_contextname/>
+                    <snmpv3_securityname/>
+                    <snmpv3_securitylevel>0</snmpv3_securitylevel>
+                    <snmpv3_authprotocol>0</snmpv3_authprotocol>
+                    <snmpv3_authpassphrase/>
+                    <snmpv3_privprotocol>0</snmpv3_privprotocol>
+                    <snmpv3_privpassphrase/>
+                    <params/>
+                    <ipmi_sensor/>
+                    <authtype>0</authtype>
+                    <username/>
+                    <password/>
+                    <publickey/>
+                    <privatekey/>
+                    <port/>
+                    <description/>
+                    <inventory_link>0</inventory_link>
+                    <applications>
+                        <application>
+                            <name>Lithium</name>
+                        </application>
+                    </applications>
+                    <valuemap/>
+                    <logtimefmt/>
+                    <preprocessing/>
+                    <jmx_endpoint/>
+                    <master_item/>
+                </item>
+                <item>
+                    <name>Lithium stack DNS lookup failures</name>
+                    <type>10</type>
+                    <snmp_community/>
+                    <snmp_oid/>
+                    <key>esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;java.net.UnknownHostException NOT geolite.maxmind.com&quot;]</key>
+                    <delay>30s</delay>
+                    <history>90d</history>
+                    <trends>365d</trends>
+                    <status>0</status>
+                    <value_type>3</value_type>
+                    <allowed_hosts/>
+                    <units/>
+                    <snmpv3_contextname/>
+                    <snmpv3_securityname/>
+                    <snmpv3_securitylevel>0</snmpv3_securitylevel>
+                    <snmpv3_authprotocol>0</snmpv3_authprotocol>
+                    <snmpv3_authpassphrase/>
+                    <snmpv3_privprotocol>0</snmpv3_privprotocol>
+                    <snmpv3_privpassphrase/>
+                    <params/>
+                    <ipmi_sensor/>
+                    <authtype>0</authtype>
+                    <username/>
+                    <password/>
+                    <publickey/>
+                    <privatekey/>
+                    <port/>
+                    <description/>
+                    <inventory_link>0</inventory_link>
+                    <applications/>
+                    <valuemap/>
+                    <logtimefmt/>
+                    <preprocessing/>
+                    <jmx_endpoint/>
+                    <master_item/>
+                </item>
+            </items>
+            <discovery_rules/>
+            <httptests>
+                <httptest>
+                    <name>Lithium stack: gateway-node status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>gateway-node service check</name>
+                            <url>{$GW_NODE_BASEURL}/info/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>OK</required>
+                            <status_codes>200</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: server-oauth2 status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>server-oauth2 status check</name>
+                            <url>{$GW_NODE_BASEURL}/server-oauth2/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-access status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-access status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-access/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-accounting-provider-internal status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-accounting-provider-internal status</name>
+                            <url>{$GW_NODE_BASEURL}/service-accounting-provider-internal/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-accounting status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-accounting status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-accounting/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-affiliate-provider-ia status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-affiliate-provider-ia status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-affiliate-provider-ia/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,404,401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-affiliate status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-affiliate status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-affiliate/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,404,401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-avatar status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-avatar status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-avatar/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-bank status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-bank status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-bank/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-cheque-overnight status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-cheque-overnight status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-cheque-overnight/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-cheque-standard status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-cheque-standard status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-cheque-standard/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-emerchant status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-emerchant status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-emerchant/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-giap status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-giap status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-giap/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-ids-idebit status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-ids-idebit status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-ids-idebit/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-neosurf status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-neosurf status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-neosurf/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-pp-etransfer status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-pp-etransfer status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-pp-etransfer/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier-processor-pp-interac status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier-processor-pp-interac status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier-processor-pp-interac/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-cashier status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-cashier status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-cashier/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-casino-provider-gogame status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-casino-provider-gogame status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-casino-provider-gogame/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-casino status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-casino status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-casino/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-changelog status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-changelog status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-changelog/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-document status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-document status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-document/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-domain status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-domain status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-domain/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-event status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-event status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-event/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-exchange status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-exchange status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-exchange/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-games status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-games status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-games/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,404,401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-geo status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-geo status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-geo/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-leaderboard status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-leaderboard status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-leaderboard/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-limit status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-limit status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-limit/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>domainLimits</required>
+                            <status_codes>200,404,401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-mail-provider-smtp status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-mail-provider-smtp status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-mail-provider-smtp/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-mail status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-mail status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-mail/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-missions status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-missions status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-missions/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-notifications status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-notifications status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-notifications/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-product status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-product status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-product/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-pushmsg-provider-onesignal status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-pushmsg-provider-onesignal status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-pushmsg-provider-onesignal/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-pushmsg status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-pushmsg status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-pushmsg/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,401,404</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-raf status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-raf status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-raf/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-report-games status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-report-games status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-report-games/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-report-player-trans status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-report-player-trans status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-report-player-trans/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-report-players status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-report-players status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-report-players/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-settlement status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-settlement status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-settlement/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-sms-mock-clickatell status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-sms-mock-clickatell status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-sms-mock-clickatell/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,401,404</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-sms-provider-clickatell status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-sms-provider-clickatell status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-sms-provider-clickatell/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-sms status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-sms status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-sms/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-stats status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-stats status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-stats/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-translate status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-translate status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-translate/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>message</required>
+                            <status_codes>200,401,404</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-user status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-user status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-user/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+                <httptest>
+                    <name>Lithium stack: service-xp status</name>
+                    <application>
+                        <name>Lithium</name>
+                    </application>
+                    <delay>1m</delay>
+                    <attempts>1</attempts>
+                    <agent>Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:33.0) Gecko/20100101 Firefox/33.0</agent>
+                    <http_proxy/>
+                    <variables/>
+                    <headers/>
+                    <status>0</status>
+                    <authentication>0</authentication>
+                    <http_user/>
+                    <http_password/>
+                    <verify_peer>0</verify_peer>
+                    <verify_host>0</verify_host>
+                    <ssl_cert_file/>
+                    <ssl_key_file/>
+                    <ssl_key_password/>
+                    <steps>
+                        <step>
+                            <name>service-xp status check</name>
+                            <url>{$GW_NODE_BASEURL}/service-xp/</url>
+                            <query_fields/>
+                            <posts/>
+                            <variables/>
+                            <headers/>
+                            <follow_redirects>0</follow_redirects>
+                            <retrieve_mode>0</retrieve_mode>
+                            <timeout>15s</timeout>
+                            <required>unauthorized</required>
+                            <status_codes>401</status_codes>
+                        </step>
+                    </steps>
+                </httptest>
+            </httptests>
+            <macros>
+                <macro>
+                    <macro>{$ES_FIELD}</macro>
+                    <value>log</value>
+                </macro>
+                <macro>
+                    <macro>{$ES_INDEX}</macro>
+                    <value>project.lithium</value>
+                </macro>
+                <macro>
+                    <macro>{$ES_PORT}</macro>
+                    <value>31200</value>
+                </macro>
+                <macro>
+                    <macro>{$ES_URL}</macro>
+                    <value>cluster.cloud.donira.playsafetech.net</value>
+                </macro>
+                <macro>
+                    <macro>{$GW_NODE_BASEURL}</macro>
+                    <value>gateway-node.foo.svc.cluster.local</value>
+                </macro>
+            </macros>
+            <templates/>
+            <screens/>
+        </template>
+    </templates>
+    <triggers>
+        <trigger>
+            <expression>{Lithium Stack:esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;].avg(#5)}/{Lithium Stack:esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;].avg(#5,600)}&gt;1.2</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;].avg(#5)}/{Lithium Stack:esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;].avg(#5,600)}&lt;1.2</recovery_expression>
+            <name>Excessive Lithium stack errors</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>2</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: gateway-node status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: gateway-node status].last(3)}=0</recovery_expression>
+            <name>Lithium gateway-node is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: server-oauth2 status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: server-oauth2 status].last(3)}=0</recovery_expression>
+            <name>Lithium server-oauth2 is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-access status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-access status].last(3)}=0</recovery_expression>
+            <name>Lithium service-access is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-accounting-provider-internal status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-accounting-provider-internal status].last(3)}=0</recovery_expression>
+            <name>Lithium service-accounting-provider-internal is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-accounting status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-accounting status].last(3)}=0</recovery_expression>
+            <name>Lithium service-accounting is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-affiliate-provider-ia status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-affiliate-provider-ia status].last(3)}=0</recovery_expression>
+            <name>Lithium service-affiliate-provider-ia is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-affiliate status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-affiliate status].last(3)}=0</recovery_expression>
+            <name>Lithium service-affiliate is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-avatar status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-avatar status].last(3)}=0</recovery_expression>
+            <name>Lithium service-avatar is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-bank status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-bank status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-bank is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-cheque-overnight status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-cheque-overnight status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-cheque-overnight is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-cheque-standard status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-cheque-standard status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-cheque-standard is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-emerchant status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-emerchant status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-emerchant is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-giap status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-giap status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-giap is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-ids-idebit status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-ids-idebit status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-ids-idebit is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-neosurf status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-neosurf status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-neosurf is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-pp-etransfer status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-pp-etransfer status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-pp-etransfer is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-pp-interac status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier-processor-pp-interac status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier-processor-pp-interac is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-cashier status].last(3)}=0</recovery_expression>
+            <name>Lithium service-cashier is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-casino-provider-gogame status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-casino-provider-gogame status].last(3)}=0</recovery_expression>
+            <name>Lithium service-casino-provider-gogame is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-casino status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-casino status].last(3)}=0</recovery_expression>
+            <name>Lithium service-casino is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-changelog status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-changelog status].last(3)}=0</recovery_expression>
+            <name>Lithium service-changelog is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-document status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-document status].last(3)}=0</recovery_expression>
+            <name>Lithium service-document is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-domain status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-domain status].last(3)}=0</recovery_expression>
+            <name>Lithium service-domain is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-event status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-event status].last(3)}=0</recovery_expression>
+            <name>Lithium service-event is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-exchange status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-exchange status].last(3)}=0</recovery_expression>
+            <name>Lithium service-exchange is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-games status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-games status].last(3)}=0</recovery_expression>
+            <name>Lithium service-games is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-geo status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-geo status].last(3)}=0</recovery_expression>
+            <name>Lithium service-geo is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-leaderboard status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-leaderboard status].last(3)}=0</recovery_expression>
+            <name>Lithium service-leaderboard is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-limit status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-limit status].last(3)}=0</recovery_expression>
+            <name>Lithium service-limit is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-mail-provider-smtp status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-mail-provider-smtp status].last(3)}=0</recovery_expression>
+            <name>Lithium service-mail-provider-smtp is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-mail status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-mail status].last(3)}=0</recovery_expression>
+            <name>Lithium service-mail is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-missions status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-missions status].last(3)}=0</recovery_expression>
+            <name>Lithium service-missions is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-notifications status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-notifications status].last(3)}=0</recovery_expression>
+            <name>Lithium service-notifications is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-product status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-product status].last(3)}=0</recovery_expression>
+            <name>Lithium service-product is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-pushmsg-provider-onesignal status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-pushmsg-provider-onesignal status].last(3)}=0</recovery_expression>
+            <name>Lithium service-pushmsg-provider-onesignal is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-pushmsg status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-pushmsg status].last(3)}=0</recovery_expression>
+            <name>Lithium service-pushmsg is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-raf status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-raf status].last(3)}=0</recovery_expression>
+            <name>Lithium service-raf is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-games status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-games status].last(3)}=0</recovery_expression>
+            <name>Lithium service-report-games is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-player-trans status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-player-trans status].last(3)}=0</recovery_expression>
+            <name>Lithium service-report-player-trans is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-players status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-report-players status].last(3)}=0</recovery_expression>
+            <name>Lithium service-report-players is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-settlement status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-settlement status].last(3)}=0</recovery_expression>
+            <name>Lithium service-settlement is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms-mock-clickatell status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms-mock-clickatell status].last(3)}=0</recovery_expression>
+            <name>Lithium service-sms-mock-clickatell is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms-provider-clickatell status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms-provider-clickatell status].last(3)}=0</recovery_expression>
+            <name>Lithium service-sms-provider-clickatell is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-sms status].last(3)}=0</recovery_expression>
+            <name>Lithium service-sms is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-stats status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-stats status].last(3)}=0</recovery_expression>
+            <name>Lithium service-stats is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-translate status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-translate status].last(3)}=0</recovery_expression>
+            <name>Lithium service-translate is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-user status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-user status].last(3)}=0</recovery_expression>
+            <name>Lithium service-user is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:web.test.fail[Lithium stack: service-xp status].last(5)}&lt;&gt;0</expression>
+            <recovery_mode>1</recovery_mode>
+            <recovery_expression>{Lithium Stack:web.test.fail[Lithium stack: service-xp status].last(3)}=0</recovery_expression>
+            <name>Lithium service-xp is DOWN</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>0</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+        <trigger>
+            <expression>{Lithium Stack:esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;java.net.UnknownHostException NOT geolite.maxmind.com&quot;].abschange()}&lt;&gt;0</expression>
+            <recovery_mode>0</recovery_mode>
+            <recovery_expression/>
+            <name>Lithium stack DNS lookup failures</name>
+            <correlation_mode>0</correlation_mode>
+            <correlation_tag/>
+            <url/>
+            <status>1</status>
+            <priority>5</priority>
+            <description/>
+            <type>0</type>
+            <manual_close>0</manual_close>
+            <dependencies/>
+            <tags/>
+        </trigger>
+    </triggers>
+    <graphs>
+        <graph>
+            <name>Lithium Stack Errors</name>
+            <width>900</width>
+            <height>200</height>
+            <yaxismin>0.0000</yaxismin>
+            <yaxismax>100.0000</yaxismax>
+            <show_work_period>1</show_work_period>
+            <show_triggers>1</show_triggers>
+            <type>0</type>
+            <show_legend>1</show_legend>
+            <show_3d>0</show_3d>
+            <percent_left>0.0000</percent_left>
+            <percent_right>0.0000</percent_right>
+            <ymin_type_1>0</ymin_type_1>
+            <ymax_type_1>0</ymax_type_1>
+            <ymin_item_1>0</ymin_item_1>
+            <ymax_item_1>0</ymax_item_1>
+            <graph_items>
+                <graph_item>
+                    <sortorder>0</sortorder>
+                    <drawtype>0</drawtype>
+                    <color>1A7C11</color>
+                    <yaxisside>0</yaxisside>
+                    <calc_fnc>7</calc_fnc>
+                    <type>0</type>
+                    <item>
+                        <host>Lithium Stack</host>
+                        <key>esquery-certauth.py[&quot;-u&quot;,&quot;{ES_URL}&quot;,&quot;-p&quot;,&quot;{ES_PORT}&quot;,&quot;-i&quot;,&quot;{ES_INDEX}*&quot;,&quot;-f&quot;,&quot;{ES_FIELD}&quot;,&quot;-q&quot;,&quot;ERROR NOT java.net.UnknownHostException&quot;]</key>
+                    </item>
+                </graph_item>
+            </graph_items>
+        </graph>
+    </graphs>
+</zabbix_export>

@@ -1,0 +1,106 @@
+{
+  "kind": "sql#instance",
+  "state": "RUNNABLE",
+  "databaseVersion": "MYSQL_5_7",
+  "settings": {
+    "authorizedGaeApplications": [],
+    "tier": "db-n1-standard-2",
+    "kind": "sql#settings",
+    "availabilityType": "REGIONAL",
+    "pricingPlan": "PER_USE",
+    "replicationType": "SYNCHRONOUS",
+    "activationPolicy": "ALWAYS",
+    "ipConfiguration": {
+      "authorizedNetworks": [
+        {
+          "value": "185.40.206.0/24",
+          "name": "gocd",
+          "kind": "sql#aclEntry"
+        },
+        {
+          "value": "93.93.84.0/24",
+          "name": "london",
+          "kind": "sql#aclEntry"
+        }
+      ],
+      "ipv4Enabled": true
+    },
+    "locationPreference": {
+      "zone": "europe-west2-a",
+      "kind": "sql#locationPreference"
+    },
+    "databaseFlags": [
+      {
+        "name": "innodb_file_per_table",
+        "value": "on"
+      },
+      {
+        "name": "log_output",
+        "value": "FILE"
+      },
+      {
+        "name": "long_query_time",
+        "value": "0.1"
+      },
+      {
+        "name": "max_connections",
+        "value": "800"
+      },
+      {
+        "name": "query_cache_size",
+        "value": "0"
+      },
+      {
+        "name": "slow_query_log",
+        "value": "on"
+      }
+    ],
+    "dataDiskType": "PD_SSD",
+    "maintenanceWindow": {
+      "updateTrack": "canary",
+      "kind": "sql#maintenanceWindow",
+      "hour": 6,
+      "day": 1
+    },
+    "backupConfiguration": {
+      "startTime": "06:00",
+      "kind": "sql#backupConfiguration",
+      "location": "eu",
+      "enabled": true,
+      "binaryLogEnabled": true
+    },
+    "settingsVersion": "20",
+    "storageAutoResizeLimit": "0",
+    "storageAutoResize": true,
+    "dataDiskSizeGb": "100"
+  },
+  "etag": "deb4606d06387731d93030814e59ba4c32664b5945269be4309a56b11f95f549",
+  "failoverReplica": {
+    "available": true
+  },
+  "ipAddresses": [
+    {
+      "type": "PRIMARY",
+      "ipAddress": "35.242.152.239"
+    }
+  ],
+  "serverCaCert": {
+    "kind": "sql#sslCert",
+    "certSerialNumber": "0",
+    "cert": "-----BEGIN CERTIFICATE-----\nMIIDfzCCAmegAwIBAgIBADANBgkqhkiG9w0BAQsFADB3MS0wKwYDVQQuEyQ0NjZk\nMTUzYS1iNDExLTQzZjktYmZiYS01Y2Q1N2E3MDczMjUxIzAhBgNVBAMTGkdvb2ds\nZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUsIEluYzELMAkG\nA1UEBhMCVVMwHhcNMjAwOTAxMTgwOTI1WhcNMzAwODMwMTgxMDI1WjB3MS0wKwYD\nVQQuEyQ0NjZkMTUzYS1iNDExLTQzZjktYmZiYS01Y2Q1N2E3MDczMjUxIzAhBgNV\nBAMTGkdvb2dsZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUs\nIEluYzELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIB\nAQCs9FomXwCQTON7HtPD80ftqUUR/33PaWKE8o2qZbiyUIf9txdqiz3bn8EWBLFd\nKh1tYIzNak4KOIQPLIkjiX8FsrqrF1RS2YVzVzrQR1sB/fyDp/nG7YZVsuANDH1b\nz3e3vtkGBYn9u1wwPK7mF9V1hSxnYTupwUuEuQ9sIDkfyAYF5OuIwZVT9fWFza8s\nVUo7Cq8TV3oG3p4ume8KDs/UNEsXo/diLRPLmGpdo/fxsQsBezYufo9Q9evc+eaA\ntkk/uzzKg5uP21JuI7ZbbgZZrsm0SdsqXGQqqYlDmVOB868NMVKCwWswMDgWo5+K\nWSG2L9A8gUXVEI8L5xxPcwelAgMBAAGjFjAUMBIGA1UdEwEB/wQIMAYBAf8CAQAw\nDQYJKoZIhvcNAQELBQADggEBAGVTOKTsMgVOCcLBAxFuJhTAWdwFUByZJL25Nv6P\nCSvx9ELQpJfTxr2wFY0LF34wSe1nXEzCoOIeM/fdBwueL8MqOLRQhGmpcQkgJ8+A\n0XZegxH1S8VjFcniwJw61Sq3RT7u1QUR/+n9IIJ/CQ9AiaiBOe7/OsUg7PSa5dcf\nh97+qeMTBKNqtCA3ySv+6TdKzH8DD+xbRW8fhJhr9H04kI7E8xwam5DtzVIQ/LDW\nMW13G+fMjJ9vXkDJXoW8i0BxjgMugymnqtkRON8Ifo/3OfN2FqoP8NrQSbjlKFcd\nQ4BZbBh1VmHbWV6xrdhJI02RnbZqCSDYKzk3Fk8QahxXAaE=\n-----END CERTIFICATE-----",
+    "commonName": "C=US,O=Google\\, Inc,CN=Google Cloud SQL Server CA,dnQualifier=466d153a-b411-43f9-bfba-5cd57a707325",
+    "sha1Fingerprint": "fd3be6af079dce1fcd331ece28343f42ac6ecfff",
+    "instance": "liquidity-db-david",
+    "createTime": "2020-09-01T18:09:25.024Z",
+    "expirationTime": "2030-08-30T18:10:25.024Z"
+  },
+  "instanceType": "CLOUD_SQL_INSTANCE",
+  "project": "roxor-preprod-rgp",
+  "serviceAccountEmailAddress": "p446907304255-zkvvuh@gcp-sa-cloud-sql.iam.gserviceaccount.com",
+  "backendType": "SECOND_GEN",
+  "selfLink": "https://sqladmin.googleapis.com/sql/v1beta4/projects/roxor-preprod-rgp/instances/liquidity-db-david",
+  "connectionName": "roxor-preprod-rgp:europe-west2:liquidity-db-david",
+  "name": "liquidity-db-david",
+  "region": "europe-west2",
+  "gceZone": "europe-west2-a"
+}

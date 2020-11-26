@@ -1,0 +1,98 @@
+{
+  "kind": "sql#instance",
+  "state": "RUNNABLE",
+  "databaseVersion": "MYSQL_5_7",
+  "settings": {
+    "authorizedGaeApplications": [],
+    "tier": "db-n1-standard-1",
+    "kind": "sql#settings",
+    "availabilityType": "REGIONAL",
+    "pricingPlan": "PER_USE",
+    "replicationType": "SYNCHRONOUS",
+    "activationPolicy": "ALWAYS",
+    "ipConfiguration": {
+      "privateNetwork": "projects/roxor-preprod-rgp/global/networks/pp3-vpc-1",
+      "authorizedNetworks": [
+        {
+          "value": "93.93.84.0/24",
+          "name": "london",
+          "kind": "sql#aclEntry"
+        },
+        {
+          "value": "185.40.206.0/24",
+          "name": "gocd",
+          "kind": "sql#aclEntry"
+        }
+      ],
+      "ipv4Enabled": true
+    },
+    "locationPreference": {
+      "zone": "europe-west2-a",
+      "kind": "sql#locationPreference"
+    },
+    "databaseFlags": [
+      {
+        "name": "max_connections",
+        "value": "800"
+      },
+      {
+        "name": "innodb_file_per_table",
+        "value": "on"
+      },
+      {
+        "name": "query_cache_size",
+        "value": "0"
+      }
+    ],
+    "dataDiskType": "PD_SSD",
+    "maintenanceWindow": {
+      "kind": "sql#maintenanceWindow",
+      "hour": 6,
+      "day": 1
+    },
+    "backupConfiguration": {
+      "startTime": "08:00",
+      "kind": "sql#backupConfiguration",
+      "location": "eu",
+      "enabled": true,
+      "binaryLogEnabled": true
+    },
+    "settingsVersion": "4",
+    "storageAutoResizeLimit": "0",
+    "storageAutoResize": true,
+    "dataDiskSizeGb": "150"
+  },
+  "etag": "c2ebeb85a69e2171ef755a2c5d44a51c67e4f9a5db89bc18b6a25aded7b51bfe",
+  "failoverReplica": {
+    "available": true
+  },
+  "ipAddresses": [
+    {
+      "type": "PRIMARY",
+      "ipAddress": "34.105.234.236"
+    },
+    {
+      "type": "PRIVATE",
+      "ipAddress": "10.130.80.219"
+    }
+  ],
+  "serverCaCert": {
+    "kind": "sql#sslCert",
+    "certSerialNumber": "0",
+    "cert": "-----BEGIN CERTIFICATE-----\nMIIDfzCCAmegAwIBAgIBADANBgkqhkiG9w0BAQsFADB3MS0wKwYDVQQuEyQ2NzNm\nMTM2OC01OTQ3LTQxNWItYWU1MS0yOWFjN2Y2YTY3MTgxIzAhBgNVBAMTGkdvb2ds\nZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUsIEluYzELMAkG\nA1UEBhMCVVMwHhcNMjAwOTEwMTIzMjUwWhcNMzAwOTA4MTIzMzUwWjB3MS0wKwYD\nVQQuEyQ2NzNmMTM2OC01OTQ3LTQxNWItYWU1MS0yOWFjN2Y2YTY3MTgxIzAhBgNV\nBAMTGkdvb2dsZSBDbG91ZCBTUUwgU2VydmVyIENBMRQwEgYDVQQKEwtHb29nbGUs\nIEluYzELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIB\nAQDfutdjtHR3gyKq0POaWk3bMBorojJUd2GzPQn+QguVMYXejLrNT/zlYKY41EHB\nlX7mtFrZHM/kuoQbDIbvgrvxK0NSHiJpDV8BRgXWXB8/rByc2WAh9+QDQoKYOgSH\nv3z3c2Jy9c4YdKzKpM0YbIfVpfRrM9slBK5Apc1gppqFOpGMdTdFLYpUL0n0tFnD\nU9R+RcnB59PbXCC66Upuw2xuPns+7jBJMckuwHu4BAh+TCEQZLSFnJLRUXaNogtb\nhxol12JHffHHxWP4RrqSRdCTdddlNECA3viXdakr3bUAN0aeqX1aYvJx5IJw143l\nGsSzUWz62O51Pn++KrS0Rs9RAgMBAAGjFjAUMBIGA1UdEwEB/wQIMAYBAf8CAQAw\nDQYJKoZIhvcNAQELBQADggEBAD9kWruEdW6X413GDlCr18q74S/dANn2VWIllB1v\nKqDXOWK0MygZ7e5XK+bThquK/lqm5bok2gHhtHrlKcH3wRscr54dxI7M/UJw8vqQ\nQw/HUvgKpjenh65r7sp8ouh1pXan2ULUZ58dimJjFtMm2nB6HTLn1anW8tDrFQiI\nslzLty6kmb+JfJzfuVc2PlJpCv8oOWiWJD6l5a4kKZZWTenHyL8TMOxFrubya/UG\nEkaFaXf2rr8YLGUCWQoIQz2jbKEBAoj8XJt7mXdC3oyjT0z2LZD1DWAKm7KAWWTQ\nWPWMNxrxPXh9XPchL1ePfMF0XFGfjrrHrpe4CUAo4aemQq4=\n-----END CERTIFICATE-----",
+    "commonName": "C=US,O=Google\\, Inc,CN=Google Cloud SQL Server CA,dnQualifier=673f1368-5947-415b-ae51-29ac7f6a6718",
+    "sha1Fingerprint": "0b029876838dd73d00aace13beb6cffe6ded9d88",
+    "instance": "liquidity-db-msl",
+    "createTime": "2020-09-10T12:32:50.599Z",
+    "expirationTime": "2030-09-08T12:33:50.599Z"
+  },
+  "instanceType": "CLOUD_SQL_INSTANCE",
+  "project": "roxor-preprod-rgp",
+  "serviceAccountEmailAddress": "p446907304255-qhklyk@gcp-sa-cloud-sql.iam.gserviceaccount.com",
+  "backendType": "SECOND_GEN",
+  "selfLink": "https://sqladmin.googleapis.com/sql/v1beta4/projects/roxor-preprod-rgp/instances/liquidity-db-msl",
+  "connectionName": "roxor-preprod-rgp:europe-west2:liquidity-db-msl",
+  "name": "liquidity-db-msl",
+  "region": "europe-west2",
+  "gceZone": "europe-west2-a"
+}
