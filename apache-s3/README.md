@@ -13,11 +13,14 @@ docker run --privileged --cap-add SYS_ADMIN --device /dev/fuse -d -e "BUCKETNAME
 
 #### Environment variables
 The environment variables are used to indicate the bucket to mount and to provide credentials to access the bucket.
+
 `$BUCKETNAME` - the AWS bucket name
+
 `$AWSACCESSKEYID` - the AWS key id
+
 `$AWSSECRETACCESSKEY` - the AWS secret token
 
-APACHE_WEBROOT is set in Dockerfile and is the mount point for the S3 bucket
+`APACHE_WEBROOT` is set in Dockerfile and is the mount point for the S3 bucket
 
 #### s3fs-fuse
 You can overwrite `scripts/runS3fs.sh` to change the parameters for the s3fs.
