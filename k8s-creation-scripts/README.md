@@ -15,7 +15,7 @@ You will need the following:
 ```
  e.g. `carbon-relay-ng;raintank/carbon-relay-ng;develop;;;768;192;10`
 * a file listing environment variables, formatted like a Windows INI file, like so:
-~~~
+```
 [develop]
 AWS_ACCOUNT_ID:99999999999
 AWS_ACCESS_KEY_ID:thishasbeenredacted
@@ -44,7 +44,7 @@ AWS_ZONES:eu-west-3a,eu-west-3b,eu-west-3c
 AWS_REGION:eu-west-3
 AWS_REG:registry.gitlab.com/playsafe/lithium
 AWS_TAG:staging
-~~~
+```
 Each namespace forms its own named section; if the namespace specified on the command-line is not present in this file,
 the script will terminate with an error.
 
