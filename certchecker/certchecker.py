@@ -15,13 +15,14 @@ import socket
 from optparse import OptionParser
 import logging
 import re
+import os
 
 # constants
 OK = "OK"
 ERR = "ERR"
 ERR_CONNFAIL = "ERR_CONNFAIL"
 VERBOSE = False
-LOGFILE="certchecker.log"
+LOGFILE = os.path.basename(__file__) + ".log"
 DEBUG = "DEBUG"
 INFO = "INFO"
 WARNING = "WARNING"
