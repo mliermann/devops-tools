@@ -85,7 +85,7 @@ def curlQuery(esUrl, esPort, esClientCert, esClientKey):
     searchUrl = "https://%s:%s/_cat/indices?pretty=true" % (esUrl, esPort)
     try:
         response = requests.get(searchUrl, cert=(esClientCert, esClientKey), verify=False)
-    except Exception, e:
+    except Exception as e:
         logWriter("query failed: error %s" % e, ERROR)
         return ERR
     results = response.text
@@ -106,7 +106,7 @@ def postData(esUrl, esPort, esClientCert, esClientKey, esIndex, esData, verbose=
     postUrl = "https://%s:%s/%s/plstats" % (esUrl, esPort, esIndex)
     try:
         result = requests.post(postUrl, cert=(esClientCert, esClientKey), verify=False, data=esData)
-    except Exception, e:
+    except Exception as e:
         logWriter("error posting data to ES: %s" % e, CRITICAL)
         return ERR
     if verbose:
@@ -141,16 +141,16 @@ def main():
     reqPayload = {'pwd': myOpts.dataPass}
     try:
         r = requests.get(myOpts.dataUrl, params=reqPayload)
-    except Exception, e:
+    except Exception as e:
         logWriter(("error retrieving data feed from URL %s: %s" % (myOpts.dataUrl, e)), CRITICAL)
         return ERR
     parsedData = xmltodict.parse(r.text)
     activeShops = int(parsedData['GRAFANA']['DATA']['ACTIVE_SHOPS'])
     ticketsSold = int(parsedData['GRAFANA']['DATA']['TICKETS_TODAY'])
     if myOpts.verbose:
-        print "%s tickets sold at %s active shops" % (ticketsSold, activeShops)
-        print "###################"
-        print "Testing Elasticsearch connection using SSL client cert auth to write data..."
+        print("%s tickets sold at %s active shops" % (ticketsSold, activeShops))
+        print("###################")
+        print("Testing Elasticsearch connection using SSL client cert auth to write data...")
     myData = {}
     myData['timestamp'] = str(datetime.utcnow().replace(microsecond=0))
     myData['active_shops'] = activeShops
@@ -163,8 +163,8 @@ def main():
 
 if __name__ == '__main__':
     if main() == OK:
-        print "OK"
+        print("OK")
         sys.exit(0)
-    print "FAIL"
+    print("FAIL")
     sys.exit(1)
 
