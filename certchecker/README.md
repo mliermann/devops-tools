@@ -55,3 +55,9 @@ msl@msl-mintbox:~/Scripts/devops-tools/certchecker$ python certchecker.py -H www
 60
 ```
 Because we specify desired validity of 75 days and the cert is only valid for another 60 days, `WARNING` is returned.
+
+Logs are written to **certchecker.log**.
+
+## Variants
+Script variant `certchecker2.py` does not make use of the Python `logging` module to work around issues encountered with
+some Zabbix images - use this variant in use cases where `certchecker.py` fails to work due to Python library errors.
